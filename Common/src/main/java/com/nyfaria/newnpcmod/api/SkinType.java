@@ -1,0 +1,16 @@
+package com.nyfaria.newnpcmod.api;
+
+public enum SkinType {
+    DEFAULT("default"),
+    SLIM("slim");
+
+    private final String key;
+
+    SkinType(String key) {
+        this.key = key;
+    }
+
+    public String getKey() {
+        return key;
+    }
+}

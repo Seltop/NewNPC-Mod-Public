@@ -1,0 +1,38 @@
+package com.nyfaria.newnpcmod.api;
+
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.minecraft.MinecraftProfileTexture;
+import com.mojang.authlib.minecraft.MinecraftSessionService;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
+import org.lwjgl.system.MemoryStack;
+
+import java.io.IOException;
+import java.net.URL;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Map;
+
+public class SkinDownloader {
+    public static final DynamicCommandExceptionType ERROR_PROFILE_NOT_FOUND = new DynamicCommandExceptionType(arg1 ->
+            Component.translatable("error.newnpcmod.profile_not_found", arg1));
+
+
+    public static String getSkinFromUserName(String username, MinecraftServer server) throws Exception{
+        GameProfile gameProfile = server.getProfileCache().get(username).orElse(null);
+
+        if (gameProfile == null)
+            throw ERROR_PROFILE_NOT_FOUND.create(username);
+
+        MinecraftSessionService sessionService = server.getSessionService();
+        GameProfile filledProfile = sessionService.fillProfileProperties(gameProfile, true);
+        MinecraftProfileTexture skinProfileTexture = sessionService.getTextures(filledProfile, true).get(MinecraftProfileTexture.Type.SKIN);
+        return skinProfileTexture.getUrl();
+    }
+}
