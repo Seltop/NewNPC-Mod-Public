@@ -51,8 +51,10 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
             if(textures.getValue().contains("http")){
                 try {
                     ByteBuffer buffer = SkinDownloader.getTextureBufferFromURL(textures.getValue());
-                    if(CustomSkinManager.getOrCreateSkinTexture(buffer) != null)
-                        parent.entity.getNpcData().setCachedSkinData(buffer);
+                    if(CustomSkinManager.getOrCreateSkinTexture(buffer) != null) {
+                        NPCScreen.getNpcData().setCachedSkinData(buffer);
+                        rebuild();
+                    }
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -63,7 +65,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
         }));
         textures.setMaxLength(10000);
         this.addRenderableNoScissorWidget(Button.builder(Component.literal("↑"), button -> {}).pos(getX()+this.width - 30, getY()+5).width(20).build());
-        ByteBuffer buffer = parent.entity.getNpcData().getCachedSkinData();
+        ByteBuffer buffer = NPCScreen.getNpcData().getCachedSkinData();
         AtomicInteger x = new AtomicInteger();
         AtomicInteger y = new AtomicInteger();
         CustomSkinManager.getAllSkins().forEach(skin -> {
@@ -80,7 +82,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
                         entity.getNpcData().setCachedSkinData(buffer);
                     },
                     widget -> {
-                        parent.entity.getNpcData().setCachedSkinData(skin);
+                        NPCScreen.getNpcData().setCachedSkinData(skin);
                         this.visible=false;
                         parent.displayWidget.visible=true;
                     }

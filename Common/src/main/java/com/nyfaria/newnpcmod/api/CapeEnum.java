@@ -20,7 +20,7 @@ public enum CapeEnum implements StringRepresentable {
     MOJANG_CLASIC("mojang_clasic", "https://laby.net/texture/download/7c07865bdc148efb0d1eb95829eaf11a.png"),
     COBALT("cobalt", "https://laby.net/texture/download/bd64503808bc49c8d80e327754894d4f.png"),
     SCROLLS("scrolls", "https://media.discordapp.net/attachments/977009237861498990/1227655042765422634/cape_1044b1f5dfc2626b573d8d74a9307a7f.png?ex=662931da&is=6616bcda&hm=837fb15fc46f0da7a9ecaf07afcd6329cb852e707db1b0186cf210636a22f1c5&=&format=webp&quality=lossless&width=70&height=35"),
-    TRANSLATOR_CHINESE("translator_chinese", "https://laby.net/texture/download/a2b113cab4c553b9b306f25e2d599513.png"),
+    TRANSLATOR_CHINESE("translator_chinese", "https://raw.githubusercontent.com/Nyfaria/resourcestorage/main/cape_a2b113cab4c553b9b306f25e2d599513.png"),
     VALENTINE("valentine", "https://laby.net/texture/download/bfa8cc9d7af57fd856890af7c2bf2a4a.png"),
     TURTLE("turtle", "https://laby.net/texture/download/22923c6efb6deee96bd7ecd87086bbb8.png"),
     BIRTHDAY("birthday", "https://media.discordapp.net/attachments/977009237861498990/1227658162614702141/cape_04ddcbd316ec68364238697174fb1c61.png?ex=662934c2&is=6616bfc2&hm=44e8b4143f2ef95fe675a22fe8c5629add79671fc93fa6eb2403566558a7ca6b&=&format=webp&quality=lossless&width=70&height=35"),
@@ -28,7 +28,7 @@ public enum CapeEnum implements StringRepresentable {
     SPADE("spade", "https://laby.net/texture/download/f0b8db3ae2d2857c6d262fcbc2aa4737.png"),
     SNOWMAN("snowman", "https://media.discordapp.net/attachments/977009237861498990/1227658441477328916/cape_6206c2b3261ba9b033aae57e32121a86.png?ex=66293505&is=6616c005&hm=02554df01f6f94d3ef6a2bb2c0263622dd25e29dee7483c67b5d1009bc35b0d0&=&format=webp&quality=lossless&width=70&height=35"),
     MILLIONTH_CUSTOMER("millionth_customer", "https://laby.net/texture/download/47d30b5dd95e65e696fc9ff186d8ee33.png"),
-    DB("db", "https://laby.net/texture/download/e71149cdca1d763faf5d4549edc0620b.png"),
+    DB("db", "https://raw.githubusercontent.com/Nyfaria/resourcestorage/main/cape_e71149cdca1d763faf5d4549edc0620b.png"),
     PRISMARINE("prismarine", "https://media.discordapp.net/attachments/977009237861498990/1227658716195852338/cape_b32d8c1671c2936e81ec7e711e2af8e4.png?ex=66293546&is=6616c046&hm=febdec13afc718d5abc18307122f5ce1a403909ff671719ecb9b8bd5a59446ab&=&format=webp&quality=lossless&width=70&height=35");
 
     private static final EnumCodec<CapeEnum> CODEC = StringRepresentable.fromEnum(CapeEnum::values);
