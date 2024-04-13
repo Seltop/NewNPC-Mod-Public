@@ -1,11 +1,11 @@
 package com.nyfaria.newnpcmod.datagen;
 
 import com.google.common.collect.ImmutableMap;
-import com.nyfaria.newnpcmod.registration.RegistryObject;
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.init.BlockInit;
 import com.nyfaria.newnpcmod.init.EntityInit;
 import com.nyfaria.newnpcmod.init.ItemInit;
+import com.nyfaria.newnpcmod.registration.RegistryObject;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -35,6 +35,27 @@ public class ModLangProvider extends LanguageProvider {
         EntityInit.ENTITIES.getEntries().forEach(this::entityLang);
         BlockInit.BLOCKS.getEntries().forEach(this::blockLang);
         add("itemGroup." + Constants.MODID + ".tab", Constants.MOD_NAME);
+        add(Constants.MODID + ".button.slot1", "1");
+        add(Constants.MODID + ".button.slot2", "2");
+        add(Constants.MODID + ".button.slot3", "3");
+        add(Constants.MODID + ".button.slot4", "4");
+        add(Constants.MODID + ".button.slot5", "5");
+        add(Constants.MODID + ".button.slot6", "6");
+        add(Constants.MODID + ".button.slot7", "7");
+        add(Constants.MODID + ".button.slot8", "8");
+        add(Constants.MODID + ".button.slot9", "9");
+        add(Constants.MODID + ".button.yes", "Yes");
+        add(Constants.MODID + ".button.no", "No");
+        add("message." + Constants.MODID + ".set_tp_point", "Position Point Set");
+        add("slot."+ Constants.MODID + ".1", "Slot 1: %s");
+        add("slot."+ Constants.MODID + ".2", "Slot 2: %s");
+        add("slot."+ Constants.MODID + ".3", "Slot 3: %s");
+        add("slot."+ Constants.MODID + ".4", "Slot 4: %s");
+        add("slot."+ Constants.MODID + ".5", "Slot 5: %s");
+        add("slot."+ Constants.MODID + ".6", "Slot 6: %s");
+        add("slot."+ Constants.MODID + ".7", "Slot 7: %s");
+        add("slot."+ Constants.MODID + ".8", "Slot 8: %s");
+        add("slot."+ Constants.MODID + ".9", "Slot 9: %s");
     }
 
     protected void itemLang(RegistryObject<Item> entry) {

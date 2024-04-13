@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:evoker",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "hat",
+      "arms",
+      "leftLeg",
+      "rightLeg",
+      "rightArm",
+      "leftArm"
+    ]
+}

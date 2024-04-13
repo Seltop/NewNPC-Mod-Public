@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:rabbit",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "leftRearFoot",
+      "rightRearFoot",
+      "leftHaunch",
+      "rightHaunch",
+      "body",
+      "leftFrontLeg",
+      "rightFrontLeg",
+      "head",
+      "rightEar",
+      "leftEar",
+      "tail",
+      "nose"
+    ]
+}

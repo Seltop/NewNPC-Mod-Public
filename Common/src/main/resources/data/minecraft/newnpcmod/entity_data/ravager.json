@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:ravager",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "mouth",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg",
+      "neck"
+    ]
+}

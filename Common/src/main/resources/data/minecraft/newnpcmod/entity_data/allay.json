@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:allay",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "body",
+      "right_arm",
+      "left_arm",
+      "right_wing",
+      "left_wing"
+    ]
+}

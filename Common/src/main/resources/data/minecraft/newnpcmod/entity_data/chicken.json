@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:chicken",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "body",
+      "rightLeg",
+      "leftLeg",
+      "rightWing",
+      "leftWing",
+      "beak",
+      "redThing"
+    ]
+}

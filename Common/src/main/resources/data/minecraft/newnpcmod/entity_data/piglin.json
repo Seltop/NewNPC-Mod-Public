@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:piglin",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "rightEar",
+      "leftEar",
+      "leftSleeve",
+      "rightSleeve",
+      "leftPants",
+      "rightPants",
+      "jacket",
+      "cloak",
+      "ear",
+      "cloak"
+    ]
+}

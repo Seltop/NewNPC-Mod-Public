@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:vindicator",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "hat",
+      "arms",
+      "leftLeg",
+      "rightLeg",
+      "rightArm",
+      "leftArm"
+    ]
+}

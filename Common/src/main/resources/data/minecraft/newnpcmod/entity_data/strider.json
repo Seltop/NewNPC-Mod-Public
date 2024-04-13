@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:strider",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "rightLeg",
+      "leftLeg",
+      "body",
+      "rightBottomBristle",
+      "rightMiddleBristle",
+      "rightTopBristle",
+      "leftTopBristle",
+      "leftMiddleBristle",
+      "leftBottomBristle"
+    ]
+}

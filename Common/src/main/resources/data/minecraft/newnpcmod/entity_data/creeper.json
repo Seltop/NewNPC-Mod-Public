@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:creeper",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:wolf",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "realHead",
+      "body",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg",
+      "tail",
+      "realTail",
+      "upperBody"
+    ]
+}

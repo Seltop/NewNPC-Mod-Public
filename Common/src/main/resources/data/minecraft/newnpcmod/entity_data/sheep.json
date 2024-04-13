@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:sheep",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "body",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg"
+    ]
+}

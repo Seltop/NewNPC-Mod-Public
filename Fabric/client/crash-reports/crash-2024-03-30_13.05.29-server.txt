@@ -1,0 +1,175 @@
+---- Minecraft Crash Report ----
+// Daisy, daisy...
+
+Time: 2024-03-30 13:05:29
+Description: Ticking player
+
+java.lang.IllegalArgumentException: Can't find attribute minecraft:generic.flying_speed
+	at net.minecraft.world.entity.ai.attributes.AttributeSupplier.getAttributeInstance(AttributeSupplier.java:22)
+	at net.minecraft.world.entity.ai.attributes.AttributeSupplier.getValue(AttributeSupplier.java:28)
+	at net.minecraft.world.entity.ai.attributes.AttributeMap.getValue(AttributeMap.java:76)
+	at net.minecraft.world.entity.LivingEntity.getAttributeValue(LivingEntity.java:1904)
+	at net.minecraft.world.entity.player.Player.handler$zfk000$newnpcmod$onGetFlyingSpeed(Player.java:2393)
+	at net.minecraft.world.entity.player.Player.getFlyingSpeed(Player.java)
+	at net.minecraft.world.entity.LivingEntity.getFrictionInfluencedSpeed(LivingEntity.java:2357)
+	at net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement(LivingEntity.java:2309)
+	at net.minecraft.world.entity.LivingEntity.travel(LivingEntity.java:2232)
+	at net.minecraft.world.entity.player.Player.travel(Player.java:1606)
+	at net.minecraft.world.entity.LivingEntity.aiStep(LivingEntity.java:2719)
+	at net.minecraft.world.entity.player.Player.aiStep(Player.java:571)
+	at net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2419)
+	at net.minecraft.world.entity.player.Player.tick(Player.java:283)
+	at net.minecraft.server.level.ServerPlayer.doTick(ServerPlayer.java:510)
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tick(ServerGamePacketListenerImpl.java:269)
+	at net.minecraft.network.Connection.tick(Connection.java:259)
+	at net.minecraft.server.network.ServerConnectionListener.tick(ServerConnectionListener.java:172)
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:908)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:824)
+	at net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:105)
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:671)
+	at net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:265)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Stacktrace:
+	at net.minecraft.world.entity.ai.attributes.AttributeSupplier.getAttributeInstance(AttributeSupplier.java:22)
+	at net.minecraft.world.entity.ai.attributes.AttributeSupplier.getValue(AttributeSupplier.java:28)
+	at net.minecraft.world.entity.ai.attributes.AttributeMap.getValue(AttributeMap.java:76)
+	at net.minecraft.world.entity.LivingEntity.getAttributeValue(LivingEntity.java:1904)
+	at net.minecraft.world.entity.player.Player.handler$zfk000$newnpcmod$onGetFlyingSpeed(Player.java:2393)
+	at net.minecraft.world.entity.player.Player.getFlyingSpeed(Player.java)
+	at net.minecraft.world.entity.LivingEntity.getFrictionInfluencedSpeed(LivingEntity.java:2357)
+	at net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement(LivingEntity.java:2309)
+	at net.minecraft.world.entity.LivingEntity.travel(LivingEntity.java:2232)
+	at net.minecraft.world.entity.player.Player.travel(Player.java:1606)
+	at net.minecraft.world.entity.LivingEntity.aiStep(LivingEntity.java:2719)
+	at net.minecraft.world.entity.player.Player.aiStep(Player.java:571)
+	at net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2419)
+	at net.minecraft.world.entity.player.Player.tick(Player.java:283)
+
+-- Player being ticked --
+Details:
+	Entity Type: minecraft:player (net.minecraft.server.level.ServerPlayer)
+	Entity ID: 1
+	Entity Name: Player139
+	Entity's Exact location: -12.33, -58.83, -25.62
+	Entity's Block location: World: (-13,-59,-26), Section: (at 3,5,6 in -1,-4,-2; chunk contains blocks -16,-64,-32 to -1,319,-17), Region: (-1,-1; contains chunks -32,-32 to -1,-1, blocks -512,-64,-512 to -1,319,-1)
+	Entity's Momentum: 0.00, 0.08, 0.00
+	Entity's Passengers: []
+	Entity's Vehicle: null
+Stacktrace:
+	at net.minecraft.server.level.ServerPlayer.doTick(ServerPlayer.java:510)
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tick(ServerGamePacketListenerImpl.java:269)
+	at net.minecraft.network.Connection.tick(Connection.java:259)
+	at net.minecraft.server.network.ServerConnectionListener.tick(ServerConnectionListener.java:172)
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:908)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:824)
+	at net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:105)
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:671)
+	at net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:265)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+-- System Details --
+Details:
+	Minecraft Version: 1.20.1
+	Minecraft Version ID: 1.20.1
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 17.0.9, JetBrains s.r.o.
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), JetBrains s.r.o.
+	Memory: 2122040192 bytes (2023 MiB) / 3699376128 bytes (3528 MiB) up to 17146314752 bytes (16352 MiB)
+	CPUs: 20
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz
+	Identifier: Intel64 Family 6 Model 165 Stepping 5
+	Microarchitecture: unknown
+	Frequency (GHz): 3.70
+	Number of physical packages: 1
+	Number of physical CPUs: 10
+	Number of logical CPUs: 20
+	Graphics card #0 name: NVIDIA GeForce RTX 2080
+	Graphics card #0 vendor: NVIDIA (0x10de)
+	Graphics card #0 VRAM (MB): 4095.00
+	Graphics card #0 deviceId: 0x1e82
+	Graphics card #0 versionInfo: DriverVersion=31.0.15.4617
+	Memory slot #0 capacity (MB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 2.13
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 2.13
+	Memory slot #1 type: DDR4
+	Memory slot #2 capacity (MB): 16384.00
+	Memory slot #2 clockSpeed (GHz): 2.13
+	Memory slot #2 type: DDR4
+	Memory slot #3 capacity (MB): 16384.00
+	Memory slot #3 clockSpeed (GHz): 2.13
+	Memory slot #3 type: DDR4
+	Virtual memory max (MB): 93027.47
+	Virtual memory used (MB): 82355.36
+	Swap memory total (MB): 27648.00
+	Swap memory used (MB): 227.47
+	JVM Flags: 1 total; -XX:+AllowEnhancedClassRedefinition
+	Fabric Mods: 
+		amecsapi: Amecs API 1.5.2+mc1.20-pre1
+		com_github_llamalad7_mixinextras: MixinExtras 0.2.0-rc.3
+		commonnetworking: Common Network 1.0.1-1.20.1
+		fabric-api: Fabric API 0.83.1+1.20.1
+		fabric-api-base: Fabric API Base 0.4.29+b04edc7a82
+		fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 1.6.34+4d8536c982
+		fabric-biome-api-v1: Fabric Biome API (v1) 13.0.10+b3afc78b82
+		fabric-block-api-v1: Fabric Block API (v1) 1.0.9+e022e5d182
+		fabric-blockrenderlayer-v1: Fabric BlockRenderLayer Registration (v1) 1.1.39+b3afc78b82
+		fabric-client-tags-api-v1: Fabric Client Tags 1.0.20+b3afc78b82
+		fabric-command-api-v2: Fabric Command API (v2) 2.2.11+b3afc78b82
+		fabric-content-registries-v0: Fabric Content Registries (v0) 4.0.7+b3afc78b82
+		fabric-convention-tags-v1: Fabric Convention Tags 1.5.3+b3afc78b82
+		fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 0.2.18+aeb40ebe82
+		fabric-data-generation-api-v1: Fabric Data Generation API (v1) 12.1.11+b3afc78b77
+		fabric-dimensions-v1: Fabric Dimensions API (v1) 2.1.51+b3afc78b82
+		fabric-entity-events-v1: Fabric Entity Events (v1) 1.5.21+b3afc78b82
+		fabric-events-interaction-v0: Fabric Events Interaction (v0) 0.6.0+b3afc78b82
+		fabric-game-rule-api-v1: Fabric Game Rule API (v1) 1.0.38+b04edc7a82
+		fabric-gametest-api-v1: Fabric Game Test API (v1) 1.2.10+b3afc78b82
+		fabric-item-api-v1: Fabric Item API (v1) 2.1.26+b3afc78b82
+		fabric-item-group-api-v1: Fabric Item Group API (v1) 4.0.7+b3afc78b82
+		fabric-key-binding-api-v1: Fabric Key Binding API (v1) 1.0.36+fb8d95da82
+		fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 2.2.20+b3afc78b82
+		fabric-loot-api-v2: Fabric Loot API (v2) 1.1.37+b3afc78b82
+		fabric-message-api-v1: Fabric Message API (v1) 5.1.6+b3afc78b82
+		fabric-mining-level-api-v1: Fabric Mining Level API (v1) 2.1.47+b3afc78b82
+		fabric-models-v0: Fabric Models (v0) 0.3.35+b3afc78b82
+		fabric-networking-api-v1: Fabric Networking API (v1) 1.3.8+b3afc78b82
+		fabric-object-builder-api-v1: Fabric Object Builder API (v1) 11.0.6+b3afc78b82
+		fabric-particles-v1: Fabric Particles (v1) 1.0.28+b3afc78b82
+		fabric-recipe-api-v1: Fabric Recipe API (v1) 1.0.18+b3afc78b82
+		fabric-registry-sync-v0: Fabric Registry Sync (v0) 2.2.6+b3afc78b82
+		fabric-renderer-api-v1: Fabric Renderer API (v1) 3.0.1+b3afc78b82
+		fabric-renderer-indigo: Fabric Renderer - Indigo 1.3.1+b3afc78b82
+		fabric-rendering-data-attachment-v1: Fabric Rendering Data Attachment (v1) 0.3.33+b3afc78b82
+		fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 3.0.26+b3afc78b82
+		fabric-rendering-v1: Fabric Rendering (v1) 3.0.6+b3afc78b82
+		fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 2.3.5+ea08f9d877
+		fabric-resource-loader-v0: Fabric Resource Loader (v0) 0.11.7+f7923f6d82
+		fabric-screen-api-v1: Fabric Screen API (v1) 2.0.6+b3afc78b82
+		fabric-screen-handler-api-v1: Fabric Screen Handler API (v1) 1.3.27+b3afc78b82
+		fabric-sound-api-v1: Fabric Sound API (v1) 1.0.12+b3afc78b82
+		fabric-transfer-api-v1: Fabric Transfer API (v1) 3.2.2+b3afc78b82
+		fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 4.2.0+b3afc78b82
+		fabricloader: Fabric Loader 0.14.21
+		forgeconfigapiport: Forge Config API Port 8.0.0
+		java: OpenJDK 64-Bit Server VM 17
+		minecraft: Minecraft 1.20.1
+		newnpcmod: New NPC Mod 1.0.0
+		regutils-common: regutils-common 1.20.1-1.0.0
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Player139'/1, l='ServerLevel[New World]', x=-12.33, y=-58.83, z=-25.62]]
+	Data Packs: vanilla, fabric
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'fabric'; Server brand changed to 'fabric'
+	Launched Version: Fabric

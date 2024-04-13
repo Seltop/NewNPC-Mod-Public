@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:ender_dragon",
+  "bodyPartNames": [
+    "head",
+    "neck",
+    "jaw",
+    "body",
+    "leftWing",
+    "leftWingTip",
+    "leftFrontLeg",
+    "leftFrontLegTip",
+    "leftFrongFoot",
+    "leftRearLeg",
+    "leftRearLegTip",
+    "leftRearFoot",
+    "rightWing",
+    "rightWingTip",
+    "rightFrontLeg",
+    "rightFrontLegTip",
+    "rightFrongFoot",
+    "rightRearLeg",
+    "rightRearLegTip",
+    "rightRearFoot"
+  ],
+  "isGLIB": false
+}

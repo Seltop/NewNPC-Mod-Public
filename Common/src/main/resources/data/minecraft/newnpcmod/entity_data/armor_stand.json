@@ -1,0 +1,10 @@
+{
+    "type": "minecraft:armor_stand",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "rightBodyStick",
+      "leftBodyStick",
+      "shoulderStick",
+      "basePlate"
+    ]
+}

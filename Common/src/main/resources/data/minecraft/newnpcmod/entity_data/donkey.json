@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:donkey",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "leftChest",
+      "rightChest",
+      "body",
+      "headParts",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg",
+      "rightHindBabyLeg",
+      "leftHindBabyLeg",
+      "rightFrontBabyLeg",
+      "leftFrontBabyLeg",
+      "tail"
+    ]
+}

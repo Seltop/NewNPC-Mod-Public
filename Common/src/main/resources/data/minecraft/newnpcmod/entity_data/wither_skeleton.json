@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:wither_skeleton",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "hat",
+      "body",
+      "rightArm",
+      "leftArm",
+      "rightLeg",
+      "leftLeg"
+    ]
+}

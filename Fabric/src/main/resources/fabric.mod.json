@@ -12,10 +12,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.nyfaria.newnpcmod.ExampleMod"
+      "com.nyfaria.newnpcmod.NewNPCMod"
     ],
     "client": [
-      "com.nyfaria.newnpcmod.ExampleModClient"
+      "com.nyfaria.newnpcmod.NewNPCModClient"
     ]
   },
   "mixins": [

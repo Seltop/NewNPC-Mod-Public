@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:polar_bear",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "body",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:spider",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightMiddleHindLeg",
+      "leftMiddleHindLeg",
+      "rightMiddleFrontLeg",
+      "leftMiddleFrontLeg",
+      "rightFrontLeg",
+      "leftFrontLeg"
+    ]
+}

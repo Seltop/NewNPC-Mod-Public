@@ -2,8 +2,9 @@ package com.nyfaria.newnpcmod.api;
 
 public enum SkinType {
     DEFAULT("default"),
-    SLIM("slim");
-
+    SLIM("slim"),
+    ENTITY("entity")
+    ;
     private final String key;
 
     SkinType(String key) {

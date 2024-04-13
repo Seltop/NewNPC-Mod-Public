@@ -1,0 +1,10 @@
+{
+    "type": "minecraft:dolphin",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "body",
+      "tail",
+      "tailFin"
+    ]
+}

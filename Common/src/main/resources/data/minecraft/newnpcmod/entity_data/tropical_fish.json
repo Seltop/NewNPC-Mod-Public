@@ -1,0 +1,8 @@
+{
+    "type": "minecraft:tropical_fish",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "tail"
+    ]
+}

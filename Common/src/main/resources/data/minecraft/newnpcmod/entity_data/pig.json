@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:pig",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "body",
+      "rightHindLeg",
+      "leftHindLeg",
+      "rightFrontLeg",
+      "leftFrontLeg"
+    ]
+}

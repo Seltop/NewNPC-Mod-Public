@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:parrot",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "body",
+      "tail",
+      "leftWing",
+      "rightWing",
+      "head",
+      "feather",
+      "leftLeg",
+      "rightLeg"
+    ]
+}

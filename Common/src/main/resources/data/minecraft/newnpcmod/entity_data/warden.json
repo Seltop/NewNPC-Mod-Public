@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:warden",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "bone",
+      "body",
+      "head",
+      "rightTendril",
+      "leftTendril",
+      "leftLeg",
+      "leftArm",
+      "leftRibcage",
+      "rightArm",
+      "rightLeg",
+      "rightRibcage"
+    ]
+}

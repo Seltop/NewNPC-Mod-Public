@@ -1,6 +1,11 @@
 package com.nyfaria.newnpcmod.init;
 
 import com.nyfaria.newnpcmod.Constants;
+import com.nyfaria.newnpcmod.item.NPCDeactivator;
+import com.nyfaria.newnpcmod.item.NPCPresets;
+import com.nyfaria.newnpcmod.item.NPCRotator;
+import com.nyfaria.newnpcmod.item.NPCStamp;
+import com.nyfaria.newnpcmod.item.NPCWand;
 import com.nyfaria.newnpcmod.registration.RegistrationProvider;
 import com.nyfaria.newnpcmod.registration.RegistryObject;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +26,11 @@ public class ItemInit {
                     }).title(Component.translatable("itemGroup." + Constants.MODID + ".tab"))
             .build());
 
+    public static final RegistryObject<Item> NPC_WAND = ITEMS.register("npc_wand", () -> new NPCWand(new Item.Properties()));
+    public static final RegistryObject<Item> NPC_PRESETS = ITEMS.register("npc_presets", () -> new NPCPresets(new Item.Properties()));
+    public static final RegistryObject<Item> NPC_ROTATOR = ITEMS.register("npc_rotator", () -> new NPCRotator(new Item.Properties()));
+    public static final RegistryObject<Item> NPC_STAMP = ITEMS.register("npc_stamp", () -> new NPCStamp(new Item.Properties()));
+    public static final RegistryObject<Item> NPC_DEACTIVATOR = ITEMS.register("npc_deactivator", () -> new NPCDeactivator(new Item.Properties()));
     public static Item.Properties getItemProperties() {
         return new Item.Properties();
     }

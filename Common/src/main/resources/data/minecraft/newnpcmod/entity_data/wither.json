@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:wither",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "centerHead",
+      "rightHead",
+      "leftHead",
+      "ribcage",
+      "tail"
+    ]
+}

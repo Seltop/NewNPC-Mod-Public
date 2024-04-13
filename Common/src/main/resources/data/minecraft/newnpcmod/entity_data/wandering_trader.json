@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:wandering_trader",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "hat",
+      "hatRim",
+      "rightLeg",
+      "leftLeg",
+      "nose"
+    ]
+}

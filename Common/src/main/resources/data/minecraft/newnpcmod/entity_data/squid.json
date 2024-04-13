@@ -1,0 +1,7 @@
+{
+    "type": "minecraft:squid",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root"
+    ]
+}

@@ -20,12 +20,14 @@ dependencies {
     include(implementation(annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.2.0-rc.3")))
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
+    include(modImplementation 'mysticdrew:common-networking-fabric:1.0.1-1.20.1')
+    include(modImplementation("de.siphalor:amecsapi-1.20:${amecs_versions}"))
 }
 
 loom {
 
     if (project.hasProperty('fabric_aws_enabled') && project.findProperty('fabric_aws_enabled').toBoolean()) {
-        accessWidenerPath = project(":Common").file("src/main/resources/${mod_id}.accesswidener")
+        accessWidenerPath = project(":Common").file("src/main/resources/accesstransformers.accesswidener")
     }
     runs {
         client {

@@ -1,21 +1,36 @@
 package com.nyfaria.newnpcmod;
 
+import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.init.BlockInit;
+import com.nyfaria.newnpcmod.init.DataSerializerInit;
+import com.nyfaria.newnpcmod.init.EntityDataInit;
 import com.nyfaria.newnpcmod.init.EntityInit;
 import com.nyfaria.newnpcmod.init.ItemInit;
+import com.nyfaria.newnpcmod.network.PacketInit;
+import com.nyfaria.newnpcmod.network.packets.s2c.SendExistingToPlayerPacketS2C;
+import commonnetwork.api.Network;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
-// This class is part of the common project meaning it is shared between all supported loaders. Code written here can only
-// import and access the vanilla codebase, libraries used by vanilla, and optionally third party libraries that provide
-// common compatible binaries. This means common code can not directly use loader specific concepts such as Forge events
-// however it will be compatible with all supported mod loaders.
+import java.util.UUID;
+
 public class CommonClass {
-
-    // The loader specific projects are able to import and use any code from the common project. This allows you to
-    // write the majority of your code here and load it from your loader specific projects. This example has some
-    // code that gets invoked by the entry point of the loader specific projects.
+    public static Object2ObjectMap<UUID, Vec3> POSITION_POINTS = new Object2ObjectOpenHashMap<>();
     public static void init() {
         ItemInit.loadClass();
         BlockInit.loadClass();
         EntityInit.loadClass();
+        PacketInit.loadClass();
+        EntityDataInit.loadClass();
+        DataSerializerInit.loadClass();
     }
+
+
 }

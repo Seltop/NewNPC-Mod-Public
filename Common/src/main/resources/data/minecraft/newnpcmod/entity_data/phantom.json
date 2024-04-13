@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:phantom",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "leftWingBase",
+      "leftWingTip",
+      "rightWingBase",
+      "rightWingTip",
+      "tailBase",
+      "tailTip"
+    ]
+}

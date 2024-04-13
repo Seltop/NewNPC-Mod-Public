@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:cat",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "leftHindLeg",
+      "rightHindLeg",
+      "leftFrontLeg",
+      "rightFrontLeg",
+      "tail1",
+      "tail2",
+      "head",
+      "body"
+    ]
+}

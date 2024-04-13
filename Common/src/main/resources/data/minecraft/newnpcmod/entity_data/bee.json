@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:bee",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "bone",
+      "rightWing",
+      "leftWing",
+      "frontLeg",
+      "midLeg",
+      "backLeg",
+      "stinger",
+      "leftAntenna",
+      "rightAntenna"
+    ]
+}

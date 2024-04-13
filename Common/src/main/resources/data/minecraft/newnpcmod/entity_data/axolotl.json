@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:axolotl",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "tail",
+      "leftHindLeg",
+      "rightHindLeg",
+      "leftFrontLeg",
+      "rightFrontLeg",
+      "body",
+      "head",
+      "topGills",
+      "leftGills",
+      "rightGills"
+    ]
+}

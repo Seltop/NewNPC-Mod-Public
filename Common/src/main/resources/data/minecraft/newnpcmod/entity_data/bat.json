@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:bat",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "body",
+      "rightWing",
+      "leftWing",
+      "rightWingTip",
+      "leftWingTip"
+    ]
+}

@@ -1,6 +1,7 @@
 package com.nyfaria.newnpcmod.api;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.system.MemoryStack;
 
 import java.io.IOException;
@@ -116,5 +117,13 @@ public class PlayerSkinImageUtil {
         } catch (IOException e) {
             return false;
         }
+    }
+
+    public static ResourceLocation getSkin(ByteBuffer skinData) {
+        if (skinData == null)
+            return null;
+
+        CustomSkinTexture texture = CustomSkinManager.getOrCreateSkinTexture(skinData);
+        return texture == null ? null : texture.getLocation();
     }
 }

@@ -1,5 +1,11 @@
 package com.nyfaria.newnpcmod.platform.services;
 
+import com.nyfaria.newnpcmod.api.NPCData;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+
 public interface IPlatformHelper {
 
     /**
@@ -25,12 +31,15 @@ public interface IPlatformHelper {
     boolean isDevelopmentEnvironment();
 
     /**
-     * Gets the name of the environment type as a string.
+     * Gets the name of the environment textureUrl as a string.
      *
-     * @return The name of the environment type.
+     * @return The name of the environment textureUrl.
      */
     default String getEnvironmentName() {
 
         return isDevelopmentEnvironment() ? "development" : "production";
     }
+
+    void maniluplateModel(EntityModel<?> model, NPCData data);
+    EntityRenderer<?> getEntityRenderer(EntityType<?> entityType);
 }

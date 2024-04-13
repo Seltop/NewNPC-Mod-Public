@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:hoglin",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "head",
+      "rightEar",
+      "leftEar",
+      "body",
+      "rightFrontLeg",
+      "leftFrontLeg",
+      "rightHindLeg",
+      "leftHindLeg",
+      "mane"
+    ]
+}

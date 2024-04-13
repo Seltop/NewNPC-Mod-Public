@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:pillager",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "head",
+      "hat",
+      "arms",
+      "leftLeg",
+      "rightLeg",
+      "rightArm",
+      "leftArm"
+    ]
+}

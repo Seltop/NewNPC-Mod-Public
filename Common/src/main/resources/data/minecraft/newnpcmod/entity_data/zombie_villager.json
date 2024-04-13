@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:zombie_villager",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "hatRim",
+      "head",
+      "hat",
+      "body",
+      "rightArm",
+      "leftArm",
+      "rightLeg",
+      "leftLeg"
+    ]
+}

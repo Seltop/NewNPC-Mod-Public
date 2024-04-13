@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:frog",
+    "isGLIB": false,
+    "bodyPartNames": [
+      "root",
+      "body",
+      "head",
+      "eyes",
+      "tongue",
+      "leftArm",
+      "rightArm",
+      "leftLeg",
+      "rightLeg",
+      "croakingBody"
+    ]
+}

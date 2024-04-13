@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.system.MemoryStack;
 
@@ -34,5 +35,8 @@ public class SkinDownloader {
         GameProfile filledProfile = sessionService.fillProfileProperties(gameProfile, true);
         MinecraftProfileTexture skinProfileTexture = sessionService.getTextures(filledProfile, true).get(MinecraftProfileTexture.Type.SKIN);
         return skinProfileTexture.getUrl();
+    }
+    public static ByteBuffer getTextureBufferFromURL(String url) throws IOException {
+        return ByteBuffer.wrap(IOUtils.toByteArray(new URL(url)));
     }
 }
