@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:warden",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightLeg": "field_38323",
+    "leftTendril": "field_38319",
+    "leftRibcage": "field_38449",
+    "head": "field_38317",
+    "rightArm": "field_38322",
+    "root": "field_38327",
+    "bone": "field_38315",
+    "leftLeg": "field_38320",
+    "rightRibcage": "field_38450",
+    "leftArm": "field_38321",
+    "rightTendril": "field_38318",
+    "body": "field_38316"
+  }
+}

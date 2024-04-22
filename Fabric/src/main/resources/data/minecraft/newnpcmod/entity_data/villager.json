@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:villager",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "hat": "field_27528",
+    "hatRim": "field_27529",
+    "rightLeg": "field_27530",
+    "head": "field_27527",
+    "nose": "field_27525",
+    "root": "field_27526",
+    "leftLeg": "field_27531"
+  }
+}

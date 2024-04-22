@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:strider",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightMiddleBristle": "f_171005_",
+    "rightBottomBristle": "f_171004_",
+    "leftMiddleBristle": "f_171008_",
+    "rightLeg": "f_103884_",
+    "root": "f_171003_",
+    "leftLeg": "f_103885_",
+    "rightTopBristle": "f_171006_",
+    "leftTopBristle": "f_171007_",
+    "leftBottomBristle": "f_171009_",
+    "body": "f_103886_"
+  }
+}

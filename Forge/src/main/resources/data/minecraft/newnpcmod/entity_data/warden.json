@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:warden",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightArm": "f_233501_",
+    "leftTendril": "f_233497_",
+    "leftRibcage": "f_233500_",
+    "head": "f_233495_",
+    "rightLeg": "f_233502_",
+    "root": "f_233506_",
+    "bone": "f_233493_",
+    "leftLeg": "f_233498_",
+    "rightRibcage": "f_233503_",
+    "leftArm": "f_233499_",
+    "rightTendril": "f_233496_",
+    "body": "f_233494_"
+  }
+}

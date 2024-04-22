@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:llama",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightFrontLeg": "f_170719_",
+    "leftHindLeg": "f_170718_",
+    "leftFrontLeg": "f_170720_",
+    "leftChest": "f_170722_",
+    "head": "f_103031_",
+    "rightChest": "f_170721_",
+    "rightHindLeg": "f_170717_",
+    "body": "f_103032_"
+  }
+}

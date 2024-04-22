@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:shulker",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "field_3554",
+    "lid": "field_3555",
+    "base": "field_3553"
+  }
+}

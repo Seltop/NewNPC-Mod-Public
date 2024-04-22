@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:piglin",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightEar": "field_27464",
+    "rightSleeve": "field_3486",
+    "hat": "field_3394",
+    "rightPants": "field_3479",
+    "leftPants": "field_3482",
+    "rightLeg": "field_3392",
+    "head": "field_3398",
+    "rightArm": "field_3401",
+    "leftEar": "field_27465",
+    "jacket": "field_3483",
+    "leftLeg": "field_3397",
+    "ear": "field_3481",
+    "leftArm": "field_27433",
+    "body": "field_3391",
+    "leftSleeve": "field_3484",
+    "cloak": "field_3485"
+  }
+}

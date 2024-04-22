@@ -1,8 +1,0 @@
-{
-    "type": "minecraft:tadpole",
-    "isGLIB": false,
-    "bodyPartNames": [
-      "root",
-      "tail"
-    ]
-}

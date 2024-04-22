@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:frog",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "tongue": "f_233355_",
+    "rightLeg": "f_233359_",
+    "head": "f_233353_",
+    "rightArm": "f_233357_",
+    "root": "f_233351_",
+    "leftLeg": "f_233358_",
+    "croakingBody": "f_233360_",
+    "leftArm": "f_233356_",
+    "eyes": "f_233354_",
+    "body": "f_233352_"
+  }
+}

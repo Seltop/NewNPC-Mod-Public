@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:spider",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftHindLeg": "field_27506",
+    "rightFrontLeg": "field_27511",
+    "leftFrontLeg": "field_27512",
+    "leftMiddleHindLeg": "field_27508",
+    "head": "field_3583",
+    "root": "field_27504",
+    "rightHindLeg": "field_27505",
+    "leftMiddleFrontLeg": "field_27510",
+    "rightMiddleFrontLeg": "field_27509",
+    "rightMiddleHindLeg": "field_27507"
+  }
+}

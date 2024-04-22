@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cod",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "tailFin": "f_102405_",
+    "root": "f_170492_"
+  }
+}

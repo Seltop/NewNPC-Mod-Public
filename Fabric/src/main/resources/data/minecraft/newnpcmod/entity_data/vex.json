@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:vex",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightWing": "field_3602",
+    "head": "field_41711",
+    "rightArm": "field_41118",
+    "root": "field_41116",
+    "leftArm": "field_41119",
+    "body": "field_41117",
+    "leftWing": "field_3601"
+  }
+}

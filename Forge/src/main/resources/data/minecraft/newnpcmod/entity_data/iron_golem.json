@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:iron_golem",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "f_102936_",
+    "rightArm": "f_170692_",
+    "rightLeg": "f_170694_",
+    "root": "f_170691_",
+    "leftLeg": "f_170695_",
+    "leftArm": "f_170693_"
+  }
+}

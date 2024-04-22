@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:dolphin",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "tailFin": "field_4655",
+    "root": "field_27411",
+    "tail": "field_4657",
+    "body": "field_4658"
+  }
+}

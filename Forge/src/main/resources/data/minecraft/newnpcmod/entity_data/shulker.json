@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:shulker",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "f_103724_",
+    "lid": "f_103723_",
+    "base": "f_103722_"
+  }
+}

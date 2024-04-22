@@ -1,9 +1,0 @@
-{
-    "type": "minecraft:shulker",
-    "isGLIB": false,
-    "bodyPartNames": [
-      "base",
-      "lid",
-      "head"
-    ]
-}

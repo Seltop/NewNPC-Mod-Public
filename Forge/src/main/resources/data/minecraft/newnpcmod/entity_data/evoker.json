@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:evoker",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "hat": "f_102902_",
+    "rightLeg": "f_102906_",
+    "head": "f_102901_",
+    "rightArm": "f_102907_",
+    "root": "f_170686_",
+    "leftLeg": "f_102905_",
+    "leftArm": "f_102908_",
+    "arms": "f_102904_"
+  }
+}

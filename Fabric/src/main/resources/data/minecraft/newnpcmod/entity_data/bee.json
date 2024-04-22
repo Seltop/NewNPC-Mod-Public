@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:bee",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightWing": "field_20506",
+    "frontLeg": "field_20508",
+    "rightAntenna": "field_20513",
+    "backLeg": "field_20510",
+    "midLeg": "field_20509",
+    "bone": "field_20504",
+    "stinger": "field_20511",
+    "leftAntenna": "field_20512",
+    "leftWing": "field_20507"
+  }
+}

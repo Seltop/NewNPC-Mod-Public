@@ -2,6 +2,7 @@ package com.nyfaria.newnpcmod.api;
 
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.network.packets.s2c.SendExistingToPlayerPacketS2C;
+import com.nyfaria.newnpcmod.network.packets.s2c.SendPremadesToPlayerPacketS2C;
 import commonnetwork.api.Network;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -16,15 +17,34 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.LevelResource;
 import org.apache.commons.compress.utils.Lists;
 import org.apache.commons.io.FileUtils;
 
 import java.io.File;
-import java.util.List;
 
 public class NPCManager {
+    public static Object2ObjectMap<String, NPCData> PREMADE_DATA_STORE = new Object2ObjectOpenHashMap<>();
     public static Int2ObjectMap<ExistingNPCs> EXISTING_NPCS = new Int2ObjectOpenHashMap<>();
     public static Object2ObjectMap<BlockPos, Integer> POS_TO_ID = new Object2ObjectOpenHashMap<>();
+    private static final LevelResource RESOURCE = new LevelResource("new_npc_mod");
+
+    public static void loadPreMades(ServerLevel serverLevel, ServerPlayer player){
+        File file = serverLevel.getServer().getServerDirectory().toPath().resolve("new_npc_mod/presets/premade").toFile();
+        if (file.exists() && file.isDirectory()) {
+            for (File listFile : file.listFiles()) {
+                try {
+                    NPCData npcData = new NPCData();
+                    npcData.deserialize(NbtIo.readCompressed(listFile));
+                    String fileName = listFile.getName().split("\\.")[0];
+                    NPCManager.PREMADE_DATA_STORE.put(fileName,npcData);
+                } catch (Exception ignored) {
+                    ignored.printStackTrace();
+                }
+            }
+        }
+        Network.getNetworkHandler().sendToClient(new SendPremadesToPlayerPacketS2C(NPCManager.PREMADE_DATA_STORE), (ServerPlayer) player);
+    }
 
     public static void addExisting(int id, BlockPos pos, NPCData data, Level level) {
         if (level.isClientSide()) return;
@@ -60,8 +80,8 @@ public class NPCManager {
         });
         Network.getNetworkHandler().sendToClient(new SendExistingToPlayerPacketS2C(data), (ServerPlayer) player);
     }
-    public static void saveToDisk(MinecraftServer server){
-        File file = server.getServerDirectory().toPath().resolve("new_npc_mod/existing.nbt").toFile();
+    public static void saveExistingToDisk(MinecraftServer server){
+        File file = server.getWorldPath(RESOURCE).resolve("existing.nbt").toFile();
         if (!file.getParentFile().exists()) {
             file.mkdirs();
         }
@@ -76,16 +96,16 @@ public class NPCManager {
             existing.put(s+"",tag);
         });
         try {
-            NbtIo.write(existing,file);
+            NbtIo.writeCompressed(existing,file);
         } catch (Exception ignored) {
         }
     }
 
-    public static void loadFromDisk(MinecraftServer server){
-        File file = server.getServerDirectory().toPath().resolve("new_npc_mod/existing.nbt").toFile();
+    public static void loadExistingFromDisk(MinecraftServer server){
+        File file = server.getWorldPath(new LevelResource("new_npc_mod")).resolve("existing.nbt").toFile();
         if (file.exists()) {
             try {
-                CompoundTag existing = NbtIo.read(file);
+                CompoundTag existing = NbtIo.readCompressed(file);
                 for (String key : existing.getAllKeys()) {
                     CompoundTag tag = existing.getCompound(key);
                     NPCData data = new NPCData();
@@ -120,10 +140,11 @@ public class NPCManager {
                     String fileName = listFile.getName().split("\\.")[0];
                     String data = FileUtils.readFileToString(listFile);
                     CompoundTag nbtData = NbtUtils.snbtToStructure(data);
-                    NPCData npcData = NPCData.convertLegacy(nbtData);
+                    NPCData npcData = NPCData.convertLegacy(nbtData, server);
                     File newFile = server.getServerDirectory().toPath().resolve("new_npc_mod/presets/premade/" + fileName + ".nbt").toFile();
-                    NbtIo.write(npcData.serialize(), newFile);
+                    NbtIo.writeCompressed(npcData.serialize(), newFile);
                 } catch (Exception ignored) {
+                    ignored.printStackTrace();
                 }
             }
         }

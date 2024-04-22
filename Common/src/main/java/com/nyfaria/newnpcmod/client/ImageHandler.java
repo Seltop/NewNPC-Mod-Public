@@ -7,13 +7,13 @@ import com.nyfaria.newnpcmod.api.CustomSkinManager;
 import com.nyfaria.newnpcmod.api.SkinDownloader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.nbt.NbtIo;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 
 import java.awt.*;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 
 public class ImageHandler {
@@ -23,14 +23,33 @@ public class ImageHandler {
     public static void createTextures() {
         Minecraft.getInstance().getTextureManager().register(COLOR_WHEEL, makeColorWheel(1f));
         Arrays.stream(CapeEnum.values()).forEach(
-                capeEnum->{
+                capeEnum -> {
                     try {
-                        CustomSkinManager.getOrCreateCapeTexture(SkinDownloader.getTextureBufferFromURL(capeEnum.getUrl()));
+                        CustomSkinManager.getOrCreateMinecraftCapeTexture(SkinDownloader.getTextureBufferFromURL(capeEnum.getUrl()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
                 }
         );
+
+        Path dir = Path.of(System.getProperty("user.home") + "\\.lunarclient\\textures\\assets\\lunar\\cosmetics\\cloaks");
+        if (Files.isDirectory(dir)) {
+            try {
+                Files.list(dir).forEach(
+                        path -> {
+                            try {
+                                if(!path.getFileName().toString().endsWith(".mcmeta")) {
+                                    CustomSkinManager.getOrCreateLunarCapeTexture(SkinDownloader.getTextureBufferFromURL(path.toUri().toURL().toString()));
+                                }
+                            } catch (IOException e) {
+
+                            }
+                        }
+                );
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
     }
 
@@ -54,18 +73,20 @@ public class ImageHandler {
                 }
                 hue = (float) (Math.atan2(y - radius, x - radius) / PI2);
                 sat = (float) Math.sqrt((float) dist2) / (float) radius;
-                rgb = Color.HSBtoRGB(-hue-(1f/3f), sat, value);
-                buffer.setPixelRGBA(x,y, rgb);
+                rgb = Color.HSBtoRGB(-hue - (1f / 3f), sat, value);
+                buffer.setPixelRGBA(x, y, rgb);
 
             }
         }
         return new DynamicTexture(buffer);
     }
+
     static int distance2(int x1, int y1, int x2, int y2) {
         int a = x2 - x1;
         int b = y2 - y1;
         return a * a + b * b;
     }
+
     public static DynamicTexture makeColorWheelOld() {
         int rad = 200;
         NativeImage img = new NativeImage(rad, rad, false);
@@ -114,7 +135,7 @@ public class ImageHandler {
 
                     img.setPixelRGBA(i, j, FastColor.ARGB32.color(255, blueVal, greenVal, redVal));
                 } else {
-                    img.setPixelRGBA(i,j,  0xFFFFFF);
+                    img.setPixelRGBA(i, j, 0xFFFFFF);
                 }
             }
         }

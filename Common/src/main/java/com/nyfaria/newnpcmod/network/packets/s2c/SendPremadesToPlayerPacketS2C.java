@@ -11,9 +11,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public record SendPremadesToPlayerPacketS2C(Object2ObjectMap<String,NPCData> data){
     public static final ResourceLocation LOCATION = new ResourceLocation(Constants.MODID, "send_premades_to_player_s2c");
 
@@ -32,7 +29,7 @@ public record SendPremadesToPlayerPacketS2C(Object2ObjectMap<String,NPCData> dat
     public static void handle(PacketContext<SendPremadesToPlayerPacketS2C> ctx)  {
         if (Side.CLIENT.equals(ctx.side())) {
             try {
-                CommonClientClass.DATA_STORE = ctx.message().data();
+                CommonClientClass.PREMADE_DATA_STORE = ctx.message().data();
             } catch (Exception ignored) {
             }
         }

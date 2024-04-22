@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:slime",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "root": "field_27499"
+  }
+}

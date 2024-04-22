@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:strider",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightMiddleBristle": "field_27516",
+    "rightBottomBristle": "field_27515",
+    "rightLeg": "field_23353",
+    "leftMiddleBristle": "field_27519",
+    "root": "field_27514",
+    "rightTopBristle": "field_27517",
+    "leftLeg": "field_23354",
+    "leftTopBristle": "field_27518",
+    "leftBottomBristle": "field_27520",
+    "body": "field_23355"
+  }
+}

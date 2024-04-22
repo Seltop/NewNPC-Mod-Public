@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:salmon",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "root": "field_27494",
+    "bodyBack": "field_3548"
+  }
+}

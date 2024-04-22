@@ -1,9 +1,0 @@
-{
-    "type": "minecraft:guardian",
-    "isGLIB": false,
-    "bodyPartNames": [
-      "root",
-      "head",
-      "eye"
-    ]
-}

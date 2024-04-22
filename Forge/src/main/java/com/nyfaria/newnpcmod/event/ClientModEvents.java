@@ -27,6 +27,7 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void onLoadComplete(EntityRenderersEvent.AddLayers event) throws IOException {
+//        CommonClientClass.runTimeDataFix();
 //        CommonClientClass.runTimeDataGen();
     }
     @SubscribeEvent

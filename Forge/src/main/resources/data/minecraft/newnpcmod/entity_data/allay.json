@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:allay",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "f_238177_",
+    "root": "f_233302_",
+    "left_wing": "f_233307_",
+    "right_arm": "f_233304_",
+    "left_arm": "f_233305_",
+    "right_wing": "f_233306_",
+    "body": "f_233303_"
+  }
+}

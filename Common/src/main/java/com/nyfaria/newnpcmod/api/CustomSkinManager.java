@@ -22,6 +22,8 @@ public class CustomSkinManager {
     private static final Set<ByteBuffer> INVALID_TEXTURES = new HashSet<>();
     private static final Map<ByteBuffer, CustomSkinTexture> SKINS = new HashMap<>();
     private static final Map<ByteBuffer, CustomSkinTexture> CAPES = new HashMap<>();
+    private static final Map<ByteBuffer, CustomSkinTexture> LUNAR_CAPES = new HashMap<>();
+    private static final Map<ByteBuffer, CustomSkinTexture> MINECRAFT_CAPES = new HashMap<>();
 
 
     public static List<ByteBuffer> getAllSkins(){
@@ -31,7 +33,12 @@ public class CustomSkinManager {
     public static List<ByteBuffer> getAllCapes(){
         return List.copyOf(CAPES.keySet());
     }
-
+    public static List<ByteBuffer> getAllLunarCapes(){
+        return List.copyOf(LUNAR_CAPES.keySet());
+    }
+    public static List<ByteBuffer> getAllMinecraftCapes(){
+        return List.copyOf(MINECRAFT_CAPES.keySet());
+    }
 
     @Nullable
     public static CustomSkinTexture getOrCreateSkinTexture(ByteBuffer data) {
@@ -62,6 +69,12 @@ public class CustomSkinManager {
 
     @Nullable
     public static CustomSkinTexture getOrCreateCapeTexture(ByteBuffer data) {
+        if(LUNAR_CAPES.containsKey(data)){
+            return LUNAR_CAPES.get(data);
+        }
+        if(MINECRAFT_CAPES.containsKey(data)){
+            return MINECRAFT_CAPES.get(data);
+        }
         CustomSkinTexture texture = CAPES.get(data);
 
         if (texture == null) {
@@ -76,6 +89,47 @@ public class CustomSkinManager {
             texture = CustomSkinTexture.create(data);
             Minecraft.getInstance().getTextureManager().register(texture.getLocation(), texture);
             CAPES.put(data, texture);
+        }
+
+        return texture;
+    }
+    public static CustomSkinTexture getOrCreateMinecraftCapeTexture(ByteBuffer data) {
+        CustomSkinTexture texture = MINECRAFT_CAPES.get(data);
+
+        if (texture == null) {
+            if (INVALID_TEXTURES.contains(data))
+                return null;
+
+            if (!PlayerSkinImageUtil.isValidNativeImage(data)) {
+                INVALID_TEXTURES.add(data);
+                LOGGER.warn("Tried to parse invalid skin texture data during npc rendering.");
+                return null;
+            }
+            texture = CustomSkinTexture.create(data);
+            Minecraft.getInstance().getTextureManager().register(texture.getLocation(), texture);
+            MINECRAFT_CAPES.put(data, texture);
+        }
+
+        return texture;
+    }
+    public static CustomSkinTexture getOrCreateLunarCapeTexture(ByteBuffer data) {
+        CustomSkinTexture texture = LUNAR_CAPES.get(data);
+
+        if (texture == null) {
+            if (INVALID_TEXTURES.contains(data))
+                return null;
+            if(data.capacity() > 1000){
+                INVALID_TEXTURES.add(data);
+                return null;
+            }
+            if (!PlayerSkinImageUtil.isValidNativeImage(data)) {
+                INVALID_TEXTURES.add(data);
+                LOGGER.warn("Tried to parse invalid skin texture data during npc rendering.");
+                return null;
+            }
+            texture = CustomSkinTexture.create(data);
+            Minecraft.getInstance().getTextureManager().register(texture.getLocation(), texture);
+            LUNAR_CAPES.put(data, texture);
         }
 
         return texture;
@@ -111,6 +165,18 @@ public class CustomSkinManager {
                 }
             } catch (Exception ignored) {
             }
+        }
+    }
+    public static String getNeedsCoolerShoesLink(String url){
+        return "https://minecraftcapes.net/api/gallery/banner-capes/lmc/"+ getCode(url) +"/000000/000000/scale";
+    }
+    public static String getCode(String uri) {
+        System.out.println("URL: " + uri);
+        try {
+            String bannerCode = uri.substring(uri.lastIndexOf("?=") + 2);
+            return bannerCode;
+        } catch(Exception e){
+            return null;
         }
     }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:creeper",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftFrontLeg": "field_27410",
+    "rightFrontLeg": "field_27409",
+    "leftHindLeg": "field_27408",
+    "head": "field_3360",
+    "root": "field_27406",
+    "rightHindLeg": "field_27407"
+  }
+}

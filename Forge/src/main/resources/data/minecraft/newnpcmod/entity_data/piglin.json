@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:piglin",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightEar": "f_170807_",
+    "rightSleeve": "f_103375_",
+    "hat": "f_102809_",
+    "rightPants": "f_103377_",
+    "leftPants": "f_103376_",
+    "rightArm": "f_102811_",
+    "head": "f_102808_",
+    "rightLeg": "f_102813_",
+    "leftEar": "f_170808_",
+    "jacket": "f_103378_",
+    "leftLeg": "f_102814_",
+    "ear": "f_103379_",
+    "leftArm": "f_102812_",
+    "cloak": "f_103373_",
+    "leftSleeve": "f_103374_",
+    "body": "f_102810_"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:turtle",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftHindLeg": "f_170853_",
+    "rightFrontLeg": "f_170854_",
+    "leftFrontLeg": "f_170855_",
+    "head": "f_103492_",
+    "eggBelly": "f_103983_",
+    "rightHindLeg": "f_170852_",
+    "body": "f_103493_"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:sniffer",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "f_273862_",
+    "root": "f_271235_"
+  }
+}

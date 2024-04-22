@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:armor_stand",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightBodyStick": "field_27391",
+    "shoulderStick": "field_3313",
+    "hat": "field_3394",
+    "rightLeg": "field_3392",
+    "head": "field_3398",
+    "rightArm": "field_3401",
+    "leftLeg": "field_3397",
+    "leftArm": "field_27433",
+    "leftBodyStick": "field_27392",
+    "body": "field_3391",
+    "basePlate": "field_3312"
+  }
+}

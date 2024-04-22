@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.nyfaria.newnpcmod.api.BodyPart;
+import com.nyfaria.newnpcmod.api.BodyPartTransforms;
 import com.nyfaria.newnpcmod.client.models.CustomPlayerModel;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,7 +24,7 @@ public class CustomCapeLayer extends RenderLayer<NPCEntity, CustomPlayerModel<NP
    }
 
    public void render(PoseStack pMatrixStack, MultiBufferSource pBuffer, int pPackedLight, NPCEntity pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) {
-      if (!pLivingEntity.isInvisible() && pLivingEntity.getNpcData().getCapeEnum() != null) {
+      if (!pLivingEntity.isInvisible() && pLivingEntity.getNpcData().hasCape()) {
          ItemStack itemstack = pLivingEntity.getItemBySlot(EquipmentSlot.CHEST);
          if (!itemstack.is(Items.ELYTRA)) {
             pMatrixStack.pushPose();
@@ -49,12 +50,7 @@ public class CustomCapeLayer extends RenderLayer<NPCEntity, CustomPlayerModel<NP
             if (pLivingEntity.isCrouching()) {
                f1 += 25.0F;
             }
-            if(pLivingEntity.getNpcData().getBodyPartTransforms().containsKey("cape")) {
-               pMatrixStack.translate(pLivingEntity.getNpcData().getBodyPartTransforms().get("cape").z, pLivingEntity.getNpcData().getBodyPartTransforms().get("cape").y, pLivingEntity.getNpcData().getBodyPartTransforms().get("cape").z);
-               pMatrixStack.mulPose(Axis.XP.rotationDegrees((float) pLivingEntity.getNpcData().getBodyPartTransforms().get("cape").xRot));
-               pMatrixStack.mulPose(Axis.ZP.rotationDegrees((float) pLivingEntity.getNpcData().getBodyPartTransforms().get("cape").zRot));
-               pMatrixStack.mulPose(Axis.YP.rotationDegrees((float) pLivingEntity.getNpcData().getBodyPartTransforms().get("cape").yRot));
-            }
+
             VertexConsumer vertexconsumer = pBuffer.getBuffer(RenderType.entitySolid(pLivingEntity.getCloakTextureLocation()));
             this.getParentModel().renderCloak(pMatrixStack, vertexconsumer, pPackedLight, OverlayTexture.NO_OVERLAY);
             pMatrixStack.popPose();

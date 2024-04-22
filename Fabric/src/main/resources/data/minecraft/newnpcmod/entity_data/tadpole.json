@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:tadpole",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "root": "field_37933",
+    "tail": "field_37934"
+  }
+}

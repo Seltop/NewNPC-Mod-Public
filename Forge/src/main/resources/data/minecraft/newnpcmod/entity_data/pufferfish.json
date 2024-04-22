@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:pufferfish",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightBlueFin": "f_170833_",
+    "root": "f_170831_",
+    "leftBlueFin": "f_170832_"
+  }
+}

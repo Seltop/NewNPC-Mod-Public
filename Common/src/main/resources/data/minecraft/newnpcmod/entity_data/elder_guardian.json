@@ -1,9 +1,0 @@
-{
-    "type": "minecraft:elder_guardian",
-    "isGLIB": false,
-    "bodyPartNames": [
-      "root",
-      "head",
-      "eye"
-    ]
-}

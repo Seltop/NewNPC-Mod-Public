@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:snow_golem",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "upperBody": "f_170961_",
+    "head": "f_103839_",
+    "rightArm": "f_170963_",
+    "root": "f_170960_",
+    "leftArm": "f_170962_"
+  }
+}

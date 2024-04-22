@@ -4,7 +4,6 @@ import com.nyfaria.newnpcmod.client.widgets.api.ParentWidget;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -15,6 +14,7 @@ public class ScrollingButtonListWidget<T extends GuiEventListener> extends Paren
     public int currentY = 0;
     public int scroll = 0;
     private List<AbstractButton> buttons = new ArrayList<>();
+
     public ScrollingButtonListWidget(@Nullable T parent, int pX, int pY, int pWidth, int pHeight, Component pMessage) {
         super(parent, pX, pY, pWidth, pHeight, pMessage);
     }
@@ -24,14 +24,21 @@ public class ScrollingButtonListWidget<T extends GuiEventListener> extends Paren
         buttons.clear();
         currentY = 0;
     }
+
     public void addButton(AbstractButton button) {
+        addButton(button, false);
+    }
+
+    public void addButton(AbstractButton button, boolean matchWidth) {
         button.setX(this.getX() + 2);
         button.setY(this.getY() + currentY + scroll);
-        button.setWidth(this.width - 4);
+        if (matchWidth)
+            button.setWidth(this.width - 4);
         buttons.add(button);
         currentY += button.getHeight() + 1;
         this.addRenderableWidget(button);
     }
+
     @Override
     public boolean doesScissor() {
         return true;
@@ -44,8 +51,8 @@ public class ScrollingButtonListWidget<T extends GuiEventListener> extends Paren
 
     @Override
     public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
-        int change = (int)(pDelta * 10);
-        if (scroll + change <= 0  && scroll + change >= -((buttons.stream().count() - 10) * 21)) {
+        int change = (int) (pDelta * 10);
+        if (scroll + change <= 0 && scroll + change >= -((buttons.stream().count() - 10) * 21)) {
             buttons.forEach(button -> button.setY(button.getY() + (int) (pDelta * 10)));
             scroll += (int) (pDelta * 10);
         }

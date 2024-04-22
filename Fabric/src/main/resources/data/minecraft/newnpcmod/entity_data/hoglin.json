@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:hoglin",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightEar": "field_22228",
+    "leftFrontLeg": "field_27422",
+    "rightFrontLeg": "field_27421",
+    "leftHindLeg": "field_27424",
+    "head": "field_22227",
+    "leftEar": "field_22229",
+    "rightHindLeg": "field_27423",
+    "mane": "field_25484",
+    "body": "field_22230"
+  }
+}

@@ -41,7 +41,6 @@ public abstract class ParentWidget<T extends GuiEventListener> extends AbstractW
 
     public abstract void init(boolean rebuild);
 
-
     protected abstract void renderBackground(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick);
 
     protected abstract void renderForeground(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick);
@@ -170,20 +169,24 @@ public abstract class ParentWidget<T extends GuiEventListener> extends AbstractW
     @Override
     public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
         if (this.active && this.visible) {
-            for (GuiEventListener guieventlistener : this.children()) {
-                if (guieventlistener.mouseClicked(pMouseX, pMouseY, pButton)) {
-                    this.setFocused(guieventlistener);
-                    if (pButton == 0) {
-                        this.setDragging(true);
-                    }
+            if(this.isMouseOver(pMouseX, pMouseY)){
+                for (GuiEventListener guieventlistener : this.children()) {
+                    if (guieventlistener.mouseClicked(pMouseX, pMouseY, pButton)) {
+                        this.setFocused(guieventlistener);
+                        if (pButton == 0) {
+                            this.setDragging(true);
+                        }
 
-                    return true;
+                        return true;
+                    }
                 }
             }
         }
 
         return false;
     }
+
+
 
     public boolean mouseReleased(double pMouseX, double pMouseY, int pButton) {
         this.setDragging(false);

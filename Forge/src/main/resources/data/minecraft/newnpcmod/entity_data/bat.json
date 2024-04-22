@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:bat",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftWingTip": "f_102189_",
+    "rightWing": "f_102186_",
+    "head": "f_102184_",
+    "root": "f_170425_",
+    "rightWingTip": "f_102188_",
+    "body": "f_102185_",
+    "leftWing": "f_102187_"
+  }
+}

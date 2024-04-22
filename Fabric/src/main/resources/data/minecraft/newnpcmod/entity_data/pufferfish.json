@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:pufferfish",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightBlueFin": "field_27469",
+    "root": "field_27467",
+    "leftBlueFin": "field_27468"
+  }
+}

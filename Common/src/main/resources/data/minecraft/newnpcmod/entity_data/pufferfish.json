@@ -1,9 +1,0 @@
-{
-    "type": "minecraft:pufferfish",
-    "isGLIB": false,
-    "bodyPartNames": [
-      "root",
-      "leftBlueFin",
-      "rightBlueFin"
-    ]
-}

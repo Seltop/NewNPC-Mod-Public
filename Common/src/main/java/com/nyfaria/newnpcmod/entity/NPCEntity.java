@@ -14,11 +14,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ArrowItem;
@@ -47,7 +50,7 @@ public class NPCEntity extends PathfinderMob {
     public static EntityDataAccessor<NPCData> NPC_DATA = SynchedEntityData.defineId(NPCEntity.class, DataSerializerInit.NPC_DATA);
     public static EntityDataAccessor<Integer> NPC_ID = SynchedEntityData.defineId(NPCEntity.class, EntityDataSerializers.INT);
     public UUID rotatorTarget = null;
-
+    public LivingEntity currentEntity = null;
     public NPCEntity(EntityType<NPCEntity> $$0, Level $$1) {
         super($$0, $$1);
     }
@@ -70,6 +73,9 @@ public class NPCEntity extends PathfinderMob {
 
     public NPCData getNpcData() {
         return this.entityData.get(NPC_DATA);
+    }
+    public void setNpcData(NPCData npcData) {
+        this.entityData.set(NPC_DATA, npcData);
     }
 
     @Override
@@ -100,6 +106,26 @@ public class NPCEntity extends PathfinderMob {
         this.entityData.set(NPC_DATA, npcData);
         this.entityData.set(NPC_ID, $$0.getInt("npcId"));
 
+    }
+
+    @Override
+    public void tick() {
+        if(getNpcData().getHurtTime())
+            this.hurtTime = 10;
+        if(currentEntity!=null) {
+            currentEntity.tick();
+            this.fixupDimensions();
+            currentEntity.hurtTime = this.hurtTime;
+        }
+        super.tick();
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose $$0) {
+        if(currentEntity!=null) {
+            return currentEntity.getDimensions($$0);
+        }
+        return super.getDimensions($$0);
     }
 
     @Override
@@ -268,6 +294,7 @@ public class NPCEntity extends PathfinderMob {
         }
     }
 
+
     @Override
     public boolean hurt(DamageSource $$0, float $$1) {
         if($$0 == level().damageSources().genericKill()){
@@ -298,6 +325,9 @@ public class NPCEntity extends PathfinderMob {
     }
 
     public ResourceLocation getSkinTextureLocation() {
+        if(this.entityData.get(NPC_DATA).getCachedSkinData() == null){
+            return new ResourceLocation("textures/entity/player/wide/steve.png");
+        }
         return CustomSkinManager.getOrCreateSkinTexture(this.entityData.get(NPC_DATA).getCachedSkinData()).getLocation();
     }
 }

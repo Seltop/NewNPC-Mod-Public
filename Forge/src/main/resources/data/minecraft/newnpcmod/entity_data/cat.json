@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:cat",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightFrontLeg": "f_170756_",
+    "leftFrontLeg": "f_170755_",
+    "leftHindLeg": "f_170753_",
+    "head": "f_103135_",
+    "rightHindLeg": "f_170754_",
+    "tail1": "f_103133_",
+    "body": "f_103136_",
+    "tail2": "f_103134_"
+  }
+}

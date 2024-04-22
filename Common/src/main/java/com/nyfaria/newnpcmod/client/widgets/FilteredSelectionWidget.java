@@ -31,10 +31,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.BiFunction;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.SelectionEntry<T>> extends AbstractWidget implements GuiEventListener {
@@ -83,7 +82,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
     /**
      * Called to check if the text is valid
      */
-    private Predicate<String> filter = Objects::nonNull;
+    private BiPredicate<String, E> filter;
     private BiFunction<String, Integer, FormattedCharSequence> formatter = (p_94147_, p_94148_) -> FormattedCharSequence.forward(p_94147_, Style.EMPTY);
 
     public FilteredSelectionWidget(int x, int y, int width, Component title, Consumer<T> selectCallback) {
@@ -194,7 +193,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
                 this.moveCursorTo(this.font.plainSubstrByWidth(s, i).length() + this.displayPos);
                 return true;
             } else if (visible && active && pMouseX >= x && pMouseX <= x + width && pMouseY >= y && pMouseY <= y + getHeight()) {
-                int maxX = x + width - (entries.size() > 4 ? 5 : 0);
+                int maxX = x + width - (entries.size() > 4 ? 1 : 0);
                 int maxY = y + ENTRY_HEIGHT * Math.min(entries.size() + 1, 5);
                 if (extended && pMouseX < maxX && pMouseY > (y + ENTRY_HEIGHT) && pMouseY < maxY) {
                     setSelected(getEntryAtPosition(pMouseX, pMouseY), true);
@@ -329,17 +328,15 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
      * Sets the text of the textbox, and moves the cursor to the end.
      */
     public void setValue(String pText) {
-        if (this.filter.test(pText)) {
-            if (pText.length() > this.maxLength) {
-                this.value = pText.substring(0, this.maxLength);
-            } else {
-                this.value = pText;
-            }
-
-            this.moveCursorToEnd();
-            this.setHighlightPos(this.cursorPos);
-            this.onValueChange(pText);
+        if (pText.length() > this.maxLength) {
+            this.value = pText.substring(0, this.maxLength);
+        } else {
+            this.value = pText;
         }
+
+        this.moveCursorToEnd();
+        this.setHighlightPos(this.cursorPos);
+        this.onValueChange(pText);
     }
 
     /**
@@ -351,7 +348,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
         return this.value.substring(i, j);
     }
 
-    public void setFilter(Predicate<String> pValidator) {
+    public void setFilter(BiPredicate<String, E> pValidator) {
         this.filter = pValidator;
     }
 
@@ -370,12 +367,10 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
         }
 
         String s1 = (new StringBuilder(this.value)).replace(i, j, s).toString();
-        if (this.filter.test(s1)) {
-            this.value = s1;
-            this.setCursorPosition(i + l);
-            this.setHighlightPos(this.cursorPos);
-            this.onValueChange(this.value);
-        }
+        this.value = s1;
+        this.setCursorPosition(i + l);
+        this.setHighlightPos(this.cursorPos);
+        this.onValueChange(this.value);
     }
 
     private void onValueChange(String pNewText) {
@@ -422,10 +417,8 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
                 int k = Math.max(i, this.cursorPos);
                 if (j != k) {
                     String s = (new StringBuilder(this.value)).delete(j, k).toString();
-                    if (this.filter.test(s)) {
-                        this.value = s;
-                        this.moveCursorTo(j);
-                    }
+                    this.value = s;
+                    this.moveCursorTo(j);
                 }
             }
         }
@@ -872,10 +865,17 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
     }
 
     public boolean testFilter(E object) {
-        return true;
+        if(filter == null)
+            return true;
+        return filter.test(value, object);
     }
 
-    public record SelectionEntry<T>(T object, Component message) implements GuiEventListener {
+    public record SelectionEntry<T>(T object, Component message,
+                                    @Nullable ResourceLocation icon) implements GuiEventListener {
+        public SelectionEntry(T object, Component message) {
+            this(object, message, null);
+        }
+
         public void render(GuiGraphics guiGraphics, @Nullable Component title, int x, int y, int width, boolean hovered, int fgColor, float alpha) {
             if (hovered) {
                 guiGraphics.fill(x, y, x + width, y + ENTRY_HEIGHT, 0xFFA0A0A0);
@@ -887,12 +887,15 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
             FormattedText formattedMessage = font.substrByWidth(this.message, width - titleWidth - 3);
             FormattedText composite = title == null ? FormattedText.composite(formattedMessage) : FormattedText.composite(title, formattedMessage);
             FormattedCharSequence text = Language.getInstance().getVisualOrder(composite);
-
-            guiGraphics.drawString(font, text, x + 1, y + 1, fgColor | Mth.ceil(alpha * 255.0F) << 24);
+            if (icon != null) {
+                guiGraphics.blit(icon, x + 1, y + 1, 0, 0, 8, 8, 8, 8);
+            }
+            guiGraphics.drawString(font, text, x + 1 + (icon == null ? 0 : 8), y + 1, fgColor | Mth.ceil(alpha * 255.0F) << 24);
         }
 
         @Override
-        public void setFocused(boolean focused) {}
+        public void setFocused(boolean focused) {
+        }
 
         @Override
         public boolean isFocused() {

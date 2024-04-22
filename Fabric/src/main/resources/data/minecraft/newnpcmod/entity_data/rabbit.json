@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:rabbit",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightEar": "field_27487",
+    "rightFrontLeg": "field_27485",
+    "leftFrontLeg": "field_27484",
+    "rightRearFoot": "field_27481",
+    "head": "field_27486",
+    "nose": "field_3530",
+    "leftEar": "field_27488",
+    "rightHaunch": "field_27483",
+    "leftHaunch": "field_27482",
+    "leftRearFoot": "field_27480",
+    "tail": "field_3524",
+    "body": "field_3528"
+  }
+}

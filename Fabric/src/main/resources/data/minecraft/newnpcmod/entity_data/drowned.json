@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:drowned",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "hat": "field_3394",
+    "rightLeg": "field_3392",
+    "head": "field_3398",
+    "rightArm": "field_3401",
+    "leftLeg": "field_3397",
+    "leftArm": "field_27433",
+    "body": "field_3391"
+  }
+}

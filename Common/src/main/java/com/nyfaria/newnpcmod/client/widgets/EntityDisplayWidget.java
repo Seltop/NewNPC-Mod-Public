@@ -16,13 +16,19 @@ public class EntityDisplayWidget<T extends LivingEntity> extends AbstractButton 
     private Consumer<T> preRender;
     private Consumer<T> postRender;
     private OnPress onPress;
+    private float rotation;
+
 
     public EntityDisplayWidget(int x, int y, int width, int height, T entity, Consumer<T> preRender, Consumer<T> postRender, OnPress onPress) {
+        this(x, y, width, height, entity, preRender, postRender, onPress, 0);
+    }
+    public EntityDisplayWidget(int x, int y, int width, int height, T entity, Consumer<T> preRender, Consumer<T> postRender, OnPress onPress, float rotation) {
         super(x, y, width, height, Component.empty());
         this.entity = entity;
         this.preRender = preRender;
         this.postRender = postRender;
         this.onPress = onPress;
+        this.rotation = rotation;
     }
 
     @Override
@@ -37,7 +43,7 @@ public class EntityDisplayWidget<T extends LivingEntity> extends AbstractButton 
             guiGraphics.fill(getX(), getY(), getX() + width, getY() + height, 0xFFFFFFFF);
         }
         guiGraphics.fill(getX()+1, getY()+1, getX() + width-1, getY() + height-1, 0xFF000000);
-        InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, getX()+30, getY() + height, 30, 0, 0, entity);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, getX()+30, getY() + height, 30, 0, this.rotation, entity);
         postRender.accept(entity);
     }
 

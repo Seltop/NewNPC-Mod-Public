@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:skeleton_horse",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftFrontLeg": "f_170642_",
+    "rightFrontLeg": "f_170666_",
+    "leftHindLeg": "f_170665_",
+    "rightHindBabyLeg": "f_170643_",
+    "rightHindLeg": "f_170664_",
+    "rightFrontBabyLeg": "f_170645_",
+    "leftHindBabyLeg": "f_170644_",
+    "tail": "f_102761_",
+    "leftFrontBabyLeg": "f_170646_",
+    "headParts": "f_102752_",
+    "body": "f_102751_"
+  }
+}

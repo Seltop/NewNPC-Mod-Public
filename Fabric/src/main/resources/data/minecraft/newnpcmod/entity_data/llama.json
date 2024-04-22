@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:llama",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftFrontLeg": "field_27448",
+    "rightFrontLeg": "field_27447",
+    "leftHindLeg": "field_27446",
+    "leftChest": "field_27450",
+    "head": "field_27443",
+    "rightChest": "field_27449",
+    "rightHindLeg": "field_27445",
+    "body": "field_27444"
+  }
+}

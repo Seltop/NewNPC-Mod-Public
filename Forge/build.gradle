@@ -77,6 +77,8 @@ mixin {
     // Enables exporting mixin-changed classes to .mixin.out in the run folder
     debug.export = true
 }
+
+jarJar.enable();
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly project(":Common")
@@ -86,23 +88,29 @@ dependencies {
     }
     annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
     implementation fg.deobf('mysticdrew:common-networking-forge:1.0.1-1.20.1')
+
+
+    minecraftLibrary(fg.deobf('com.example:marvin:1.5.5'))
+    jarJar(group: 'com.example', name: 'marvin', version: '[1.0,2.0)')
+
+    implementation(fg.deobf('com.example:oculus:1.6.9'))
 }
 
 tasks.withType(JavaCompile) {
     source(project(":Common").sourceSets.main.allSource)
 }
-def resourceTargets = ['META-INF/mods.toml', 'pack.mcmeta', "${mod_id}.mixins.json".toString(),'fabric.mod.json']
+def resourceTargets = ['META-INF/mods.toml', 'pack.mcmeta', "${mod_id}.mixins.json".toString(), 'fabric.mod.json']
 def intoTargets = ["$rootDir/out/production/resources/", "$rootDir/out/production/${project.name}.main/", "$rootDir/bin/main/"]
 def replaceProperties =
         [
-                mod_id: mod_id,
-                mod_name: mod_name,
-                mod_version: version,
-                mod_authors: mod_author,
-                mod_description: mod_description,
+                mod_id                 : mod_id,
+                mod_name               : mod_name,
+                mod_version            : version,
+                mod_authors            : mod_author,
+                mod_description        : mod_description,
                 minecraft_version_range: minecraft_version_range,
-                forge_version_range: forge_version_range,
-                loader_version_range: loader_version_range]
+                forge_version_range    : forge_version_range,
+                loader_version_range   : loader_version_range]
 processResources {
     from project(":Common").sourceSets.main.resources
     inputs.properties replaceProperties
@@ -144,7 +152,7 @@ publishing {
 }
 reg.configureJarTask(tasks.jarJar)
 publishMods {
-    if(publishForge) {
+    if (publishForge) {
         file = jar.archiveFile
         changelog = project(":Common").file("changelog.md").text
         type = STABLE

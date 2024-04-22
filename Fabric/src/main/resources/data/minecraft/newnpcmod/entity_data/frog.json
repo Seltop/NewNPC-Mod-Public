@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:frog",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "tongue": "field_37923",
+    "head": "field_37921",
+    "rightArm": "field_37925",
+    "rightLeg": "field_37927",
+    "root": "field_37919",
+    "leftLeg": "field_37926",
+    "croakingBody": "field_38448",
+    "leftArm": "field_37924",
+    "eyes": "field_37922",
+    "body": "field_37920"
+  }
+}

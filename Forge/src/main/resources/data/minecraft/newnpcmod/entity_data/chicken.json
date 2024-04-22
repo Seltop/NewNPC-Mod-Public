@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:chicken",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightWing": "f_170487_",
+    "head": "f_102381_",
+    "rightLeg": "f_170485_",
+    "redThing": "f_102388_",
+    "leftLeg": "f_170486_",
+    "beak": "f_102387_",
+    "body": "f_102382_",
+    "leftWing": "f_170488_"
+  }
+}

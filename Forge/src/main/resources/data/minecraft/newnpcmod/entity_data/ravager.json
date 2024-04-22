@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:ravager",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftHindLeg": "f_170885_",
+    "neck": "f_103605_",
+    "rightFrontLeg": "f_170886_",
+    "leftFrontLeg": "f_170887_",
+    "mouth": "f_103599_",
+    "head": "f_103598_",
+    "root": "f_170883_",
+    "rightHindLeg": "f_170884_"
+  }
+}

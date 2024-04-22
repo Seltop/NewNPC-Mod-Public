@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:hoglin",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightEar": "f_102726_",
+    "leftFrontLeg": "f_170636_",
+    "rightFrontLeg": "f_170635_",
+    "leftHindLeg": "f_170638_",
+    "head": "f_102725_",
+    "leftEar": "f_102727_",
+    "rightHindLeg": "f_170637_",
+    "mane": "f_102733_",
+    "body": "f_102728_"
+  }
+}

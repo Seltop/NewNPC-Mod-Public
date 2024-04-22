@@ -105,6 +105,8 @@ public class PlayerSkinImageUtil {
     }
 
     public static boolean isValidNativeImage(ByteBuffer data) {
+        if(data == null)
+            return false;
         try (MemoryStack memoryStack = MemoryStack.stackPush()) {
             ByteBuffer lwjglData = memoryStack.malloc(data.capacity());
             lwjglData.put(data);
@@ -114,7 +116,7 @@ public class PlayerSkinImageUtil {
             try (NativeImage image = NativeImage.read(lwjglData)) {
                 return true;
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             return false;
         }
     }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:wolf",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightFrontLeg": "field_27540",
+    "upperBody": "field_3619",
+    "leftFrontLeg": "field_27541",
+    "leftHindLeg": "field_27539",
+    "realHead": "field_20788",
+    "head": "field_3621",
+    "rightHindLeg": "field_27538",
+    "realTail": "field_20789",
+    "tail": "field_3617",
+    "body": "field_3623"
+  }
+}

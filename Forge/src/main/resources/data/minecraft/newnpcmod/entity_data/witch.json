@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:witch",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "hat": "f_104037_",
+    "hatRim": "f_104038_",
+    "head": "f_104036_",
+    "rightLeg": "f_171048_",
+    "nose": "f_104044_",
+    "root": "f_171047_",
+    "leftLeg": "f_171049_"
+  }
+}

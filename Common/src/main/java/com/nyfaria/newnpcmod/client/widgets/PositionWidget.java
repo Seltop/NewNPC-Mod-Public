@@ -57,7 +57,7 @@ public class PositionWidget extends ParentWidget<NPCScreen> {
         ResourceLocation entityRl = BuiltInRegistries.ENTITY_TYPE.getKey(parent.entity.getNpcData().getEntityType());
         Registry<EntityData> entityDataRegistry = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess());
         EntityData eData = entityDataRegistry.get(entityRl);
-        for (String bp : eData.bodyPartNames()) {
+        for (String bp : eData.bodyPartNames().keySet()) {
             bodyPartSelection.addEntry(new FilteredSelectionWidget.SelectionEntry<>(bp, Component.literal(bp)));
         }
         addRenderableWidget(bodyPartSelection);

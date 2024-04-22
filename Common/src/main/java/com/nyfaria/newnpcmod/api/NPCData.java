@@ -1,19 +1,28 @@
 package com.nyfaria.newnpcmod.api;
 
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.minecraft.MinecraftProfileTexture;
+import com.mojang.authlib.minecraft.MinecraftSessionService;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.Map;
+import java.util.UUID;
 
 public class NPCData {
     @Nullable
@@ -27,7 +36,7 @@ public class NPCData {
     private ResourceLocation fileSkin = new ResourceLocation("textures/entity/steve.png");
     private ResourceLocation fileCape = new ResourceLocation("textures/entity/steve.png");
     @Nullable
-    private CapeEnum capeEnum = null;
+    private boolean hasCape = false;
     @Nullable
     private URL capeUrl = null;
     @Nullable
@@ -45,12 +54,30 @@ public class NPCData {
     private double zTrans = 0;
     private double elytraProgress = 0;
     private boolean activated = true;
+    private int scale = 5;
+    private boolean hasLivingAnimations = false;
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
     private final NonNullList<ItemStack> handItems = NonNullList.withSize(2, ItemStack.EMPTY);
 
     public NPCData() {
+    }
+
+    public int getScale() {
+        return scale;
+    }
+
+    public void setScale(int scale) {
+        this.scale = scale;
+    }
+
+    public boolean isHasLivingAnimations() {
+        return hasLivingAnimations;
+    }
+
+    public void setHasLivingAnimations(boolean hasLivingAnimations) {
+        this.hasLivingAnimations = hasLivingAnimations;
     }
 
     public double getElytraProgress() {
@@ -63,12 +90,12 @@ public class NPCData {
 
     private boolean isSneaking = false;
 
-    public CapeEnum getCapeEnum() {
-        return capeEnum;
+    public boolean hasCape() {
+        return hasCape;
     }
 
-    public void setCapeEnum(CapeEnum capeEnum) {
-        this.capeEnum = capeEnum;
+    public void setHasCape(boolean hasCape) {
+        this.hasCape = hasCape;
     }
 
     public boolean getHurtTime() {
@@ -264,7 +291,6 @@ public class NPCData {
     }
 
 
-
     public CompoundTag serialize() {
         CompoundTag tag = new CompoundTag();
         if (skinUrl != null) {
@@ -278,9 +304,8 @@ public class NPCData {
         tag.putString("name", name);
         tag.putString("fileSkin", fileSkin.toString());
         tag.putString("fileCape", fileCape.toString());
-        if (capeEnum != null) {
-            tag.putString("capeEnum", capeEnum.getSerializedName());
-        }
+        tag.putBoolean("hasCape", hasCape);
+        tag.putBoolean("isSneaking", isSneaking);
 
         if (capeUrl != null) {
             tag.putString("capeUrl", capeUrl.toString());
@@ -314,6 +339,9 @@ public class NPCData {
         tag.put("items", itemsTag);
         tag.putDouble("elytraProgress", elytraProgress);
         tag.putBoolean("activated", activated);
+        tag.putInt("scale", scale);
+        tag.putBoolean("hasLivingAnimations", hasLivingAnimations);
+        tag.putBoolean("hurtTime", hurtTime);
         return tag;
     }
 
@@ -329,9 +357,9 @@ public class NPCData {
         name = compoundTag.getString("name");
         fileSkin = new ResourceLocation(compoundTag.getString("fileSkin"));
         fileCape = new ResourceLocation(compoundTag.getString("fileCape"));
-        if (compoundTag.contains("capeEnum")) {
-            capeEnum = CapeEnum.byName(compoundTag.getString("capeEnum"));
-        }
+
+        hasCape = compoundTag.getBoolean("hasCape");
+        isSneaking = compoundTag.getBoolean("isSneaking");
         if (compoundTag.contains("capeUrl")) {
             capeUrl = null;
         }
@@ -362,13 +390,79 @@ public class NPCData {
         }
         elytraProgress = compoundTag.getDouble("elytraProgress");
         activated = compoundTag.getBoolean("activated");
+        scale = compoundTag.getInt("scale");
+        hasLivingAnimations = compoundTag.getBoolean("hasLivingAnimations");
+        hurtTime = compoundTag.getBoolean("hurtTime");
     }
 
-    public static NPCData convertLegacy(CompoundTag compoundTag) {
+    public static NPCData convertLegacy(CompoundTag compoundTag, MinecraftServer server) throws IOException {
         NPCData npcData = new NPCData();
         npcData.setxRot(compoundTag.getDouble("xRot"));
+        npcData.setScale(compoundTag.getInt("size"));
+        if (compoundTag.contains("Puppethead")) {
+            CompoundTag headConfig = compoundTag.getCompound("NpcModelData").getCompound("HeadConfig");
+            CompoundTag puppetHead = compoundTag.getCompound("PuppetHead");
+            BodyPartTransforms headTransform = new BodyPartTransforms("head", headConfig.getFloat("TransX"), headConfig.getFloat("TransY"), headConfig.getFloat("TransZ"), Math.toDegrees(puppetHead.getDouble("RotationX")), Math.toDegrees(puppetHead.getDouble("RotationY")), Math.toDegrees(puppetHead.getFloat("RotationZ")));
+            npcData.getBodyPartTransforms().put("head", headTransform);
+        }
+        if (compoundTag.contains("PuppetBody")) {
+            CompoundTag bodyConfig = compoundTag.getCompound("NpcModelData").getCompound("BodyConfig");
+            CompoundTag puppetBody = compoundTag.getCompound("PuppetBody");
+            BodyPartTransforms bodyTransform = new BodyPartTransforms("body", Math.toDegrees(bodyConfig.getFloat("TransX")), Math.toDegrees(bodyConfig.getFloat("TransY")), Math.toDegrees(bodyConfig.getFloat("TransZ")), Math.toDegrees(puppetBody.getDouble("RotationX")), Math.toDegrees(puppetBody.getDouble("RotationY")), Math.toDegrees(puppetBody.getFloat("RotationZ")));
+            npcData.getBodyPartTransforms().put("body", bodyTransform);
+        }
+        if (compoundTag.contains("PuppetLArm")) {
+            CompoundTag armConfig = compoundTag.getCompound("NpcModelData").getCompound("ArmsConfig");
+            CompoundTag puppetArm = compoundTag.getCompound("PuppetLArm");
+            BodyPartTransforms armTransform = new BodyPartTransforms("left_arm", armConfig.getFloat("TransX"), armConfig.getFloat("TransY"), armConfig.getFloat("TransZ"), Math.toDegrees(puppetArm.getDouble("RotationX")), Math.toDegrees(puppetArm.getDouble("RotationY")), Math.toDegrees(puppetArm.getFloat("RotationZ")));
+            npcData.getBodyPartTransforms().put("left_arm", armTransform);
+        }
+        if (compoundTag.contains("PuppetRArm")) {
+            CompoundTag armConfig = compoundTag.getCompound("NpcModelData").getCompound("ArmsConfig");
+            CompoundTag puppetArm = compoundTag.getCompound("PuppetRArm");
+            BodyPartTransforms armTransform = new BodyPartTransforms("right_arm", armConfig.getFloat("TransX"), armConfig.getFloat("TransY"), armConfig.getFloat("TransZ"), Math.toDegrees(puppetArm.getDouble("RotationX")), Math.toDegrees(puppetArm.getDouble("RotationY")), Math.toDegrees(puppetArm.getFloat("RotationZ")));
+            npcData.getBodyPartTransforms().put("right_arm", armTransform);
+        }
+        if (compoundTag.contains("PuppetLLeg")) {
+            CompoundTag legConfig = compoundTag.getCompound("NpcModelData").getCompound("LegsConfig");
+            CompoundTag puppetLeg = compoundTag.getCompound("PuppetLLeg");
+            BodyPartTransforms legTransform = new BodyPartTransforms("left_leg", legConfig.getFloat("TransX"), legConfig.getFloat("TransY"), legConfig.getFloat("TransZ"), Math.toDegrees(puppetLeg.getDouble("RotationX")), Math.toDegrees(puppetLeg.getDouble("RotationY")), Math.toDegrees(puppetLeg.getFloat("RotationZ")));
+            npcData.getBodyPartTransforms().put("left_leg", legTransform);
+        }
+        if (compoundTag.contains("PuppetRLeg")) {
+            CompoundTag legConfig = compoundTag.getCompound("NpcModelData").getCompound("LegsConfig");
+            CompoundTag puppetLeg = compoundTag.getCompound("PuppetRLeg");
+            BodyPartTransforms legTransform = new BodyPartTransforms("right_leg", legConfig.getFloat("TransX"), legConfig.getFloat("TransY"), legConfig.getFloat("TransZ"), Math.toDegrees(puppetLeg.getDouble("RotationX")), Math.toDegrees(puppetLeg.getDouble("RotationY")), Math.toDegrees(puppetLeg.getFloat("RotationZ")));
+            npcData.getBodyPartTransforms().put("right_leg", legTransform);
+        }
+
+        if (compoundTag.getShort("HurtTime") > 0) {
+            npcData.setHurtTime(true);
+        }
+        if(compoundTag.contains("Sneaking")) {
+            npcData.setSneaking(compoundTag.getBoolean("Sneaking"));
+        }
+        if(compoundTag.contains("ShowName")) {
+            npcData.setShowName(compoundTag.getInt("ShowName") == 1);
+        }
+        if(compoundTag.contains("SkinUsername")) {
+            GameProfile gameProfile = NbtUtils.readGameProfile(compoundTag.getCompound("SkinUsername"));
+            MinecraftSessionService sessionService = server.getSessionService();
+            Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> textures = sessionService.getTextures(gameProfile, true);
+            if(textures.isEmpty()) {
+                return npcData;
+            }
+            MinecraftProfileTexture skinProfileTexture = textures.get(MinecraftProfileTexture.Type.SKIN);
+            if(skinProfileTexture == null) {
+                return npcData;
+            }
+            npcData.setSkinUrl(new URL(skinProfileTexture.getUrl()));
+            npcData.setInvalidSKinUrl(false);
+            npcData.setUrlSkinType(SkinType.DEFAULT);
+            npcData.setName(compoundTag.getString("Name"));
+            npcData.setCachedSkinData(SkinDownloader.getTextureBufferFromURL(skinProfileTexture.getUrl()));
+        }
         return npcData;
 
     }
-
 }

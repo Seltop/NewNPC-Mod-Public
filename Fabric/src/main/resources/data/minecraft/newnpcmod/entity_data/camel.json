@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:camel",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "field_40464",
+    "root": "field_40463"
+  }
+}

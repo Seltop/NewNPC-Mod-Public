@@ -27,7 +27,7 @@ public class NPCFinderScreen extends Screen {
 
     @Override
     protected void init() {
-        TabsWidget tabsWidget = new TabsWidget(0,0,180,20,Component.literal("NPC Finder"),b->{},"NPC Finder");
+        TabsWidget tabsWidget = new TabsWidget(0,0,12,180,Component.literal("NPC Finder"),b->{},"NPC Finder");
         scrollingButtonListWidget = new ScrollingButtonListWidget<>(this,0,20,180,this.height-42, Component.literal("NPCs"));
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
             scrollingButtonListWidget.addButton(Button.builder(Component.literal(s+": "+npcData.getName()),button->{

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:goat",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftHindLeg": "f_170853_",
+    "rightFrontLeg": "f_170854_",
+    "leftFrontLeg": "f_170855_",
+    "head": "f_103492_",
+    "rightHindLeg": "f_170852_",
+    "body": "f_103493_"
+  }
+}

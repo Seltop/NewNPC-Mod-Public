@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:axolotl",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightGills": "f_170368_",
+    "leftFrontLeg": "f_170362_",
+    "rightFrontLeg": "f_170363_",
+    "leftHindLeg": "f_170360_",
+    "head": "f_170365_",
+    "topGills": "f_170366_",
+    "rightHindLeg": "f_170361_",
+    "tail": "f_170359_",
+    "leftGills": "f_170367_",
+    "body": "f_170364_"
+  }
+}

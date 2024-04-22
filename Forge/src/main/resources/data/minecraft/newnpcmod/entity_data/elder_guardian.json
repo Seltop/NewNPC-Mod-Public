@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:elder_guardian",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "eye": "f_102702_",
+    "head": "f_102701_",
+    "root": "f_170598_"
+  }
+}

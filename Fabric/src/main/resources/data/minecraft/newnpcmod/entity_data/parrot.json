@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:parrot",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightWing": "field_27460",
+    "head": "field_3452",
+    "rightLeg": "field_27462",
+    "root": "field_27458",
+    "leftLeg": "field_27461",
+    "feather": "field_3456",
+    "tail": "field_3460",
+    "body": "field_3458",
+    "leftWing": "field_27459"
+  }
+}

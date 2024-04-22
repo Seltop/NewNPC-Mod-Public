@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:dolphin",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "tailFin": "f_102471_",
+    "root": "f_170528_",
+    "tail": "f_102470_",
+    "body": "f_102469_"
+  }
+}

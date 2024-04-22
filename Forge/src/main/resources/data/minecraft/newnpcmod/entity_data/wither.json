@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:wither",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "root": "f_171063_",
+    "leftHead": "f_171066_",
+    "centerHead": "f_171064_",
+    "ribcage": "f_171067_",
+    "tail": "f_171068_",
+    "rightHead": "f_171065_"
+  }
+}

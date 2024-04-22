@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cave_spider",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftHindLeg": "f_170976_",
+    "rightFrontLeg": "f_170981_",
+    "leftFrontLeg": "f_170982_",
+    "leftMiddleHindLeg": "f_170978_",
+    "head": "f_103852_",
+    "root": "f_170974_",
+    "rightHindLeg": "f_170975_",
+    "leftMiddleFrontLeg": "f_170980_",
+    "rightMiddleFrontLeg": "f_170979_",
+    "rightMiddleHindLeg": "f_170977_"
+  }
+}

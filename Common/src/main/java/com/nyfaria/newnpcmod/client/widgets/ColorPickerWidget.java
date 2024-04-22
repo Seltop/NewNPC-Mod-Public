@@ -124,6 +124,7 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
 
     @Override
     protected void renderBackground(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+        pGuiGraphics.pose().translate(0,0,1000);
         pGuiGraphics.blit(COLOR_WHEEL_BACKGROUND, this.getX(), this.getY(), 0, 0, this.width, this.height, this.width, this.height);
     }
 

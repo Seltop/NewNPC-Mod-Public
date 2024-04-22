@@ -1,7 +1,6 @@
 package com.nyfaria.newnpcmod.client.widgets;
 
 import com.nyfaria.newnpcmod.Constants;
-import com.nyfaria.newnpcmod.api.CapeEnum;
 import com.nyfaria.newnpcmod.api.EntityData;
 import com.nyfaria.newnpcmod.api.ModSlider;
 import com.nyfaria.newnpcmod.api.SkinType;
@@ -10,11 +9,10 @@ import com.nyfaria.newnpcmod.client.widgets.api.ModCheckBox;
 import com.nyfaria.newnpcmod.client.widgets.api.ParentWidget;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.init.EntityDataInit;
-import com.nyfaria.newnpcmod.network.packets.c2s.SkinFromPlayerPacketC2S;
-import commonnetwork.api.Network;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.core.Registry;
@@ -24,19 +22,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.io.IOUtils;
-
-import java.io.IOException;
-import java.net.URL;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
 
 public class DisplayWidget extends ParentWidget<NPCScreen> {
     private Font font;
     public EditBox name;
-    public EditBox textures;
     public FilteredSelectionWidget<SkinType, FilteredSelectionWidget.SelectionEntry<SkinType>> skinType;
-    public FilteredSelectionWidget<CapeEnum, FilteredSelectionWidget.SelectionEntry<CapeEnum>> capeSelector;
     public Vec3 pos;
     public ColorPickerWidget colorPicker;
     private ModSlider yBodyRotSlider;
@@ -59,31 +49,54 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
             NPCScreen.NPC_DATA.setName(name);
         });
         name.setValue(NPCScreen.NPC_DATA.getName());
-        textures = new EditBox(this.font, getX() + 35, getY() + 15, 80, 10, Component.nullToEmpty("texture"));
+        this.addRenderableWidget(Button.builder(Component.literal("Change"), button -> {
+                    this.visible = false;
+                    parent.skinSelectionWidget.visible = true;
+                })
+                .pos(getX() + 34, getY() + 15)
+                .size(70, 10)
+                .build());
+        this.addRenderableWidget(Button.builder(Component.literal("Remove"), button -> {
+                    NPCScreen.getNpcData().setCachedSkinData(null);
+                    parent.entity.getNpcData().setCachedSkinData(null);
+                })
+                .pos(getX() + 35 + 73, getY() + 15)
+                .size(70, 10)
+                .build());
         skinType = new FilteredSelectionWidget<>(getX() + 35, getY() + 28, 80, Component.nullToEmpty("Skin Type"), (skinType) -> {
             parent.entity.getNpcData().setUrlSkinType(skinType);
             NPCScreen.NPC_DATA.setUrlSkinType(skinType);
         });
+        this.addRenderableWidget(Button.builder(Component.literal("Change"), button -> {
+                    this.visible = false;
+                    parent.capeSelectionWidget.visible = true;
+                })
+                .pos(getX() + 34, getY() + 41)
+                .size(70, 10)
+                .build());
+        this.addRenderableWidget(Button.builder(Component.literal("Remove"), button -> {
+                    NPCScreen.getNpcData().setCachedCapeData(null);
+                    parent.entity.getNpcData().setCachedCapeData(null);
+                    parent.entity.getNpcData().setHasCape(false);
+                    NPCScreen.getNpcData().setHasCape(false);
+                })
+                .pos(getX() + 35 + 73, getY() + 41)
+                .size(70, 10)
+                .build());
         FilteredSelectionWidget.SelectionEntry<SkinType> entry = new FilteredSelectionWidget.SelectionEntry<>(SkinType.DEFAULT, Component.nullToEmpty("Player"));
         FilteredSelectionWidget.SelectionEntry<SkinType> entry1 = new FilteredSelectionWidget.SelectionEntry<>(SkinType.SLIM, Component.nullToEmpty("Slim Player"));
         skinType.addEntry(entry);
         skinType.addEntry(entry1);
         skinType.setSelected(parent.entity.getNpcData().getUrlSkinType() == SkinType.DEFAULT ? entry : entry1, false);
         this.addRenderableWidget(name);
-        this.addRenderableWidget(textures);
-        this.addRenderableWidget(new ImageButton(getX() + 35 + 82, getY() + 15, 10, 9, 0, 0, 9, CHECK_MARK_GREEN, 10, 19, (p_214318_1_) -> {
-//            Network.getNetworkHandler().sendToServer(new SkinFromPlayerPacketC2S(textures.getValue()));
-            this.visible = false;
-            parent.skinSelectionWidget.visible = true;
-        }));
-        colorPicker = new ColorPickerWidget<>(this, getX() + 35 + 82 + 11, getY() + 2, 130, 105, Component.nullToEmpty("Color Picker"), (color) -> {
+        colorPicker = new ColorPickerWidget<>(this, getX() + 180, getY() + 2, 130, 105, Component.nullToEmpty("Color Picker"), (color) -> {
             parent.entity.getEntityData().get(NPCEntity.NPC_DATA).setNameColor(color);
             NPCScreen.NPC_DATA.setNameColor(color);
         });
         colorPicker.visible = false;
         colorPicker.active = false;
         colorPicker.setFromRBG(NPCScreen.NPC_DATA.getNameColor());
-        ModCheckBox checkbox = new ModCheckBox(getX() + 35 + 82 + 11, getY() + 2, 10, 10, Component.nullToEmpty("Show?"), NPCScreen.NPC_DATA.isShowName(), true) {
+        ModCheckBox checkbox = new ModCheckBox(getX() + 35 + 82, getY() + 2, 10, 10, Component.nullToEmpty("Show?"), NPCScreen.NPC_DATA.isShowName(), true) {
             @Override
             public void onPress() {
                 super.onPress();
@@ -91,7 +104,15 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
                 NPCScreen.NPC_DATA.setShowName(this.selected());
             }
         };
-        ModCheckBox hurtTime = new ModCheckBox(getX() + 35 + 82 + 11, getY() + 15, 10, 10, Component.nullToEmpty("Hurt?"), NPCScreen.NPC_DATA.getHurtTime(), true) {
+        ModCheckBox crouchCheckbox = new ModCheckBox(getX() + 2, getY() + 69, 10, 10, Component.nullToEmpty("Sneak?"), NPCScreen.NPC_DATA.isSneaking(), true) {
+            @Override
+            public void onPress() {
+                super.onPress();
+                parent.entity.getEntityData().get(NPCEntity.NPC_DATA).setSneaking(this.selected());
+                NPCScreen.NPC_DATA.setSneaking(this.selected());
+            }
+        };
+        ModCheckBox hurtTime = new ModCheckBox(getX() + 2 , getY() + 82, 10, 10, Component.nullToEmpty("Hurt?"), NPCScreen.NPC_DATA.getHurtTime(), true) {
             @Override
             public void onPress() {
                 super.onPress();
@@ -100,25 +121,19 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
                 parent.entity.hurtTime = this.selected() ? 10 : 0;
             }
         };
-
-        capeSelector = new FilteredSelectionWidget<>(getX() + 35, getY() + 41, 80, Component.nullToEmpty("Cape"), (capeEnum) -> {
-            parent.entity.getNpcData().setCapeEnum(capeEnum);
-            NPCScreen.NPC_DATA.setCapeEnum(capeEnum);
-            try {
-                parent.entity.getNpcData().setCachedCapeData(ByteBuffer.wrap(IOUtils.toByteArray(new URL(capeEnum.getUrl()))));
-                NPCScreen.NPC_DATA.setCachedCapeData(ByteBuffer.wrap(IOUtils.toByteArray(new URL(capeEnum.getUrl()))));
-            } catch (IOException ignored) {
+        ModCheckBox livingAnimations = new ModCheckBox(getX() + 2 , getY() + 95, 10, 10, Component.nullToEmpty("Living Animations?"), NPCScreen.NPC_DATA.getHurtTime(), true) {
+            @Override
+            public void onPress() {
+                super.onPress();
+                parent.entity.getEntityData().get(NPCEntity.NPC_DATA).setHasLivingAnimations(this.selected());
+                NPCScreen.NPC_DATA.setHasLivingAnimations(this.selected());
             }
-
-        });
-        Arrays.stream(CapeEnum.values()).forEach((capeEnum) -> {
-            capeSelector.addEntry(new FilteredSelectionWidget.SelectionEntry<>(capeEnum, Component.nullToEmpty(capeEnum.name())));
-        });
-        yBodyRotSlider = new ModSlider(getX() + 5, getY() + 164, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        };
+        yBodyRotSlider = new ModSlider(getX() + 5, getY() + 184, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             parent.entity.getNpcData().setyRot(value);
             NPCScreen.getNpcData().setyRot(value);
         });
-        xBodyRotSlider = new ModSlider(getX() + 5, getY() + 184, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        xBodyRotSlider = new ModSlider(getX() + 5, getY() + 164, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             parent.entity.getNpcData().setxRot(value);
             NPCScreen.getNpcData().setxRot(value);
         });
@@ -133,43 +148,44 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
             ResourceLocation entityRl = BuiltInRegistries.ENTITY_TYPE.getKey(parent.entity.getNpcData().getEntityType());
             Registry<EntityData> entityDataRegistry = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess());
             EntityData eData = entityDataRegistry.get(entityRl);
-            for (String bp : eData.bodyPartNames()) {
+            for (String bp : eData.bodyPartNames().keySet()) {
                 parent.positionWidget.bodyPartSelection.addEntry(new FilteredSelectionWidget.SelectionEntry<>(bp, Component.literal(bp)));
             }
+            parent.positionWidget.bodyPartSelection.setSelected(parent.positionWidget.bodyPartSelection.stream().findFirst().get(), true);
         });
         EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess()).forEach((entityData) -> {
-            entityType.addEntry(new FilteredSelectionWidget.SelectionEntry<>(entityData.type(), Component.translatableWithFallback(entityData.type().getDescriptionId(), "error")));
+            ResourceLocation entityRl = BuiltInRegistries.ENTITY_TYPE.getKey(entityData.type());
+            entityType.addEntry(new FilteredSelectionWidget.SelectionEntry<>(entityData.type(), Component.translatableWithFallback(entityData.type().getDescriptionId(), "error"), new ResourceLocation(Constants.MODID, "textures/gui/entityicon/" + entityRl.getNamespace() + "/" + entityRl.getPath() + ".png")));
         });
         if (NPCScreen.NPC_DATA.getEntityType() != null) {
-            entityType.setSelected(new FilteredSelectionWidget.SelectionEntry<>(NPCScreen.NPC_DATA.getEntityType(), Component.translatable(NPCScreen.NPC_DATA.getEntityType().getDescriptionId(), "error")), false);
+            entityType.setSelected(new FilteredSelectionWidget.SelectionEntry<>(NPCScreen.NPC_DATA.getEntityType(), Component.translatable(NPCScreen.NPC_DATA.getEntityType().getDescriptionId(), "error"), new ResourceLocation(Constants.MODID, "textures/gui/entityicon/minecraft/player.png")), false);
         }
+        entityType.setFilter((text, selection) -> {
+            if (entityType.getSelected().object().getDescription().getString().equalsIgnoreCase(text))
+                return true;
+            return selection.object().getDescription().getString().toLowerCase().contains(text.toLowerCase());
+        });
+
 
         this.addRenderableWidget(skinType);
-        this.addRenderableWidget(capeSelector);
         this.addRenderableWidget(checkbox);
+        this.addRenderableWidget(crouchCheckbox);
         this.addRenderableWidget(hurtTime);
         this.addRenderableWidget(yBodyRotSlider);
         this.addRenderableWidget(xBodyRotSlider);
         this.addRenderableWidget(zBodyRotSlider);
         this.addRenderableWidget(entityType);
-        this.addRenderableWidget(new ImageButton(getX() + 35 + 82, getY() + 2, 10, 10, 0, 0, 10, COLOR_WHEEL, 10, 20, (p_214318_1_) -> {
+        this.addRenderableWidget(new ImageButton(getX() + 180 - 12, getY() + 2, 10, 10, 0, 0, 10, COLOR_WHEEL, 10, 20, (p_214318_1_) -> {
             if (colorPicker.visible) {
                 colorPicker.visible = false;
                 colorPicker.active = false;
-                checkbox.active = true;
-                checkbox.visible = true;
-                hurtTime.active = true;
-                hurtTime.visible = true;
             } else {
                 colorPicker.visible = true;
                 colorPicker.active = true;
-                checkbox.active = false;
-                checkbox.visible = false;
-                hurtTime.active = false;
-                hurtTime.visible = false;
             }
         }));
         this.addRenderableWidget(colorPicker);
+        this.addRenderableWidget(livingAnimations);
     }
 
     @Override
@@ -178,10 +194,13 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
         pGuiGraphics.drawString(font, "Skin:", getX() + 2, getY() + 16, 14737632);
         pGuiGraphics.drawString(font, "Type:", getX() + 2, getY() + 30, 14737632);
         pGuiGraphics.drawString(font, "Cape:", getX() + 2, getY() + 43, 14737632);
+        pGuiGraphics.drawString(font, "Entity:", getX() + 2, getY() + 56, 14737632);
         pGuiGraphics.drawCenteredString(font, Component.literal("X Rotation"), getX() + width / 2, getY() + 157, 0xFFFFFF);
         pGuiGraphics.drawCenteredString(font, Component.literal("Y Rotation"), getX() + width / 2, getY() + 177, 0xFFFFFF);
         pGuiGraphics.drawCenteredString(font, Component.literal("Z Position"), getX() + width / 2, getY() + 197, 0xFFFFFF);
-
+        if (entityType.getSelected().icon() != null) {
+            pGuiGraphics.blit(entityType.getSelected().icon(), getX() + 35 + 82, getY() + 54, 0, 0, 10, 10, 10, 10);
+        }
     }
 
     @Override

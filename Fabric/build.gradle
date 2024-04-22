@@ -21,7 +21,16 @@ dependencies {
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
     include(modImplementation 'mysticdrew:common-networking-fabric:1.0.1-1.20.1')
-    include(modImplementation("de.siphalor:amecsapi-1.20:${amecs_versions}"))
+//    include(modImplementation("de.siphalor:amecsapi-1.20:${amecs_versions}"))
+    include('com.example:marvin-1.5.5:1.5.5')
+    implementation('com.example:marvin-1.5.5')
+    modImplementation "curse.maven:irisshaders-455508:5095005"
+    modImplementation "maven.modrinth:sodium:mc1.20.1-0.5.8"
+    include(modImplementation("committee.nova.mkb.fabric:mkb-${minecraft_version}:1.2.0") {
+        transitive = false
+    })
+
+    modImplementation("maven.modrinth:3dskinlayers:KHhjRppT")
 }
 
 loom {

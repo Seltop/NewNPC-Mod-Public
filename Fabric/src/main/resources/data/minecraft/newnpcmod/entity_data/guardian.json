@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:guardian",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "eye": "field_3381",
+    "head": "field_3379",
+    "root": "field_27420"
+  }
+}

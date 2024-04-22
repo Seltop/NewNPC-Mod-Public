@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:vex",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightWing": "f_104011_",
+    "head": "f_263122_",
+    "rightArm": "f_257013_",
+    "root": "f_257017_",
+    "leftArm": "f_256879_",
+    "body": "f_256999_",
+    "leftWing": "f_104010_"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:polar_bear",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "rightFrontLeg": "field_27478",
+    "leftFrontLeg": "field_27479",
+    "leftHindLeg": "field_27477",
+    "head": "field_3535",
+    "rightHindLeg": "field_27476",
+    "body": "field_3538"
+  }
+}

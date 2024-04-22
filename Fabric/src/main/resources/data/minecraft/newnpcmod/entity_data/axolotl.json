@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:axolotl",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftHindLeg": "field_28374",
+    "leftFrontLeg": "field_28376",
+    "rightFrontLeg": "field_28377",
+    "rightGills": "field_28382",
+    "head": "field_28379",
+    "topGills": "field_28380",
+    "rightHindLeg": "field_28375",
+    "tail": "field_28373",
+    "leftGills": "field_28381",
+    "body": "field_28378"
+  }
+}

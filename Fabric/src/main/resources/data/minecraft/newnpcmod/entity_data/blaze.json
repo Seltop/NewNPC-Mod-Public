@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blaze",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "field_27395",
+    "root": "field_27394"
+  }
+}

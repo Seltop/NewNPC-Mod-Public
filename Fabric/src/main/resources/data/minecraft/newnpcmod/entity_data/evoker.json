@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:evoker",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "hat": "field_3419",
+    "rightArm": "field_3426",
+    "head": "field_3422",
+    "rightLeg": "field_3418",
+    "root": "field_27435",
+    "leftLeg": "field_3420",
+    "leftArm": "field_3417",
+    "arms": "field_3423"
+  }
+}

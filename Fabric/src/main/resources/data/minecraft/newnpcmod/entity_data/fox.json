@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:fox",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftFrontLeg": "field_27418",
+    "rightFrontLeg": "field_27417",
+    "leftHindLeg": "field_27416",
+    "head": "field_18015",
+    "rightHindLeg": "field_27415",
+    "tail": "field_18024",
+    "body": "field_18019"
+  }
+}

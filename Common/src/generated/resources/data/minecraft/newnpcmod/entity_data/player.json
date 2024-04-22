@@ -1,13 +1,13 @@
 {
   "type": "minecraft:player",
-  "bodyPartNames": [
-    "head",
-    "body",
-    "left_leg",
-    "right_leg",
-    "left_arm",
-    "right_arm",
-    "cape"
-  ],
+  "bodyPartNames": {
+    "body": "",
+    "cape": "",
+    "head": "",
+    "left_arm": "",
+    "left_leg": "",
+    "right_arm": "",
+    "right_leg": ""
+  },
   "isGLIB": false
 }

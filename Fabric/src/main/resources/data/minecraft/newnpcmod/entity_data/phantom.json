@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:phantom",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "leftWingTip": "field_3476",
+    "leftWingBase": "field_3477",
+    "tailTip": "field_3473",
+    "rightWingBase": "field_3474",
+    "root": "field_27463",
+    "rightWingTip": "field_3472",
+    "tailBase": "field_3471"
+  }
+}

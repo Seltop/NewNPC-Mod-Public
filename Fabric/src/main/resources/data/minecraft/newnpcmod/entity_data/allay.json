@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:allay",
+  "isGLIB": false,
+  "bodyPartNames": {
+    "head": "field_39459",
+    "root": "field_38442",
+    "left_wing": "field_38447",
+    "right_arm": "field_38444",
+    "left_arm": "field_38445",
+    "body": "field_38443",
+    "right_wing": "field_38446"
+  }
+}

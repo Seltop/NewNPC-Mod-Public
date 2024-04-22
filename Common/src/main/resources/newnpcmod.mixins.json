@@ -4,9 +4,20 @@
   "package": "com.nyfaria.newnpcmod.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "${mod_id}.refmap.json",
+  "plugin": "com.nyfaria.newnpcmod.mixin.ConfigPlugin",
   "mixins": [
+    "PlayerListMixin",
+    "NPCDataReloadListenerMixin",
+    "NPCEntityMixin"
   ],
   "client": [
+    "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "FogRendererMixin",
+    "LevelRendererMixin",
+    "MinecraftMixin",
+    "NativeImageMixin",
+    "CustomPlayerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

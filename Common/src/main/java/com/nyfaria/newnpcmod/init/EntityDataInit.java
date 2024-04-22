@@ -35,14 +35,15 @@ public class EntityDataInit {
             .build();
 
     public static void entityDataBootstrap(BootstapContext<EntityData> context) {
-//        context.register(Constants.PLAYER_ENTITY_DATA, new EntityData(EntityType.PLAYER, false, List.of(
-//                "head",
-//                "body",
-//                "left_leg",
-//                "right_leg",
-//                "left_arm",
-//                "right_arm"
-//        )));
+        context.register(Constants.PLAYER_ENTITY_DATA, new EntityData(EntityType.PLAYER, false, Map.of(
+                "head","",
+                "body","",
+                "left_leg","",
+                "right_leg","",
+                "left_arm","",
+                "right_arm","",
+                "cape",""
+        )));
 //        context.register(Constants.PIG_ENTITY_DATA, new EntityData(EntityType.PIG, false, List.of(
 //                "head",
 //                "body",

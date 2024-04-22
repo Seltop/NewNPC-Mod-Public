@@ -40,8 +40,24 @@ public class CustomSkinTexture extends SimpleTexture {
         return this.location;
     }
 
+    public NativeImage asNative(){
+        ByteBuffer data = this.dataRef.get();
+
+        if (data == null)
+            return null;
+
+        try (MemoryStack memoryStack = MemoryStack.stackPush()) {
+            ByteBuffer lwjglData = memoryStack.malloc(data.capacity());
+            lwjglData.put(data);
+            data.rewind();
+            lwjglData.rewind();
+            return NativeImage.read(lwjglData);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
     @Override
-    public void load(ResourceManager manager) throws IOException {
+    public void load(ResourceManager manager) {
         ByteBuffer data = this.dataRef.get();
 
         if (data == null)
@@ -59,6 +75,7 @@ public class CustomSkinTexture extends SimpleTexture {
             } else {
                 RenderSystem.recordRenderCall(() -> upload(image));
             }
+        } catch (Exception ignored) {
         }
     }
 

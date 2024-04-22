@@ -3,6 +3,7 @@ package com.nyfaria.newnpcmod.client.screens;
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.client.CommonClientClass;
+import com.nyfaria.newnpcmod.client.widgets.PresetButtonWidget;
 import com.nyfaria.newnpcmod.client.widgets.ScrollingButtonListWidget;
 import com.nyfaria.newnpcmod.client.widgets.TabsWidget;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
@@ -39,139 +40,59 @@ public class PresetScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-        int x = 1;
-        int y = 1;
-        TabsWidget tabsWidget = new TabsWidget(x, y, 90, 12, Component.nullToEmpty("Tabs"), (tab) -> {
+        int x = (this.width - 180) / 2;
+        int y = (this.height - 166) / 2;
+        TabsWidget tabsWidget = new TabsWidget(x, y, 12,188 , Component.nullToEmpty("Tabs"), (tab) -> {
             if (tab == 0) {
-                personal.visible = true;
-                premade.visible = false;
-            } else if (tab == 1) {
-                personal.visible = false;
                 premade.visible = true;
-            }
-        }, "Personal", "Premade");
-        personal = new ScrollingButtonListWidget<>(this, 0, 15, 180, height - 4 - 22, Component.nullToEmpty("Personal"));
-        premade = new ScrollingButtonListWidget<>(this, 0, 15, 180, height - 4 - 22, Component.nullToEmpty("Premade"));
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".1", Component.literal(stack.getOrCreateTag().getString("Slot1"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot1") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
+                personal.visible = false;
+            } else {
+                personal.clearButtons();
+                File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/"+tab).toFile();
+                if (file.exists()) {
+                    for (File f : file.listFiles()) {
+                        try {
+                            NPCData data = new NPCData();
+                            data.deserialize(NbtIo.readCompressed(f));
+                            personal.addButton(new PresetButtonWidget<>(Component.literal(f.getName().replace(".nbt","")), 0, 0, 110, 11, entity, (widget) -> {
+                                entity.setNpcData(data);
+                            }, data));
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
                 }
+                premade.visible = false;
+                personal.visible = true;
+
             }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".2", Component.literal(stack.getOrCreateTag().getString("Slot2"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot2") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".3", Component.literal(stack.getOrCreateTag().getString("Slot3"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot3") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".4", Component.literal(stack.getOrCreateTag().getString("Slot4"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot4") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".5", Component.literal(stack.getOrCreateTag().getString("Slot5"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot5") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".6", Component.literal(stack.getOrCreateTag().getString("Slot6"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot6") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".7", Component.literal(stack.getOrCreateTag().getString("Slot7"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot7") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".8", Component.literal(stack.getOrCreateTag().getString("Slot8"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot8") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        personal.addButton(Button.builder(Component.translatable("slot."+ Constants.MODID + ".9", Component.literal(stack.getOrCreateTag().getString("Slot9"))), button->{
-            File file = Minecraft.getInstance().gameDirectory.toPath().resolve("new_npc_mod/presets/personal/" + stack.getOrCreateTag().getString("Slot9") + ".nbt").toFile();
-            if (file.exists()) {
-                try {
-                    NPCData data = new NPCData();
-                    data.deserialize(NbtIo.read(file));
-                    entity.getEntityData().set(NPCEntity.NPC_DATA, data);
-                } catch (Exception ignored) {
-                }
-            }
-        }).build());
-        CommonClientClass.DATA_STORE.forEach((fileName, data) -> {
-            premade.addButton(Button.builder(Component.literal(fileName), button -> {
-                entity.getEntityData().set(NPCEntity.NPC_DATA,data);
-            }).build());
-        });
-        premade.visible = false;
+        }, "Presets", "1", "2", "3", "4", "5", "6", "7", "8", "9");
+        personal = new ScrollingButtonListWidget<>(this, x+0, y+15, 180, 180 - 22 - 15, Component.nullToEmpty("Personal"));
+        premade = new ScrollingButtonListWidget<>(this, x+0, y+15, 180, 180 - 22 - 15, Component.nullToEmpty("Premade"));
+
+        CommonClientClass.PREMADE_DATA_STORE.forEach((fileName, data) -> {
+                    premade.addButton(new PresetButtonWidget<>(Component.literal(fileName),0, 0, 110, 11, entity, (widget) -> {
+                        entity.setNpcData(data);
+                    }, data));
+                });
+        personal.visible = false;
         this.addRenderableWidget(tabsWidget);
         this.addRenderableWidget(personal);
         this.addRenderableWidget(premade);
         this.addRenderableWidget(Button.builder(Component.literal("Finalize"), (p_214318_1_) -> {
             Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData()));
-        }).pos(x, this.height - 22).width(178).build());
+        }).pos(x+2, y+180 - 22).width(176).build());
     }
 
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
         pGuiGraphics.fillGradient(0, 0, this.width, this.height, -1072689136, -804253680);
         int i = 180 + (this.width - 180) / 2;
         int j = (this.height) / 2 + 50;
-        pGuiGraphics.fill(0, 12, 180, this.height, 0xFFFFFFFF);
-        pGuiGraphics.fill(1, 13, 179, this.height - 1, 0xFF000000);
-        InventoryScreen.renderEntityInInventoryFollowsMouse(pGuiGraphics, i, j, 60, 0, 0, entity);
+        int x = (this.width - 180) / 2;
+        int y = (this.height - 166) / 2;
+        pGuiGraphics.fill(x, y+12, x+180, y+180, 0xFFFFFFFF);
+        pGuiGraphics.fill(x+1, y+13, x+179, y+180 - 1, 0xFF000000);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(pGuiGraphics, i-40, j, 50, 0, 0, entity);
     }
 
     @Override

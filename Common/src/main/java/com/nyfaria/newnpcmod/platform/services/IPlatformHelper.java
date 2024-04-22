@@ -42,4 +42,5 @@ public interface IPlatformHelper {
 
     void maniluplateModel(EntityModel<?> model, NPCData data);
     EntityRenderer<?> getEntityRenderer(EntityType<?> entityType);
+    String getObfuscatedName(String name, String className);
 }
