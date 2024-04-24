@@ -80,12 +80,14 @@ public class PresetScreen extends Screen {
         this.addRenderableWidget(personal);
         this.addRenderableWidget(premade);
         this.addRenderableWidget(Button.builder(Component.literal("Finalize"), (p_214318_1_) -> {
+            entity.getNpcData().setxTrans(pos.x);
+            entity.getNpcData().setyTrans(pos.y);
+            entity.getNpcData().setzTrans(pos.z);
             Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData()));
         }).pos(x+2, y+180 - 22).width(176).build());
     }
 
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
-        pGuiGraphics.fillGradient(0, 0, this.width, this.height, -1072689136, -804253680);
         int i = 180 + (this.width - 180) / 2;
         int j = (this.height) / 2 + 50;
         int x = (this.width - 180) / 2;

@@ -38,7 +38,7 @@ import java.util.stream.Stream;
 
 public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.SelectionEntry<T>> extends AbstractWidget implements GuiEventListener {
     private static final ResourceLocation ICON_OVERLAY_LOCATION = new ResourceLocation("textures/gui/resource_packs.png");
-    private static final int ENTRY_HEIGHT = 10;
+    private static final int ENTRY_HEIGHT = 18;
 
     private final Component title;
     private final Consumer<T> selectCallback;
@@ -368,9 +368,11 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
 
         String s1 = (new StringBuilder(this.value)).replace(i, j, s).toString();
         this.value = s1;
+        scrollOffset = 0;
         this.setCursorPosition(i + l);
         this.setHighlightPos(this.cursorPos);
         this.onValueChange(this.value);
+
     }
 
     private void onValueChange(String pNewText) {
@@ -865,7 +867,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
     }
 
     public boolean testFilter(E object) {
-        if(filter == null)
+        if (filter == null)
             return true;
         return filter.test(value, object);
     }
@@ -888,9 +890,9 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
             FormattedText composite = title == null ? FormattedText.composite(formattedMessage) : FormattedText.composite(title, formattedMessage);
             FormattedCharSequence text = Language.getInstance().getVisualOrder(composite);
             if (icon != null) {
-                guiGraphics.blit(icon, x + 1, y + 1, 0, 0, 8, 8, 8, 8);
+                guiGraphics.blit(icon, x + 1, y + 1, 0, 0, ENTRY_HEIGHT-2, ENTRY_HEIGHT-2, ENTRY_HEIGHT-2, ENTRY_HEIGHT-2);
             }
-            guiGraphics.drawString(font, text, x + 1 + (icon == null ? 0 : 8), y + 1, fgColor | Mth.ceil(alpha * 255.0F) << 24);
+            guiGraphics.drawString(font, text, x + 1 + (icon == null ? 0 : ENTRY_HEIGHT-2), y + (ENTRY_HEIGHT - 8) / 2, fgColor | Mth.ceil(alpha * 255.0F) << 24);
         }
 
         @Override

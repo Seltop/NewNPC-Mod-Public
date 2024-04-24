@@ -66,7 +66,6 @@ public class NPCFinderScreen extends Screen {
         });
     }
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
-        pGuiGraphics.fillGradient(0, 0, this.width, this.height, -1072689136, -804253680);
         int i = 180 + (this.width - 180) / 2;
         int j = (this.height) / 2 + 50;
         pGuiGraphics.fill(0, 12, 180, this.height, 0xFFFFFFFF);

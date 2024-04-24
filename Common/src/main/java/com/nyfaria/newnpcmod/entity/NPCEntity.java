@@ -328,6 +328,10 @@ public class NPCEntity extends PathfinderMob {
         if(this.entityData.get(NPC_DATA).getCachedSkinData() == null){
             return new ResourceLocation("textures/entity/player/wide/steve.png");
         }
+        if(this.getNpcData().getEntityType() != EntityType.PLAYER){
+            return CustomSkinManager.getOrCreateEntitySkinTexture(getNpcData().getEntityType(), this.entityData.get(NPC_DATA).getCachedSkinData()).getLocation();
+        }
+
         return CustomSkinManager.getOrCreateSkinTexture(this.entityData.get(NPC_DATA).getCachedSkinData()).getLocation();
     }
 }

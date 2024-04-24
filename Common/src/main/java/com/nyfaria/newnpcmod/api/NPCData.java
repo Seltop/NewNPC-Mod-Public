@@ -42,7 +42,7 @@ public class NPCData {
     @Nullable
     private ByteBuffer cachedCapeData = null;
     private boolean invalidCapeUrl = true;
-    private boolean showName = true;
+    private boolean showName = false;
     private EntityType<? extends LivingEntity> entityType = EntityType.PLAYER;
     private boolean hurtTime = false;
     private Object2ObjectMap<String, BodyPartTransforms> bodyPartTransforms = new Object2ObjectOpenHashMap<>();

@@ -1,11 +1,14 @@
 package com.nyfaria.newnpcmod.item;
 
+import com.nyfaria.newnpcmod.client.CommonClientClass;
 import com.nyfaria.newnpcmod.client.screens.NPCFinderScreen;
 import com.nyfaria.newnpcmod.client.screens.NPCScreen;
+import com.nyfaria.newnpcmod.entity.NPCEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +23,7 @@ public class NPCWand extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
         if(level.isClientSide){
-            Minecraft.getInstance().setScreen(new NPCFinderScreen());
+            CommonClientClass.openNPCFinderScreen();
             return InteractionResultHolder.sidedSuccess(player.getItemInHand(interactionHand), level.isClientSide());
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(interactionHand), level.isClientSide());
@@ -29,9 +32,21 @@ public class NPCWand extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if(context.getLevel().isClientSide){
-            Minecraft.getInstance().setScreen(new NPCScreen(context.getClickLocation()));
+            CommonClientClass.openNPCScreen(context.getClickLocation());
             return InteractionResult.SUCCESS;
         }
         return super.useOn(context);
+    }
+
+    @Override
+    public InteractionResult interactLivingEntity(ItemStack stack, Player $$1, LivingEntity livingEntity, InteractionHand $$3) {
+        if(livingEntity instanceof NPCEntity){
+            if(livingEntity.level().isClientSide){
+                CommonClientClass.openNPCScreen(livingEntity.position(),((NPCEntity) livingEntity).getNpcId(),((NPCEntity) livingEntity).getNpcData());
+                Minecraft.getInstance().setScreen(new NPCScreen(livingEntity.position(),((NPCEntity) livingEntity).getNpcId(), false));
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return super.interactLivingEntity(stack, $$1, livingEntity, $$3);
     }
 }

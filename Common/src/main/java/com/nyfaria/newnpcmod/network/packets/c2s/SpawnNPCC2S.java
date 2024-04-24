@@ -27,7 +27,7 @@ public record SpawnNPCC2S(Vec3 pos, NPCData playerName) {
                 NPCEntity entity = EntityInit.NPC.get().create(ctx.sender().level());
                 entity.getEntityData().set(NPCEntity.NPC_ID, NPCManager.getNextId());
                 entity.getEntityData().set(NPCEntity.NPC_DATA, ctx.message().playerName);
-                entity.setPos(ctx.message().pos.x + ctx.message().playerName.getxTrans(), ctx.message().pos.y + ctx.message().playerName.getyTrans(), ctx.message().pos.z + ctx.message().playerName.getzTrans());
+                entity.setPos(ctx.message().playerName.getxTrans(), ctx.message().playerName.getyTrans(), ctx.message().playerName.getzTrans());
                 ctx.sender().level().addFreshEntity(entity);
                 NPCManager.addExisting(entity.getNpcId(), entity.blockPosition(), ctx.message().playerName, ctx.sender().level());
             } catch (Exception ignored) {

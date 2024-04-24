@@ -26,8 +26,8 @@ public class ImageHandler {
                 capeEnum -> {
                     try {
                         CustomSkinManager.getOrCreateMinecraftCapeTexture(SkinDownloader.getTextureBufferFromURL(capeEnum.getUrl()));
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
+                    } catch (IOException exception) {
+                        exception.printStackTrace();
                     }
                 }
         );

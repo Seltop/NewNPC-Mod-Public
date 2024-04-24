@@ -32,11 +32,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
+import java.util.Objects;
 
 public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, EntityModel<T>> {
 
     EntityRendererProvider.Context context;
     int blockLight;
+    EntityModel entityModel;
 
     public NPCRenderer(EntityRendererProvider.Context $$0) {
         super($$0, null, 0.5F);
@@ -66,22 +68,21 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
             entity.currentEntity.moveTo(entity.position());
             EntityRenderer entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity.currentEntity);
             EntityData entityData = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess()).get(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getNpcData().getEntityType()));
-            EntityModel model;
             if(entityRenderer instanceof EnderDragonRenderer enderDragonRenderer) {
-                model = enderDragonRenderer.model;
-                ((EnderDragonRenderer.DragonModel)model).entity = (EnderDragon) entity.currentEntity;
+                entityModel = enderDragonRenderer.model;
+                ((EnderDragonRenderer.DragonModel)entityModel).entity = (EnderDragon) entity.currentEntity;
             } else {
-                model = ((LivingEntityRenderer) entityRenderer).getModel();
+                entityModel = ((LivingEntityRenderer) entityRenderer).getModel();
             }
-            model.setupAnim(entity.currentEntity, 0,0,entity.getNpcData().isHasLivingAnimations() ? entity.tickCount : 0,0,0);
+            entityModel.setupAnim(entity.currentEntity, 0,0,entity.getNpcData().isHasLivingAnimations() ? entity.tickCount : 0,0,0);
             Object2ObjectMap<String, BodyPartTransforms> ogTransforms = new Object2ObjectOpenHashMap<>();
             entity.getNpcData().getBodyPartTransforms().forEach((part, transform) -> {
-                Field field = Arrays.stream(model.getClass().getDeclaredFields())
-                        .filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(Arrays.stream(model.getClass().getSuperclass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(Arrays.stream(model.getClass().getSuperclass().getSuperclass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(null)));
+                Field field = Arrays.stream(entityModel.getClass().getDeclaredFields())
+                        .filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(Arrays.stream(entityModel.getClass().getSuperclass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(Arrays.stream(entityModel.getClass().getSuperclass().getSuperclass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(null)));
                 if (field != null) {
                     try {
                         field.setAccessible(true);
-                        ModelPart modelPart = (ModelPart) field.get(model);
+                        ModelPart modelPart = (ModelPart) field.get(entityModel);
                         BodyPartTransforms OGTransform = new BodyPartTransforms(part,modelPart.x, modelPart.y, modelPart.z, modelPart.xRot, modelPart.yRot, modelPart.zRot);
                         ogTransforms.put(part, OGTransform);
                         modelPart.xRot += (float) Math.toRadians(transform.xRot);
@@ -96,7 +97,7 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
                 }
             });
             if(entityRenderer instanceof LivingEntityRenderer livingEntityRenderer) {
-                model.young = false;
+                entityModel.young = false;
                 poseStack.pushPose();
                 poseStack.mulPose(Axis.YP.rotationDegrees((float)entity.getNpcData().getyRot()));
                 poseStack.mulPose(Axis.XP.rotationDegrees((float)entity.getNpcData().getxRot()));
@@ -112,8 +113,10 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
                 boolean flag1 = !flag && !entity.currentEntity.isInvisibleTo(Minecraft.getInstance().player);
                 boolean flag2 = Minecraft.getInstance().shouldEntityAppearGlowing(entity.currentEntity);
                 RenderType rendertype =livingEntityRenderer.getRenderType(entity.currentEntity, flag, flag1, flag2);
-
-                model.renderToBuffer(poseStack, buffer.getBuffer(rendertype), packedLight, LivingEntityRenderer.getOverlayCoords(entity.currentEntity, 0), 1.0F, 1.0F, 1.0F, flag1 ? 0.15F : 1.0F);
+                if(!Objects.equals(getTextureLocation(entity), new ResourceLocation("textures/entity/player/wide/steve.png"))){
+                    rendertype = getRenderType(entity, flag, flag1, flag2);
+                }
+                entityModel.renderToBuffer(poseStack, buffer.getBuffer(rendertype), packedLight, LivingEntityRenderer.getOverlayCoords(entity.currentEntity, 0), 1.0F, 1.0F, 1.0F, flag1 ? 0.15F : 1.0F);
 //                poseStack.translate(0,-5,0);
                 livingEntityRenderer.layers.forEach(layer -> {
                     ((RenderLayer) layer).render(poseStack, buffer, packedLight, entity.currentEntity, 0, 0, partielTicks, entity.currentEntity.tickCount, 0, 0);
@@ -124,13 +127,13 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
                     renderNameTag(entity, entity.getDisplayName(), poseStack, buffer, packedLight);
                 }
             }
-            model.setupAnim(entity.currentEntity, 0,0,entity.tickCount,0,0);
+            entityModel.setupAnim(entity.currentEntity, 0,0,entity.tickCount,0,0);
             ogTransforms.forEach((part, transform) -> {
-                Field field = Arrays.stream(model.getClass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(Arrays.stream(model.getClass().getSuperclass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(null));
+                Field field = Arrays.stream(entityModel.getClass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(Arrays.stream(entityModel.getClass().getSuperclass().getDeclaredFields()).filter(f -> f.getName().equals(!Services.PLATFORM.isDevelopmentEnvironment() ? entityData.bodyPartNames().get(part) : part)).findFirst().orElse(null));
                 if (field != null) {
                     try {
                         field.setAccessible(true);
-                        ModelPart modelPart = (ModelPart) field.get(model);
+                        ModelPart modelPart = (ModelPart) field.get(entityModel);
                         BodyPartTransforms OGTransform = new BodyPartTransforms(part,modelPart.xRot, modelPart.yRot, modelPart.zRot, modelPart.x, modelPart.y, modelPart.z);
                         ogTransforms.put(part, OGTransform);
                         modelPart.xRot = (float) transform.xRot;
@@ -162,8 +165,16 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
 
     @Nullable
     @Override
+    @javax.annotation.Nullable
     public RenderType getRenderType(T $$0, boolean $$1, boolean $$2, boolean $$3) {
-        return super.getRenderType($$0, $$1, $$2, $$3);
+        ResourceLocation $$4 = this.getTextureLocation($$0);
+        if ($$2) {
+            return RenderType.itemEntityTranslucentCull($$4);
+        } else if ($$1) {
+            return this.entityModel.renderType($$4);
+        } else {
+            return $$3 ? RenderType.outline($$4) : null;
+        }
     }
 
     @Override

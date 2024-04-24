@@ -8,6 +8,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.serialization.JsonOps;
 import com.nyfaria.newnpcmod.api.EntityData;
 import com.nyfaria.newnpcmod.api.NPCData;
+import com.nyfaria.newnpcmod.client.screens.NPCFinderScreen;
+import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.client.screens.ScreenShotScreen;
 import com.nyfaria.newnpcmod.network.packets.c2s.SetTPToPointC2S;
 import com.nyfaria.newnpcmod.platform.Services;
@@ -26,6 +28,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.io.IOException;
@@ -145,5 +148,15 @@ public class CommonClientClass {
                 }
             }
         }
+    }
+    public static void openNPCScreen(Vec3 position){
+        Minecraft.getInstance().setScreen(new NPCScreen(position));
+    }
+    public static void openNPCScreen(Vec3 position, int id, NPCData data){
+        NPCScreen.setNpcData(data);
+        Minecraft.getInstance().setScreen(new NPCScreen(position,id, false));
+    }
+    public static void openNPCFinderScreen(){
+        Minecraft.getInstance().setScreen(new NPCFinderScreen());
     }
 }

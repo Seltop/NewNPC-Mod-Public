@@ -34,7 +34,7 @@ public class NPCScreen extends Screen {
     public SkinWidget skinSelectionWidget;
     public CapeWidget capeSelectionWidget;
 //    public ScrollingGridPanel<Screen> capeSelectionWidget;
-    private final boolean isNew;
+    private boolean isNew;
     private final int id;
 
     public NPCScreen(Vec3 pos) {
@@ -48,7 +48,12 @@ public class NPCScreen extends Screen {
         this.pos = pos;
         this.isNew = isNew;
         this.id = id;
-
+        NPCScreen.NPC_DATA.setxTrans(pos.x);
+        NPCScreen.NPC_DATA.setyTrans(pos.y);
+        NPCScreen.NPC_DATA.setzTrans(pos.z);
+        entity.getNpcData().setxTrans(pos.x);
+        entity.getNpcData().setyTrans(pos.y);
+        entity.getNpcData().setzTrans(pos.z);
     }
 
     public static NPCData getNpcData() {
@@ -100,7 +105,7 @@ public class NPCScreen extends Screen {
                 capeSelectionWidget.visible = false;
             }
         }, 60,"Display", "Position", "Inventory");
-        displayWidget = new DisplayWidget(this, x, y + 14, 180, height - 22 - 14, Component.nullToEmpty("Main Display"));
+        displayWidget = new DisplayWidget(this, x, y + 14, 360, height - 22 - 14, Component.nullToEmpty("Main Display"));
         positionWidget = new PositionWidget(this, x, y + 14, 180, height - 22 - 14, Component.nullToEmpty("Position"));
         inventoryWidget = new InventoryWidget(this, x, y + 14, 180, height - 22 - 14, Component.nullToEmpty("Inventory"));
         skinSelectionWidget = new SkinWidget(this, x, y + 14, 180, height - 22 - 14, 3);
@@ -120,14 +125,15 @@ public class NPCScreen extends Screen {
         this.addRenderableWidget(Button.builder(Component.literal("Finalize"), (p_214318_1_) -> {
             if(isNew) {
                 Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData()));
+                onClose();
             } else {
                 Network.getNetworkHandler().sendToServer(new UpdateNPCC2S(id, entity.getNpcData()));
+                onClose();
             }
         }).pos(x, this.height - 22).width(178).build());
     }
 
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
-        pGuiGraphics.fillGradient(0, 0, this.width, this.height, -1072689136, -804253680);
         int i = 180 + (this.width - 180) / 2;
         int j = (this.height) / 2 + 50;
         pGuiGraphics.fill(0, 12, 180, this.height, 0xFFFFFFFF);
