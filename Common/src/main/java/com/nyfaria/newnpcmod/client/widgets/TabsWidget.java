@@ -18,6 +18,9 @@ public class TabsWidget extends AbstractWidget {
     List<Tab> tabs = new ArrayList<>();
 
     public TabsWidget(int pX, int pY, int pHeight, int pWidth, Component pMessage, OnClickTab onClickTab, String... tabNames) {
+        this(pX, pY, pHeight, pWidth, pMessage, onClickTab, true, tabNames);
+    }
+    public TabsWidget(int pX, int pY, int pHeight, int pWidth, Component pMessage, OnClickTab onClickTab, boolean fitWidth, String... tabNames) {
         super(pX, pY, pWidth, pHeight, pMessage);
         this.onClickTab = onClickTab;
         this.tabSize = -1;
@@ -25,20 +28,32 @@ public class TabsWidget extends AbstractWidget {
         this.tabNames = tabNames;
         int fillStart = 0;
         int fullTextWidth = Minecraft.getInstance().font.width(String.join("", tabNames));
-        for(String tabName : tabNames) {
+        for (String tabName : tabNames) {
             int nameWidth = Minecraft.getInstance().font.width(tabName);
-            int tabWidth = (int)(this.width * ((double)nameWidth / (double)fullTextWidth));
-            tabs.add(new Tab(tabs.size(), tabName, pX+fillStart, pY, tabWidth, this.height));
+            int tabWidth = (int) (this.width * ((double) nameWidth / (double) fullTextWidth));
+            tabs.add(new Tab(tabs.size(), tabName, pX + fillStart, pY, tabWidth, this.height));
             fillStart += tabWidth;
         }
+        if(fitWidth) {
+            int fullTabsWidth = tabs.stream().mapToInt(tab -> tab.width).sum();
+            if (fullTabsWidth < this.width) {
+                int diff = this.width - fullTabsWidth;
+                //smallest tab
+                Tab lastTab = tabs.stream().filter(tab -> tab.width == tabs.stream().mapToInt(tab1 -> tab1.width).min().getAsInt()).findFirst().get();
+                tabs.set(lastTab.index, lastTab.withWidth(lastTab.width + diff));
+                if (lastTab.index < tabs.size() - 1)
+                    tabs.set(lastTab.index + 1, tabs.get(lastTab.index + 1).withX(tabs.get(lastTab.index + 1).x + diff));
+            }
+        }
     }
-    public TabsWidget(int pX, int pY, int pHeight, Component pMessage, OnClickTab onClickTab,int tabWidth, String... tabNames) {
+
+    public TabsWidget(int pX, int pY, int pHeight, Component pMessage, OnClickTab onClickTab, int tabWidth, String... tabNames) {
         super(pX, pY, tabWidth * tabNames.length, pHeight, pMessage);
         this.onClickTab = onClickTab;
         this.tabSize = tabWidth;
         this.tabCount = tabNames.length;
         this.tabNames = tabNames;
-        for(int i = 0; i < tabNames.length; i++) {
+        for (int i = 0; i < tabNames.length; i++) {
             tabs.add(new Tab(i, tabNames[i], pX + i * tabWidth, pY, tabWidth, this.height));
         }
     }
@@ -73,7 +88,7 @@ public class TabsWidget extends AbstractWidget {
                 tab -> {
                     int color = tab.index == selectedTab ? -1 : -6250336;
                     guiGraphics.fill(tab.x, tab.y, tab.x + tab.width, tab.y + tab.height, color);
-                    guiGraphics.fill(tab.x + 1, tab.y + 1, tab.x + tab.width - 1, tab.y + tab.height + (selectedTab == tab.index ? 3 : 0), 0xFF000000);
+                    guiGraphics.fill(tab.x + 1, tab.y + 1, tab.x + tab.width - 1, tab.y + tab.height + (selectedTab == tab.index ? 1 : 0), 0xFF000000);
                     guiGraphics.drawCenteredString(Minecraft.getInstance().font, tab.name, tab.x + tab.width / 2, tab.y + tab.height / 2 - 4, color);
                 }
         );
@@ -94,8 +109,21 @@ public class TabsWidget extends AbstractWidget {
 
     }
 
+    public int getSelectedTab() {
+        return selectedTab;
+    }
+
     public interface OnClickTab {
         void onClick(int tab);
     }
-    record Tab(int index, String name, int x, int y, int width, int height){}
+
+    record Tab(int index, String name, int x, int y, int width, int height) {
+        public Tab withWidth(int width) {
+            return new Tab(index, name, x, y, width, height);
+        }
+
+        public Tab withX(int x) {
+            return new Tab(index, name, x, y, width, height);
+        }
+    }
 }

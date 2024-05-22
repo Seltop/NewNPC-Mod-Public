@@ -13,7 +13,7 @@ public class FogRendererMixin {
 
     @Inject(method = "setupFog", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderFogStart(F)V"), cancellable = true)
     private static void stopFog(Camera $$0, FogRenderer.FogMode $$1, float $$2, boolean $$3, float $$4, CallbackInfo ci){
-        if(ScreenShotManager.SCREENSHOTTING && ScreenShotManager.IS_RENDERING_SKY){
+        if(ScreenShotManager.SCREENSHOTTING && !ScreenShotManager.IS_RENDERING_SKY){
             ci.cancel();
         }
     }

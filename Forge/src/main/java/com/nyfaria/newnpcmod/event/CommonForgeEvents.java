@@ -30,7 +30,8 @@ public class CommonForgeEvents {
     }
     @SubscribeEvent
     public static void onServerStarting(ServerStartedEvent event) {
-//        NPCManager.loadLegacy(event.getServer());
+        NPCManager.loadLegacy(event.getServer());
+        NPCManager.loadLegacyPersonal(event.getServer());
         NPCManager.loadExistingFromDisk(event.getServer());
     }
     @SubscribeEvent

@@ -28,18 +28,18 @@ public class NPCFinderScreen extends Screen {
     @Override
     protected void init() {
         TabsWidget tabsWidget = new TabsWidget(0,0,12,180,Component.literal("NPC Finder"),b->{},"NPC Finder");
-        scrollingButtonListWidget = new ScrollingButtonListWidget<>(this,0,20,180,this.height-42, Component.literal("NPCs"));
+        scrollingButtonListWidget = new ScrollingButtonListWidget<>(this,0,20, 180,this.height-42, Component.literal("NPCs"));
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
             scrollingButtonListWidget.addButton(Button.builder(Component.literal(s+": "+npcData.getName()),button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
                 this.currentId = s;
-            }).build());
+            }).build(), true);
         });
         Button tP = Button.builder(Component.literal("TP"),button->{
             Network.getNetworkHandler().sendToServer(new TPToNPCC2S(this.currentId));
         }).size(58,20).pos(2,this.height - 21).build();
         Button delete = Button.builder(Component.literal("Edit"),button->{
-            NPCScreen.setNpcData(entity.getNpcData());
+            NPCScreen.setNpcData(entity.getNpcData().copy());
             this.minecraft.setScreen(new NPCScreen(entity.position(),this.currentId, false));
         }).size(58,20).pos(61,this.height - 21).build();
         Button edit = Button.builder(Component.literal("Delete"),button->{
@@ -57,12 +57,12 @@ public class NPCFinderScreen extends Screen {
 
     public void rebuildButtons(){
         scrollingButtonListWidget.clearButtons();
-        scrollingButtonListWidget.scroll += 20;
+        scrollingButtonListWidget.scroll = 0;
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
             scrollingButtonListWidget.addButton(Button.builder(Component.literal(s+": "+npcData.getName()),button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
                 this.currentId = s;
-            }).build());
+            }).build(),true);
         });
     }
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {

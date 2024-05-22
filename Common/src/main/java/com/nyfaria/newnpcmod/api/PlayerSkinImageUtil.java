@@ -121,11 +121,11 @@ public class PlayerSkinImageUtil {
         }
     }
 
-    public static ResourceLocation getSkin(ByteBuffer skinData) {
-        if (skinData == null)
-            return null;
-
-        CustomSkinTexture texture = CustomSkinManager.getOrCreateSkinTexture(skinData);
-        return texture == null ? null : texture.getLocation();
-    }
+//    public static ResourceLocation getSkin(ByteBuffer skinData) {
+//        if (skinData == null)
+//            return null;
+//
+//        CustomSkinTexture texture = CustomSkinManager.getOrCreateSkinTexture(skinData);
+//        return texture == null ? null : texture.getLocation();
+//    }
 }

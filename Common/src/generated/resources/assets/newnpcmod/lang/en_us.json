@@ -1,5 +1,6 @@
 {
   "entity.newnpcmod.npc": "Npc",
+  "gui.newnpcmod.wish_to_save": "Do you wish to save your changes?",
   "item.newnpcmod.npc_deactivator": "Npc Deactivator",
   "item.newnpcmod.npc_presets": "Npc Presets",
   "item.newnpcmod.npc_rotator": "Npc Rotator",

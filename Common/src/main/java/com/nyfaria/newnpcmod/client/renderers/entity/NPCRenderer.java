@@ -47,13 +47,17 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
 
     @Override
     public void render(T entity, float yaw, float partielTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        if(!entity.getNpcData().isActivated()) {
+            shadowRadius = 0;
+            return;
+        }
 
-
-        if (entity.getNpcData().isActivated() && (entity.getNpcData().getEntityType() == EntityType.PLAYER)) {
+        if ((entity.getNpcData().getEntityType() == EntityType.PLAYER)) {
             poseStack.mulPose(Axis.YP.rotationDegrees((float)entity.getNpcData().getyRot()));
             poseStack.mulPose(Axis.XP.rotationDegrees((float)entity.getNpcData().getxRot()));
             poseStack.mulPose(Axis.ZP.rotationDegrees((float)entity.getNpcData().getzRot()));
             CustomPlayerRenderer playerRenderer = new CustomPlayerRenderer(context, entity.getNpcData().getUrlSkinType() != SkinType.DEFAULT);
+            shadowRadius = playerRenderer.shadowRadius;
             playerRenderer.render(entity, yaw, partielTicks, poseStack, buffer, packedLight);
         } else {
             if (entity.currentEntity == null || entity.currentEntity.getType() != (entity.getNpcData().getEntityType())) {

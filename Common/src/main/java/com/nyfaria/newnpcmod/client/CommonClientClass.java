@@ -153,10 +153,12 @@ public class CommonClientClass {
         Minecraft.getInstance().setScreen(new NPCScreen(position));
     }
     public static void openNPCScreen(Vec3 position, int id, NPCData data){
-        NPCScreen.setNpcData(data);
+        NPCScreen.setNpcData(data.copy());
         Minecraft.getInstance().setScreen(new NPCScreen(position,id, false));
     }
     public static void openNPCFinderScreen(){
         Minecraft.getInstance().setScreen(new NPCFinderScreen());
     }
+
+
 }

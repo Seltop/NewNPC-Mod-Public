@@ -111,7 +111,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
             guiGraphics.fill(x, y + ENTRY_HEIGHT - 1, x + width, y + ENTRY_HEIGHT + boxHeight - 1, 0xFFFFFFFF);
             guiGraphics.fill(x + 1, y + ENTRY_HEIGHT, x + width - 1, y + ENTRY_HEIGHT + boxHeight - 2, 0xFF000000);
 
-            guiGraphics.blit(ICON_OVERLAY_LOCATION, x + width - 14, y + 1, 114, 5, 11, 7);
+            guiGraphics.blit(ICON_OVERLAY_LOCATION, x + width - 14, y + 1 + 5, 114, 5, 11, 7);
 
             E hoverEntry = getEntryAtPosition(mouseX, mouseY);
 
@@ -135,7 +135,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
 
             guiGraphics.pose().popPose();
         } else {
-            guiGraphics.blit(ICON_OVERLAY_LOCATION, x + width - 14, y + 1, 82, 20, 11, 7);
+            guiGraphics.blit(ICON_OVERLAY_LOCATION, x + width - 14, y + 1 + 5, 82, 20, 11, 7);
         }
     }
 
@@ -892,7 +892,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
             if (icon != null) {
                 guiGraphics.blit(icon, x + 1, y + 1, 0, 0, ENTRY_HEIGHT-2, ENTRY_HEIGHT-2, ENTRY_HEIGHT-2, ENTRY_HEIGHT-2);
             }
-            guiGraphics.drawString(font, text, x + 1 + (icon == null ? 0 : ENTRY_HEIGHT-2), y + (ENTRY_HEIGHT - 8) / 2, fgColor | Mth.ceil(alpha * 255.0F) << 24);
+            guiGraphics.drawString(font, text, x + 1 + (icon == null ? 0 : ENTRY_HEIGHT-1), y + (ENTRY_HEIGHT - 8) / 2, fgColor | Mth.ceil(alpha * 255.0F) << 24);
         }
 
         @Override

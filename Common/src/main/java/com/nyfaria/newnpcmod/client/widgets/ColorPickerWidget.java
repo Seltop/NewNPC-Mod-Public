@@ -28,6 +28,7 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
     private EditBox hueEditBox;
     private EditBox saturationEditBox;
     private EditBox valueEditBox;
+    private EditBox intEditBox;
 
 
     public ColorPickerWidget(T parent,int pX, int pY, int pWidth, int pHeight, Component pMessage, OnColorChanged onColorChanged) {
@@ -110,6 +111,23 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
             this.setFromRBG(getCurrentColor(currentHue, currentSaturation, value),false);
             this.onColorChanged.onColorChanged(getCurrentColor(currentHue, currentSaturation, value));
         });
+        intEditBox = new EditBox(font, this.getX() + 5, this.getY() + 103, 90, 10, Component.literal("Color"));
+        intEditBox.setResponder((p_169394_) -> {
+            int intColor = 0;
+            try{
+                String svalue = p_169394_.replace("#", "0x");
+                if(!svalue.contains("0x")){
+                    svalue = "0x" + svalue;
+                }
+                intColor = Integer.decode(svalue);
+            } catch (NumberFormatException e) {
+                intColor = tryParseInt(p_169394_, getCurrentColor(currentHue, currentSaturation, currentValue));
+            }
+
+            this.setFromRBG(intColor);
+            this.onColorChanged.onColorChanged(intColor);
+        });
+        this.addRenderableWidget(intEditBox);
 
 //        this.addRenderableWidget(redEditBox);
 //        this.addRenderableWidget(greenEditBox);
@@ -168,10 +186,13 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
     }
 
     public int tryParseInt(String value) {
+        return tryParseInt(value, 0);
+    }
+    public int tryParseInt(String value, int onFail) {
         try {
             return Integer.parseInt(value);
         } catch (NumberFormatException e) {
-            return 0;
+            return onFail;
         }
     }
 

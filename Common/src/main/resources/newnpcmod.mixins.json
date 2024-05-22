@@ -4,20 +4,26 @@
   "package": "com.nyfaria.newnpcmod.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "${mod_id}.refmap.json",
-  "plugin": "com.nyfaria.newnpcmod.mixin.ConfigPlugin",
+  "plugin": "com.nyfaria.newnpcmod.MixinConfigPlugin",
   "mixins": [
-    "PlayerListMixin",
     "NPCDataReloadListenerMixin",
-    "NPCEntityMixin"
+    "NPCEntityMixin",
+    "PlayerListMixin"
   ],
   "client": [
+    "ChromaColorBlockEntityRendererMixin",
+    "ChromaColorBlockRendererMixin",
+    "ChromaColorEntityRendererMixin",
+    "ChromaFogRendererMixin",
+    "ChromaLiquidBlockRendererMixin",
     "EntityRenderDispatcherMixin",
     "EntityRendererMixin",
     "FogRendererMixin",
+    "KeyBoardHandlerMixin",
     "LevelRendererMixin",
     "MinecraftMixin",
-    "NativeImageMixin",
-    "CustomPlayerRendererMixin"
+    "MouseHandlerMixin",
+    "NativeImageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

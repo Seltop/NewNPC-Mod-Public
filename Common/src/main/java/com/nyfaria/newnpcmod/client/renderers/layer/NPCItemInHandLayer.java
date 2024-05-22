@@ -29,7 +29,7 @@ public class NPCItemInHandLayer<T extends NPCEntity, M extends EntityModel<T> & 
    }
 
    protected void renderArmWithItem(LivingEntity pLivingEntity, ItemStack pItemStack, ItemDisplayContext pDisplayContext, HumanoidArm pArm, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
-      if (pItemStack.is(Items.SPYGLASS) && pLivingEntity.getUseItem() == pItemStack && pLivingEntity.swingTime == 0) {
+      if (pItemStack.is(Items.SPYGLASS) && ((NPCEntity)pLivingEntity).getNpcData().isUsingHand(pArm)) {
          this.renderArmWithSpyglass(pLivingEntity, pItemStack, pArm, pPoseStack, pBuffer, pPackedLight);
       } else {
          super.renderArmWithItem(pLivingEntity, pItemStack, pDisplayContext, pArm, pPoseStack, pBuffer, pPackedLight);

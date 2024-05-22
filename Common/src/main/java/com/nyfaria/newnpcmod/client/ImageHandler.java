@@ -12,45 +12,25 @@ import net.minecraft.util.FastColor;
 
 import java.awt.*;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Arrays;
 
 public class ImageHandler {
     public static final ResourceLocation COLOR_WHEEL = new ResourceLocation(Constants.MODID, "color_wheel");
 
+    public static final LunarLoaderThread lunarLoaderThread = new LunarLoaderThread();
 
     public static void createTextures() {
         Minecraft.getInstance().getTextureManager().register(COLOR_WHEEL, makeColorWheel(1f));
         Arrays.stream(CapeEnum.values()).forEach(
                 capeEnum -> {
                     try {
-                        CustomSkinManager.getOrCreateMinecraftCapeTexture(SkinDownloader.getTextureBufferFromURL(capeEnum.getUrl()));
+                        CustomSkinManager.getOrCreateMinecraftCapeTexture(capeEnum.getSerializedName(),SkinDownloader.getTextureBufferFromURL(capeEnum.getUrl()));
                     } catch (IOException exception) {
                         exception.printStackTrace();
                     }
                 }
         );
-
-        Path dir = Path.of(System.getProperty("user.home") + "\\.lunarclient\\textures\\assets\\lunar\\cosmetics\\cloaks");
-        if (Files.isDirectory(dir)) {
-            try {
-                Files.list(dir).forEach(
-                        path -> {
-                            try {
-                                if(!path.getFileName().toString().endsWith(".mcmeta")) {
-                                    CustomSkinManager.getOrCreateLunarCapeTexture(SkinDownloader.getTextureBufferFromURL(path.toUri().toURL().toString()));
-                                }
-                            } catch (IOException e) {
-
-                            }
-                        }
-                );
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
+        lunarLoaderThread.start();
     }
 
 

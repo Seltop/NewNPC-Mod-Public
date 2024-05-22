@@ -53,7 +53,7 @@ public class FakeSlotWidget extends AbstractWidget implements TooltipRenderer {
     protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         guiGraphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xFFFFFFFF);
         guiGraphics.fill(getX() + 1, getY() + 1, getX() + getWidth() - 1, getY() + getHeight() - 1, 0xFF000000);
-        if (slotIcon != null) {
+        if (slotIcon != null && stack.isEmpty()) {
             guiGraphics.blit(slotIcon, getX() + 2, getY() + 2, getWidth() - 4, getHeight() - 4, 0, (isHovered ? 0 : getHeight() - 4), getWidth() - 4, getHeight() - 4, getWidth() - 4, getHeight() -4);
         }
         if(stack.isEmpty() && renderEmpty){

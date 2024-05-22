@@ -1,6 +1,7 @@
 package com.nyfaria.newnpcmod.client.widgets.api;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.nyfaria.newnpcmod.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class ModCheckBox extends AbstractButton {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/checkbox.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(Constants.MODID,"textures/gui/button/checkbox.png");
     private static final int TEXT_COLOR = 14737632;
     private boolean selected;
     private final boolean showLabel;
@@ -54,7 +55,7 @@ public class ModCheckBox extends AbstractButton {
         Font font = minecraft.font;
         pGuiGraphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
         RenderSystem.enableBlend();
-        pGuiGraphics.blit(TEXTURE, this.getX(), this.getY(), this.isFocused() ? width : 0.0F, this.selected ? width : 0.0F, width, this.height, 64 * width/20, 64 * height/20);
+        pGuiGraphics.blitNineSliced(TEXTURE, this.getX(), this.getY(), this.width, this.height, 7,21,21,this.isHovered ? 21 : 0, this.selected ? 21 : 0);
         pGuiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         if (this.showLabel) {
             pGuiGraphics.drawString(font, this.getMessage(), this.getX() + width + 2, this.getY() + (this.height - 8) / 2, 14737632 | Mth.ceil(this.alpha * 255.0F) << 24);

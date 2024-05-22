@@ -93,4 +93,8 @@ public class BodyPartTransforms {
     public void setzRot(double zRot) {
         this.zRot = zRot;
     }
+
+    public BodyPartTransforms copy() {
+        return new BodyPartTransforms(boneName, x, y, z, xRot, yRot, zRot);
+    }
 }

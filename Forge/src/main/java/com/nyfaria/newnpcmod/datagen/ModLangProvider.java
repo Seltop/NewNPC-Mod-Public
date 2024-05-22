@@ -56,6 +56,7 @@ public class ModLangProvider extends LanguageProvider {
         add("slot."+ Constants.MODID + ".7", "Slot 7: %s");
         add("slot."+ Constants.MODID + ".8", "Slot 8: %s");
         add("slot."+ Constants.MODID + ".9", "Slot 9: %s");
+        add("gui."+Constants.MODID + ".wish_to_save", "Do you wish to save your changes?");
     }
 
     protected void itemLang(RegistryObject<Item> entry) {

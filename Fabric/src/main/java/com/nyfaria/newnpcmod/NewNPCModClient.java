@@ -27,6 +27,10 @@ public class NewNPCModClient implements ClientModInitializer {
         EntityRendererRegistry.register(EntityInit.NPC.get(), NPCRenderer::new);
         PacketInit.loadClass();
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+            CustomSkinManager.loadSkinsFromNBT();
+            CustomSkinManager.loadCapesFromNBT();
+            CustomSkinManager.loadEntitySkinsFromNBT();
+            CustomSkinManager.loadLunarNBTCache();
             ImageHandler.createTextures();
         });
 
@@ -45,8 +49,9 @@ public class NewNPCModClient implements ClientModInitializer {
             while(screenShotKey.consumeClick()) {
                 Minecraft.getInstance().setScreen(new ScreenShotScreen());
             }
-
+//            if(!ImageHandler.lunarLoaderThread.isAlive()){
+//                ImageHandler.lunarLoaderThread.start();
+//            }
         });
-        CustomSkinManager.loadFromNBT();
     }
 }

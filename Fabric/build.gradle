@@ -6,7 +6,20 @@ plugins {
 }
 
 archivesBaseName = "${mod_id}-fabric-${minecraft_version}"
-
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+//            forRepositories(fg.repository) // Only add this if you're using ForgeGradle, otherwise remove this line
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.layered() {
@@ -30,7 +43,11 @@ dependencies {
         transitive = false
     })
 
-    modImplementation("maven.modrinth:3dskinlayers:KHhjRppT")
+    modImplementation("maven.modrinth:3dskinlayers:GeQIXZBw")
+//    include('com.example:imageio-webp:3.10.1')
+//    implementation('com.example:imageio-webp:3.10.1')
+    include('org.sejda.imageio:webp-imageio:0.1.6')
+    implementation('org.sejda.imageio:webp-imageio:0.1.6')
 }
 
 loom {

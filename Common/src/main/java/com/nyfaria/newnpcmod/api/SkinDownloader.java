@@ -14,6 +14,11 @@ import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.system.MemoryStack;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.ByteBuffer;
@@ -38,5 +43,15 @@ public class SkinDownloader {
     }
     public static ByteBuffer getTextureBufferFromURL(String url) throws IOException {
         return ByteBuffer.wrap(IOUtils.toByteArray(new URL(url)));
+    }
+    public static ByteBuffer getCapeTextureBufferFromURL(String url) throws IOException {
+        BufferedImage image = ImageIO.read(new URL(url));
+        BufferedImage resizedImage = new BufferedImage(512, 256, BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics2D = resizedImage.createGraphics();
+        graphics2D.drawImage(image, 0, 0, 512, 256, null);
+        graphics2D.dispose();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ImageIO.write(resizedImage, "png", baos);
+        return ByteBuffer.wrap(baos.toByteArray());
     }
 }

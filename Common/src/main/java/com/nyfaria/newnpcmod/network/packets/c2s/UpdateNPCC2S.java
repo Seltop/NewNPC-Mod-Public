@@ -35,6 +35,7 @@ public record UpdateNPCC2S(int id, NPCData npcData) {
                 if(exists) {
                     entity.getEntityData().set(NPCEntity.NPC_DATA, ctx.message().npcData);
                 }
+                entity.moveTo(ctx.message().npcData.getxTrans(), ctx.message().npcData.getyTrans(), ctx.message().npcData.getzTrans());
                 NPCManager.updateExisting(ctx.message().id, entity.blockPosition(),ctx.message().npcData, ctx.sender().level(), exists);
             } catch (Exception ignored) {
             }

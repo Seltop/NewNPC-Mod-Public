@@ -47,33 +47,33 @@ public class CustomLayerFeatureRenderer extends RenderLayer<NPCEntity, CustomPla
         this.hideHeadLayers = Sets.newHashSet(new Item[]{Items.ZOMBIE_HEAD, Items.CREEPER_HEAD, Items.DRAGON_HEAD, Items.SKELETON_SKULL, Items.WITHER_SKELETON_SKULL});
         this.bodyLayers = new ArrayList();
         this.thinArms = ((PlayerEntityModelAccessor)this.getParentModel()).hasThinArms();
-        this.bodyLayers.add(new Layer(PlayerData::getHeadMesh, false, PlayerModelPart.HAT, CustomLayerFeatureRenderer.Shape.HEAD, () -> {
+        this.bodyLayers.add(new Layer(PlayerData::getHeadMesh, false, PlayerModelPart.HAT, Shape.HEAD, () -> {
             return ((CustomPlayerModel)this.getParentModel()).head;
         }, (player) -> {
             ItemStack itemStack = player.getItemBySlot(EquipmentSlot.HEAD);
             return itemStack != null && this.hideHeadLayers.contains(itemStack.getItem()) ? false : SkinLayersModBase.config.enableHat;
         }));
-        this.bodyLayers.add(new Layer(PlayerData::getLeftLegMesh, false, PlayerModelPart.LEFT_PANTS_LEG, CustomLayerFeatureRenderer.Shape.LEGS, () -> {
+        this.bodyLayers.add(new Layer(PlayerData::getLeftLegMesh, false, PlayerModelPart.LEFT_PANTS_LEG, Shape.LEGS, () -> {
             return ((CustomPlayerModel)this.getParentModel()).leftLeg;
         }, (player) -> {
             return SkinLayersModBase.config.enableLeftPants;
         }));
-        this.bodyLayers.add(new Layer(PlayerData::getRightLegMesh, false, PlayerModelPart.RIGHT_PANTS_LEG, CustomLayerFeatureRenderer.Shape.LEGS, () -> {
+        this.bodyLayers.add(new Layer(PlayerData::getRightLegMesh, false, PlayerModelPart.RIGHT_PANTS_LEG, Shape.LEGS, () -> {
             return ((CustomPlayerModel)this.getParentModel()).rightLeg;
         }, (player) -> {
             return SkinLayersModBase.config.enableRightPants;
         }));
-        this.bodyLayers.add(new Layer(PlayerData::getLeftArmMesh, false, PlayerModelPart.LEFT_SLEEVE, this.thinArms ? CustomLayerFeatureRenderer.Shape.ARMS_SLIM : CustomLayerFeatureRenderer.Shape.ARMS, () -> {
+        this.bodyLayers.add(new Layer(PlayerData::getLeftArmMesh, false, PlayerModelPart.LEFT_SLEEVE, this.thinArms ? Shape.ARMS_SLIM : Shape.ARMS, () -> {
             return ((CustomPlayerModel)this.getParentModel()).leftArm;
         }, (player) -> {
             return SkinLayersModBase.config.enableLeftSleeve;
         }));
-        this.bodyLayers.add(new Layer(PlayerData::getRightArmMesh, true, PlayerModelPart.RIGHT_SLEEVE, this.thinArms ? CustomLayerFeatureRenderer.Shape.ARMS_SLIM : CustomLayerFeatureRenderer.Shape.ARMS, () -> {
+        this.bodyLayers.add(new Layer(PlayerData::getRightArmMesh, true, PlayerModelPart.RIGHT_SLEEVE, this.thinArms ? Shape.ARMS_SLIM : Shape.ARMS, () -> {
             return ((CustomPlayerModel)this.getParentModel()).rightArm;
         }, (player) -> {
             return SkinLayersModBase.config.enableRightSleeve;
         }));
-        this.bodyLayers.add(new Layer(PlayerData::getTorsoMesh, false, PlayerModelPart.JACKET, CustomLayerFeatureRenderer.Shape.BODY, () -> {
+        this.bodyLayers.add(new Layer(PlayerData::getTorsoMesh, false, PlayerModelPart.JACKET, Shape.BODY, () -> {
             return ((CustomPlayerModel)this.getParentModel()).body;
         }, (player) -> {
             return SkinLayersModBase.config.enableJacket;
@@ -110,13 +110,13 @@ public class CustomLayerFeatureRenderer extends RenderLayer<NPCEntity, CustomPla
                 layer.vanillaGetter.get().translateAndRotate(matrixStack);
                 float x = 0.0F;
                 float y = 0.0F;
-                if (layer.shape == CustomLayerFeatureRenderer.Shape.ARMS) {
+                if (layer.shape == Shape.ARMS) {
                     x = 0.998F;
-                } else if (layer.shape == CustomLayerFeatureRenderer.Shape.ARMS_SLIM) {
+                } else if (layer.shape == Shape.ARMS_SLIM) {
                     x = 0.499F;
                 }
 
-                if (layer.shape == CustomLayerFeatureRenderer.Shape.BODY) {
+                if (layer.shape == Shape.BODY) {
                     widthScaling = SkinLayersModBase.config.bodyVoxelWidthSize;
                 }
 
@@ -124,7 +124,7 @@ public class CustomLayerFeatureRenderer extends RenderLayer<NPCEntity, CustomPla
                     x *= -1.0F;
                 }
 
-                if (layer.shape == CustomLayerFeatureRenderer.Shape.HEAD) {
+                if (layer.shape == Shape.HEAD) {
                     float voxelSize = SkinLayersModBase.config.headVoxelSize;
                     matrixStack.translate(0.0, -0.25, 0.0);
                     matrixStack.scale(voxelSize, voxelSize, voxelSize);

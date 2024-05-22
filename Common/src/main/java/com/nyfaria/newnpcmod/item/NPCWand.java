@@ -5,6 +5,8 @@ import com.nyfaria.newnpcmod.client.screens.NPCFinderScreen;
 import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -32,7 +34,21 @@ public class NPCWand extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if(context.getLevel().isClientSide){
-            CommonClientClass.openNPCScreen(context.getClickLocation());
+            BlockPos pos = context.getClickedPos();
+            if(context.getClickedFace() == Direction.UP){
+                pos = pos.above();
+            } else if(context.getClickedFace() == Direction.DOWN){
+                pos = pos.below();
+            } else if(context.getClickedFace() == Direction.NORTH){
+                pos = pos.north();
+            } else if(context.getClickedFace() == Direction.SOUTH){
+                pos = pos.south();
+            } else if(context.getClickedFace() == Direction.EAST){
+                pos = pos.east();
+            } else if(context.getClickedFace() == Direction.WEST){
+                pos = pos.west();
+            }
+            CommonClientClass.openNPCScreen(pos.getCenter().add(0,-.5,0));
             return InteractionResult.SUCCESS;
         }
         return super.useOn(context);
@@ -43,7 +59,6 @@ public class NPCWand extends Item {
         if(livingEntity instanceof NPCEntity){
             if(livingEntity.level().isClientSide){
                 CommonClientClass.openNPCScreen(livingEntity.position(),((NPCEntity) livingEntity).getNpcId(),((NPCEntity) livingEntity).getNpcData());
-                Minecraft.getInstance().setScreen(new NPCScreen(livingEntity.position(),((NPCEntity) livingEntity).getNpcId(), false));
             }
             return InteractionResult.SUCCESS;
         }

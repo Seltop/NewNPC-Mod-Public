@@ -66,7 +66,7 @@ public class PresetScreen extends Screen {
                 personal.visible = true;
 
             }
-        }, "Presets", "1", "2", "3", "4", "5", "6", "7", "8", "9");
+        }, false,"Presets", "1", "2", "3", "4", "5", "6", "7", "8", "9");
         personal = new ScrollingButtonListWidget<>(this, x+0, y+15, 180, 180 - 22 - 15, Component.nullToEmpty("Personal"));
         premade = new ScrollingButtonListWidget<>(this, x+0, y+15, 180, 180 - 22 - 15, Component.nullToEmpty("Premade"));
 

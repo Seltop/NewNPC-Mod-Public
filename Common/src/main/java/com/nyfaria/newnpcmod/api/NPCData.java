@@ -5,6 +5,7 @@ import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftSessionService;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import net.minecraft.client.resources.SkinManager;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -12,8 +13,11 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,6 +60,8 @@ public class NPCData {
     private boolean activated = true;
     private int scale = 5;
     private boolean hasLivingAnimations = false;
+    private boolean usingLeftHand = false;
+    private boolean usingRightHand = false;
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
@@ -120,6 +126,7 @@ public class NPCData {
 
     public void setCachedSkinData(ByteBuffer cachedSkinData) {
         this.cachedSkinData = cachedSkinData;
+        setFileSkin(CustomSkinManager.getSkinLocation(cachedSkinData));
     }
 
     public boolean isInvalidSKinUrl() {
@@ -147,6 +154,14 @@ public class NPCData {
     }
 
     public ResourceLocation getFileSkin() {
+        if(fileSkin.getPath().contains("steve") && getSkinUrl()!=null){
+            try {
+                ByteBuffer buffer = SkinDownloader.getTextureBufferFromURL(getSkinUrl().toString());
+                CustomSkinManager.getOrCreateSkinTexture(getName(),buffer);
+                setCachedSkinData(buffer);
+            } catch (IOException e) {
+            }
+        }
         return fileSkin;
     }
 
@@ -176,6 +191,7 @@ public class NPCData {
 
     public void setCachedCapeData(ByteBuffer cachedCapeData) {
         this.cachedCapeData = cachedCapeData;
+        setFileCape(CustomSkinManager.getCapeLocation(cachedCapeData));
     }
 
     public boolean isInvalidCapeUrl() {
@@ -290,7 +306,21 @@ public class NPCData {
         this.activated = activated;
     }
 
-
+    public void setUsingLeftHand(boolean usingLeftHand) {
+        this.usingLeftHand = usingLeftHand;
+    }
+    public boolean isUsingLeftHand() {
+        return usingLeftHand;
+    }
+    public void setUsingRightHand(boolean usingRightHand) {
+        this.usingRightHand = usingRightHand;
+    }
+    public boolean isUsingRightHand() {
+        return usingRightHand;
+    }
+    public boolean isUsingHand(HumanoidArm hand) {
+        return hand == HumanoidArm.RIGHT ? usingRightHand : usingLeftHand;
+    }
     public CompoundTag serialize() {
         CompoundTag tag = new CompoundTag();
         if (skinUrl != null) {
@@ -333,7 +363,7 @@ public class NPCData {
         for (int i = 0; i < 2; i++) {
             itemsTag.put("handItems" + i, handItems.get(i).save(new CompoundTag()));
         }
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             itemsTag.put("armorItems" + i, armorItems.get(i).save(new CompoundTag()));
         }
         tag.put("items", itemsTag);
@@ -342,12 +372,18 @@ public class NPCData {
         tag.putInt("scale", scale);
         tag.putBoolean("hasLivingAnimations", hasLivingAnimations);
         tag.putBoolean("hurtTime", hurtTime);
+        tag.putBoolean("usingLeftHand", usingLeftHand);
+        tag.putBoolean("usingRightHand", usingRightHand);
         return tag;
     }
 
     public void deserialize(CompoundTag compoundTag) {
         if (compoundTag.contains("skinUrl")) {
-            skinUrl = null;
+            try {
+                skinUrl = new URL(compoundTag.getString("skinUrl"));
+            } catch (MalformedURLException e) {
+                skinUrl = null;
+            }
         }
         if (compoundTag.contains("cachedSkinData")) {
             cachedSkinData = ByteBuffer.wrap(compoundTag.getByteArray("cachedSkinData"));
@@ -385,7 +421,7 @@ public class NPCData {
         for (int i = 0; i < 2; i++) {
             handItems.set(i, ItemStack.of(itemsTag.getCompound("handItems" + i)));
         }
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             armorItems.set(i, ItemStack.of(itemsTag.getCompound("armorItems" + i)));
         }
         elytraProgress = compoundTag.getDouble("elytraProgress");
@@ -393,46 +429,90 @@ public class NPCData {
         scale = compoundTag.getInt("scale");
         hasLivingAnimations = compoundTag.getBoolean("hasLivingAnimations");
         hurtTime = compoundTag.getBoolean("hurtTime");
+        usingLeftHand = compoundTag.getBoolean("usingLeftHand");
+        usingRightHand = compoundTag.getBoolean("usingRightHand");
+    }
+    public NPCData copy(){
+        NPCData npcData = new NPCData();
+        npcData.skinUrl = skinUrl;
+        npcData.cachedSkinData = cachedSkinData;
+        npcData.invalidSKinUrl = invalidSKinUrl;
+        npcData.urlSkinType = urlSkinType;
+        npcData.name = name;
+        npcData.fileSkin = fileSkin;
+        npcData.fileCape = fileCape;
+        npcData.hasCape = hasCape;
+        npcData.isSneaking = isSneaking;
+        npcData.capeUrl = capeUrl;
+        npcData.cachedCapeData = cachedCapeData;
+        npcData.invalidCapeUrl = invalidCapeUrl;
+        npcData.showName = showName;
+        npcData.entityType = entityType;
+        npcData.nameColor = nameColor;
+        this.bodyPartTransforms.forEach((key, value) -> {
+            npcData.bodyPartTransforms.put(key, value.copy());
+        });
+        npcData.yRot = yRot;
+        npcData.xRot = xRot;
+        npcData.zRot = zRot;
+        npcData.xTrans = xTrans;
+        npcData.yTrans = yTrans;
+        npcData.zTrans = zTrans;
+        for (int i = 0; i < 2; i++) {
+            npcData.handItems.set(i, handItems.get(i));
+        }
+        for (int i = 0; i < 5; i++) {
+            npcData.armorItems.set(i, armorItems.get(i));
+        }
+        npcData.elytraProgress = elytraProgress;
+        npcData.activated = activated;
+        npcData.scale = scale;
+        npcData.hasLivingAnimations = hasLivingAnimations;
+        npcData.hurtTime = hurtTime;
+        npcData.usingLeftHand = usingLeftHand;
+        npcData.usingRightHand = usingRightHand;
+        return npcData;
+
     }
 
     public static NPCData convertLegacy(CompoundTag compoundTag, MinecraftServer server) throws IOException {
         NPCData npcData = new NPCData();
         npcData.setxRot(compoundTag.getDouble("xRot"));
         npcData.setScale(compoundTag.getInt("size"));
-        if (compoundTag.contains("Puppethead")) {
+        if (compoundTag.contains("PuppetHead")) {
             CompoundTag headConfig = compoundTag.getCompound("NpcModelData").getCompound("HeadConfig");
             CompoundTag puppetHead = compoundTag.getCompound("PuppetHead");
-            BodyPartTransforms headTransform = new BodyPartTransforms("head", headConfig.getFloat("TransX"), headConfig.getFloat("TransY"), headConfig.getFloat("TransZ"), Math.toDegrees(puppetHead.getDouble("RotationX")), Math.toDegrees(puppetHead.getDouble("RotationY")), Math.toDegrees(puppetHead.getFloat("RotationZ")));
+            BodyPartTransforms headTransform = new BodyPartTransforms("head", headConfig.getFloat("TransX"), headConfig.getFloat("TransY"), headConfig.getFloat("TransZ"), (180 * puppetHead.getDouble("RotationX")), (180 * puppetHead.getDouble("RotationY")), (180 * puppetHead.getFloat("RotationZ")));
             npcData.getBodyPartTransforms().put("head", headTransform);
         }
         if (compoundTag.contains("PuppetBody")) {
             CompoundTag bodyConfig = compoundTag.getCompound("NpcModelData").getCompound("BodyConfig");
             CompoundTag puppetBody = compoundTag.getCompound("PuppetBody");
-            BodyPartTransforms bodyTransform = new BodyPartTransforms("body", Math.toDegrees(bodyConfig.getFloat("TransX")), Math.toDegrees(bodyConfig.getFloat("TransY")), Math.toDegrees(bodyConfig.getFloat("TransZ")), Math.toDegrees(puppetBody.getDouble("RotationX")), Math.toDegrees(puppetBody.getDouble("RotationY")), Math.toDegrees(puppetBody.getFloat("RotationZ")));
+            BodyPartTransforms bodyTransform = new BodyPartTransforms("body", (180 * bodyConfig.getFloat("TransX")), (180 * bodyConfig.getFloat("TransY")), (180 * bodyConfig.getFloat("TransZ")), (180 * puppetBody.getDouble("RotationX")), (180 * puppetBody.getDouble("RotationY")), (180 * puppetBody.getFloat("RotationZ")));
             npcData.getBodyPartTransforms().put("body", bodyTransform);
         }
         if (compoundTag.contains("PuppetLArm")) {
             CompoundTag armConfig = compoundTag.getCompound("NpcModelData").getCompound("ArmsConfig");
             CompoundTag puppetArm = compoundTag.getCompound("PuppetLArm");
-            BodyPartTransforms armTransform = new BodyPartTransforms("left_arm", armConfig.getFloat("TransX"), armConfig.getFloat("TransY"), armConfig.getFloat("TransZ"), Math.toDegrees(puppetArm.getDouble("RotationX")), Math.toDegrees(puppetArm.getDouble("RotationY")), Math.toDegrees(puppetArm.getFloat("RotationZ")));
+            BodyPartTransforms armTransform = new BodyPartTransforms("left_arm", armConfig.getFloat("TransX"), armConfig.getFloat("TransY"), armConfig.getFloat("TransZ"), (180 * puppetArm.getDouble("RotationX")), (180 * puppetArm.getDouble("RotationY")), (180 * puppetArm.getFloat("RotationZ")));
             npcData.getBodyPartTransforms().put("left_arm", armTransform);
         }
         if (compoundTag.contains("PuppetRArm")) {
             CompoundTag armConfig = compoundTag.getCompound("NpcModelData").getCompound("ArmsConfig");
             CompoundTag puppetArm = compoundTag.getCompound("PuppetRArm");
-            BodyPartTransforms armTransform = new BodyPartTransforms("right_arm", armConfig.getFloat("TransX"), armConfig.getFloat("TransY"), armConfig.getFloat("TransZ"), Math.toDegrees(puppetArm.getDouble("RotationX")), Math.toDegrees(puppetArm.getDouble("RotationY")), Math.toDegrees(puppetArm.getFloat("RotationZ")));
+            BodyPartTransforms armTransform = new BodyPartTransforms("right_arm", armConfig.getFloat("TransX"), armConfig.getFloat("TransY"), armConfig.getFloat("TransZ"), (180 * puppetArm.getDouble("RotationX")), (180 * puppetArm.getDouble("RotationY")), (180 * puppetArm.getFloat("RotationZ")));
             npcData.getBodyPartTransforms().put("right_arm", armTransform);
         }
         if (compoundTag.contains("PuppetLLeg")) {
             CompoundTag legConfig = compoundTag.getCompound("NpcModelData").getCompound("LegsConfig");
             CompoundTag puppetLeg = compoundTag.getCompound("PuppetLLeg");
-            BodyPartTransforms legTransform = new BodyPartTransforms("left_leg", legConfig.getFloat("TransX"), legConfig.getFloat("TransY"), legConfig.getFloat("TransZ"), Math.toDegrees(puppetLeg.getDouble("RotationX")), Math.toDegrees(puppetLeg.getDouble("RotationY")), Math.toDegrees(puppetLeg.getFloat("RotationZ")));
+            BodyPartTransforms legTransform = new BodyPartTransforms("left_leg", legConfig.getFloat("TransX"), legConfig.getFloat("TransY"), legConfig.getFloat("TransZ"), (180 * puppetLeg.getDouble("RotationX")), (180 * puppetLeg.getDouble("RotationY")), (180 * puppetLeg.getFloat("RotationZ")));
             npcData.getBodyPartTransforms().put("left_leg", legTransform);
         }
         if (compoundTag.contains("PuppetRLeg")) {
             CompoundTag legConfig = compoundTag.getCompound("NpcModelData").getCompound("LegsConfig");
             CompoundTag puppetLeg = compoundTag.getCompound("PuppetRLeg");
-            BodyPartTransforms legTransform = new BodyPartTransforms("right_leg", legConfig.getFloat("TransX"), legConfig.getFloat("TransY"), legConfig.getFloat("TransZ"), Math.toDegrees(puppetLeg.getDouble("RotationX")), Math.toDegrees(puppetLeg.getDouble("RotationY")), Math.toDegrees(puppetLeg.getFloat("RotationZ")));
+            BodyPartTransforms legTransform = new BodyPartTransforms("right_leg", legConfig.getFloat("TransX"), legConfig.getFloat("TransY"), legConfig.getFloat("TransZ"), (180 * puppetLeg.getDouble("RotationX")), (180 * puppetLeg.getDouble("RotationY")), (180 * puppetLeg.getFloat("RotationZ")));
             npcData.getBodyPartTransforms().put("right_leg", legTransform);
         }
 
@@ -462,7 +542,21 @@ public class NPCData {
             npcData.setName(compoundTag.getString("Name"));
             npcData.setCachedSkinData(SkinDownloader.getTextureBufferFromURL(skinProfileTexture.getUrl()));
         }
+        if(compoundTag.contains("Weapons")){
+            ListTag weapons = compoundTag.getList("Weapons", 10);
+            for (int i = 0; i < weapons.size(); i++) {
+                CompoundTag weapon = weapons.getCompound(i);
+                Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(weapon.getString("id")));
+                if(item == null) {
+                    continue;
+                }
+                ItemStack itemStack = new ItemStack(item);
+                itemStack.setCount(weapon.getInt("Count"));
+                npcData.getHandItems().set(i, itemStack);
+            }
+        }
         return npcData;
 
     }
+
 }

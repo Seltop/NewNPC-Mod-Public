@@ -6,7 +6,9 @@ import com.nyfaria.newnpcmod.client.models.CustomPlayerModel;
 import com.nyfaria.newnpcmod.client.renderers.layer.CustomCapeLayer;
 import com.nyfaria.newnpcmod.client.renderers.layer.NPCElytraLayer;
 import com.nyfaria.newnpcmod.client.renderers.layer.NPCItemInHandLayer;
+import com.nyfaria.newnpcmod.compat.NoLoadCompatHelp;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
+import com.nyfaria.newnpcmod.platform.Services;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -20,6 +22,7 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
@@ -38,6 +41,10 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
 //        this.addLayer(new ParrotOnShoulderLayer<>(this, pContext.getModelSet()));
 //        this.addLayer(new SpinAttackEffectLayer<>(this, pContext.getModelSet()));
         this.addLayer(new BeeStingerLayer<>(this));
+        if(Services.PLATFORM.isModLoaded("skinlayers3d")){
+            this.addLayer(NoLoadCompatHelp.addLayer(this));
+        }
+
     }
 
     public void render(NPCEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pMatrixStack, MultiBufferSource pBuffer, int pPackedLight) {
@@ -47,9 +54,9 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
 
     @Override
     protected void renderNameTag(NPCEntity pEntity, Component $$1, PoseStack pMatrixStack, MultiBufferSource $$3, int $$4) {
-        pMatrixStack.mulPose(Axis.ZN.rotationDegrees((float) pEntity.getNpcData().getzRot()));
-        pMatrixStack.mulPose(Axis.XN.rotationDegrees((float) pEntity.getNpcData().getxRot()));
-        pMatrixStack.mulPose(Axis.YN.rotationDegrees((float) pEntity.getNpcData().getyRot()));
+//        pMatrixStack.mulPose(Axis.ZN.rotationDegrees((float) pEntity.getNpcData().getzRot()));
+//        pMatrixStack.mulPose(Axis.XN.rotationDegrees((float) pEntity.getNpcData().getxRot()));
+//        pMatrixStack.mulPose(Axis.YN.rotationDegrees((float) pEntity.getNpcData().getyRot()));
         super.renderNameTag(pEntity, $$1, pMatrixStack, $$3, $$4);
     }
 
@@ -109,6 +116,19 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
         playermodel.leftSleeve.copyFrom(playermodel.leftArm);
         playermodel.hat.copyFrom(playermodel.head);
         playermodel.jacket.copyFrom(playermodel.body);
+        HumanoidModel.ArmPose humanoidmodel$armpose = getArmPose(pClientPlayer, InteractionHand.MAIN_HAND);
+        HumanoidModel.ArmPose humanoidmodel$armpose1 = getArmPose(pClientPlayer, InteractionHand.OFF_HAND);
+        if (humanoidmodel$armpose.isTwoHanded()) {
+            humanoidmodel$armpose1 = pClientPlayer.getOffhandItem().isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+        }
+
+        if (pClientPlayer.getMainArm() == HumanoidArm.RIGHT) {
+            playermodel.rightArmPose = humanoidmodel$armpose;
+            playermodel.leftArmPose = humanoidmodel$armpose1;
+        } else {
+            playermodel.rightArmPose = humanoidmodel$armpose1;
+            playermodel.leftArmPose = humanoidmodel$armpose;
+        }
 
     }
 
@@ -117,7 +137,7 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
         if (itemstack.isEmpty()) {
             return HumanoidModel.ArmPose.EMPTY;
         } else {
-            if (pPlayer.getUsedItemHand() == pHand && pPlayer.getUseItemRemainingTicks() > 0) {
+            if (pPlayer.getUsedItemHand() == pHand && pPlayer.getPoseUseItemRemainingTicks() > 0) {
                 UseAnim useanim = itemstack.getUseAnimation();
                 if (useanim == UseAnim.BLOCK) {
                     return HumanoidModel.ArmPose.BLOCK;
@@ -171,36 +191,6 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
 
 
     protected void setupRotations(NPCEntity pEntityLiving, PoseStack pMatrixStack, float pAgeInTicks, float pRotationYaw, float pPartialTicks) {
-
-//        float f = pEntityLiving.getSwimAmount(pPartialTicks);
-//        if (pEntityLiving.isFallFlying()) {
-//            super.setupRotations(pEntityLiving, pMatrixStack, pAgeInTicks, pRotationYaw, pPartialTicks);
-//            float f1 = (float)pEntityLiving.getFallFlyingTicks() + pPartialTicks;
-//            float f2 = Mth.clamp(f1 * f1 / 100.0F, 0.0F, 1.0F);
-//            if (!pEntityLiving.isAutoSpinAttack()) {
-//                pMatrixStack.mulPose(Axis.XP.rotationDegrees(f2 * (-90.0F - pEntityLiving.getXRot())));
-//            }
-//
-//            Vec3 vec3 = pEntityLiving.getViewVector(pPartialTicks);
-//            Vec3 vec31 = pEntityLiving.getDeltaMovementLerped(pPartialTicks);
-//            double d0 = vec31.horizontalDistanceSqr();
-//            double d1 = vec3.horizontalDistanceSqr();
-//            if (d0 > 0.0D && d1 > 0.0D) {
-//                double d2 = (vec31.x * vec3.x + vec31.z * vec3.z) / Math.sqrt(d0 * d1);
-//                double d3 = vec31.x * vec3.z - vec31.z * vec3.x;
-//                pMatrixStack.mulPose(Axis.YP.rotation((float)(Math.signum(d3) * Math.acos(d2))));
-//            }
-//        } else if (f > 0.0F) {
-//            super.setupRotations(pEntityLiving, pMatrixStack, pAgeInTicks, pRotationYaw, pPartialTicks);
-//            float f3 = -90.0F;
-//            float f4 = Mth.lerp(f, 0.0F, f3);
-//            pMatrixStack.mulPose(Axis.XP.rotationDegrees(f4));
-//            if (pEntityLiving.isVisuallySwimming()) {
-//                pMatrixStack.translate(0.0F, -1.0F, 0.3F);
-//            }
-//        } else {
-//            super.setupRotations(pEntityLiving, pMatrixStack, pAgeInTicks, pRotationYaw, pPartialTicks);
-//        }
 
     }
 

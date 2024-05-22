@@ -1,5 +1,6 @@
 package com.nyfaria.newnpcmod.entity;
 
+import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.CustomSkinManager;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.api.NPCManager;
@@ -12,6 +13,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -21,12 +23,15 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.level.Level;
 import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
@@ -256,10 +261,16 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public ItemStack getUseItem() {
-        if (getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof BowItem && getNpcData().getArmorItems().get(4).getItem() instanceof ArrowItem) {
+        if ((getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof BowItem ||getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof CrossbowItem) && getNpcData().getArmorItems().get(4).getCount() > 0) {
             return getItemBySlot(EquipmentSlot.MAINHAND);
         }
-        if (getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof BowItem && getNpcData().getArmorItems().get(4).getItem() instanceof ArrowItem) {
+        if ((getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof BowItem || getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof CrossbowItem) && getNpcData().getArmorItems().get(4).getCount() > 0) {
+            return getItemBySlot(EquipmentSlot.OFFHAND);
+        }
+        if(getNpcData().isUsingRightHand() && getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof ShieldItem){
+            return getItemBySlot(EquipmentSlot.MAINHAND);
+        }
+        if(getNpcData().isUsingLeftHand() && getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ShieldItem){
             return getItemBySlot(EquipmentSlot.OFFHAND);
         }
         return super.getUseItem();
@@ -267,7 +278,16 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public boolean isUsingItem() {
-        return getUseItem().getItem() instanceof BowItem;
+        return getUseItem().getItem() instanceof BowItem || getUseItem().getItem() instanceof CrossbowItem || getUseItem().getItem() instanceof ShieldItem;
+    }
+
+    public int getPoseUseItemRemainingTicks() {
+        return getNpcData().isUsingLeftHand() || getNpcData().isUsingRightHand() ? 10 : 0;
+    }
+
+    @Override
+    public InteractionHand getUsedItemHand() {
+        return getNpcData().isUsingRightHand() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
     }
 
     @Override
@@ -282,6 +302,18 @@ public class NPCEntity extends PathfinderMob {
             }
             if (count >= 3) {
                 return 72000 - 18;
+            }
+        }
+        if(getUseItem().getItem() instanceof CrossbowItem){
+            int count = getNpcData().getArmorItems().get(4).getCount();
+            if (count == 1) {
+                return CrossbowItem.getChargeDuration(getUseItem());
+            }
+            if (count == 2) {
+                return (int)(CrossbowItem.getChargeDuration(getUseItem()) * 0.58) - 1;
+            }
+            if (count >= 3) {
+                return 0;
             }
         }
         return super.getUseItemRemainingTicks();
@@ -308,6 +340,11 @@ public class NPCEntity extends PathfinderMob {
 
     }
 
+    @Override
+    public float getNameTagOffsetY() {
+        return super.getNameTagOffsetY() * (getNpcData().isSneaking() ? 0.8f : 1f);
+    }
+
     public boolean isCapeLoaded() {
         return this.entityData.get(NPC_DATA).getCachedCapeData() != null;
     }
@@ -317,7 +354,7 @@ public class NPCEntity extends PathfinderMob {
     }
 
     public ResourceLocation getCloakTextureLocation() {
-        return CustomSkinManager.getOrCreateCapeTexture(this.entityData.get(NPC_DATA).getCachedCapeData()).getLocation();
+        return getNpcData().getFileCape();
     }
 
     public void setTexture(String texture) throws IOException {
@@ -328,10 +365,6 @@ public class NPCEntity extends PathfinderMob {
         if(this.entityData.get(NPC_DATA).getCachedSkinData() == null){
             return new ResourceLocation("textures/entity/player/wide/steve.png");
         }
-        if(this.getNpcData().getEntityType() != EntityType.PLAYER){
-            return CustomSkinManager.getOrCreateEntitySkinTexture(getNpcData().getEntityType(), this.entityData.get(NPC_DATA).getCachedSkinData()).getLocation();
-        }
-
-        return CustomSkinManager.getOrCreateSkinTexture(this.entityData.get(NPC_DATA).getCachedSkinData()).getLocation();
+        return getNpcData().getFileSkin();
     }
 }

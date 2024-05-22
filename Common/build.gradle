@@ -23,7 +23,20 @@ minecraft {
         accessWideners(project(":Common").file("src/main/resources/accesstransformers.accesswidener"))
     }
 }
-
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+//            forRepositories(fg.repository) // Only add this if you're using ForgeGradle, otherwise remove this line
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
 dependencies {
     compileOnly group:'org.spongepowered', name:'mixin', version:'0.8.5'
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
@@ -35,8 +48,10 @@ dependencies {
         exclude module: "korio"
     }
     implementation('com.example:marvin-1.5.5')
-    implementation('com.example:oculus-1.6.9')
-    implementation "maven.modrinth:3dskinlayers:ESWzCz4z"
+    compileOnly('com.example:oculus-1.6.9')
+    implementation("maven.modrinth:3dskinlayers:z7pEP8p7")
+//    implementation("com.example:imageio-webp:3.10.1")
+    implementation("org.sejda.imageio:webp-imageio:0.1.6")
 }
 sourceSets.main.resources.srcDir './src/generated/resources'
 processResources {

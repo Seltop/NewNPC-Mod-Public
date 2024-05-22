@@ -21,14 +21,11 @@ public class CustomSkinTexture extends SimpleTexture {
     private static final Set<UUID> usedIds = new HashSet<>();
     private final WeakReference<ByteBuffer> dataRef;
 
-    public static CustomSkinTexture create(ByteBuffer data) {
-        UUID uuid = UUID.randomUUID();
-
-        while (!usedIds.add(uuid)) {
-            uuid = UUID.randomUUID();
-        }
-
-        return new CustomSkinTexture(new ResourceLocation(Constants.MODID, String.format("textures/generated/%s", uuid)), data);
+    public static CustomSkinTexture create(String name, ByteBuffer data) {
+        return new CustomSkinTexture(new ResourceLocation(Constants.MODID, String.format("textures/generated/%s", name)), data);
+    }
+    public static CustomSkinTexture createLunarCapeTexture(String name, ByteBuffer data) {
+        return new CustomSkinTexture(new ResourceLocation(Constants.MODID, String.format("textures/generated/%s", name)), data);
     }
 
     private CustomSkinTexture(ResourceLocation location, ByteBuffer data) {

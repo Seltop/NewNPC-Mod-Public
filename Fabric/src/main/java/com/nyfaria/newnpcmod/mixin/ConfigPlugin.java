@@ -22,12 +22,6 @@ public class ConfigPlugin implements IMixinConfigPlugin {
                     return false;
                 }
                 return FabricLoader.getInstance().isModLoaded("skinlayers3d");
-            },
-            "com.nyfaria.newnpcmod.mixin.CustomPlayerRendererMixin", () -> {
-                if(FabricLoader.getInstance() ==null){
-                    return false;
-                }
-                return FabricLoader.getInstance().isModLoaded("skinlayers3d");
             }
     );
     private static final List<String> MIXINS = List.of(

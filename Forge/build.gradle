@@ -77,7 +77,20 @@ mixin {
     // Enables exporting mixin-changed classes to .mixin.out in the run folder
     debug.export = true
 }
-
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        forRepositories(fg.repository) // Only add this if you're using ForgeGradle, otherwise remove this line
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
 jarJar.enable();
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
@@ -88,7 +101,7 @@ dependencies {
     }
     annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
     implementation fg.deobf('mysticdrew:common-networking-forge:1.0.1-1.20.1')
-    jarJar('mysticdrew:common-networking-forge:1.0.1-1.20.1'){
+    jarJar('mysticdrew:common-networking-forge:1.0.1-1.20.1') {
         jarJar.ranged(it, '[1.0.1-1.20.1,)')
     }
 
@@ -96,6 +109,32 @@ dependencies {
     jarJar(group: 'com.example', name: 'marvin', version: '[1.0,2.0)')
 
     implementation(fg.deobf('com.example:oculus:1.6.9'))
+    implementation(fg.deobf("maven.modrinth:3dskinlayers:z7pEP8p7"))
+//    minecraftEmbed("com.twelvemonkeys.imageio:imageio-webp:3.10.1"){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+//    minecraftEmbed('com.twelvemonkeys.imageio:imageio:3.10.1'){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+//    minecraftEmbed('com.twelvemonkeys.imageio:imageio-metadata:3.10.1'){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+//    minecraftEmbed('com.twelvemonkeys.imageio:imageio-core:3.10.1'){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+//    minecraftEmbed('com.twelvemonkeys.common:common-image:3.10.1'){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+//    minecraftEmbed('com.twelvemonkeys.common:common-io:3.10.1'){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+//    minecraftEmbed('com.twelvemonkeys.common:common-lang:3.10.1'){
+//        jarJar.ranged(it, '[3.10.1,)')
+//    }
+
+    minecraftEmbed('org.sejda.imageio:webp-imageio:0.1.6') {
+        jarJar.ranged(it, '[0.1.6,)')
+    }
 }
 
 tasks.withType(JavaCompile) {

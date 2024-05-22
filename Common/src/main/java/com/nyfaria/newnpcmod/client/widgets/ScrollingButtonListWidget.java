@@ -61,7 +61,6 @@ public class ScrollingButtonListWidget<T extends GuiEventListener> extends Paren
 
     @Override
     protected void renderBackground(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-
     }
 
     @Override

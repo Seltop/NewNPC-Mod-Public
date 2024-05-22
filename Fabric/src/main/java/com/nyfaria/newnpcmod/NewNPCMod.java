@@ -27,6 +27,7 @@ public class NewNPCMod implements ModInitializer {
                 p -> FabricDefaultAttributeRegistry.register(p.entityTypeSupplier().get(), p.factory().get().build())
         );
         ServerLifecycleEvents.SERVER_STARTED.register(NPCManager::loadLegacy);
+        ServerLifecycleEvents.SERVER_STARTED.register(NPCManager::loadLegacyPersonal);
         ServerLifecycleEvents.SERVER_STARTED.register(NPCManager::loadExistingFromDisk);
         ServerLifecycleEvents.SERVER_STOPPED.register(NPCManager::saveExistingToDisk);
         CommandRegistrationCallback.EVENT.register((commandDispatcher, buildContext, commandSelection) -> {

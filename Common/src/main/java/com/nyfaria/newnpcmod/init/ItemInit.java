@@ -26,13 +26,13 @@ public class ItemInit {
                     }).title(Component.translatable("itemGroup." + Constants.MODID + ".tab"))
             .build());
 
-    public static final RegistryObject<Item> NPC_WAND = ITEMS.register("npc_wand", () -> new NPCWand(new Item.Properties()));
-    public static final RegistryObject<Item> NPC_PRESETS = ITEMS.register("npc_presets", () -> new NPCPresets(new Item.Properties()));
-    public static final RegistryObject<Item> NPC_ROTATOR = ITEMS.register("npc_rotator", () -> new NPCRotator(new Item.Properties()));
-    public static final RegistryObject<Item> NPC_STAMP = ITEMS.register("npc_stamp", () -> new NPCStamp(new Item.Properties()));
-    public static final RegistryObject<Item> NPC_DEACTIVATOR = ITEMS.register("npc_deactivator", () -> new NPCDeactivator(new Item.Properties()));
+    public static final RegistryObject<Item> NPC_WAND = ITEMS.register("npc_wand", () -> new NPCWand(getItemProperties()));
+    public static final RegistryObject<Item> NPC_PRESETS = ITEMS.register("npc_presets", () -> new NPCPresets(getItemProperties()));
+    public static final RegistryObject<Item> NPC_ROTATOR = ITEMS.register("npc_rotator", () -> new NPCRotator(getItemProperties()));
+    public static final RegistryObject<Item> NPC_STAMP = ITEMS.register("npc_stamp", () -> new NPCStamp(getItemProperties()));
+    public static final RegistryObject<Item> NPC_DEACTIVATOR = ITEMS.register("npc_deactivator", () -> new NPCDeactivator(getItemProperties()));
     public static Item.Properties getItemProperties() {
-        return new Item.Properties();
+        return new Item.Properties().stacksTo(1);
     }
 
     public static void loadClass() {

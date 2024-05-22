@@ -21,8 +21,8 @@ public class AreYouSureWidget<T extends Screen> extends ParentWidget<T> {
 
     @Override
     public void init(boolean rebuild) {
-        Button yesButton = Button.builder(Component.translatable(Constants.MODID + ".button.yes"), this::yes).pos(getX()+width/2 - 32, getY()+19).size(30, 20).build();
-        Button noButton = Button.builder(Component.translatable(Constants.MODID + ".button.no"), this::no).pos(getX()+width/2 + 2, getY()+19).size(30, 20).build();
+        Button yesButton = Button.builder(Component.translatable(Constants.MODID + ".button.yes"), this::yes).pos(getX()+width/2 - 32, getY()+height/2).size(30, 20).build();
+        Button noButton = Button.builder(Component.translatable(Constants.MODID + ".button.no"), this::no).pos(getX()+width/2 + 2, getY()+height/2).size(30, 20).build();
         this.addRenderableWidget(yesButton);
         this.addRenderableWidget(noButton);
     }
@@ -49,7 +49,7 @@ public class AreYouSureWidget<T extends Screen> extends ParentWidget<T> {
     protected void renderBackground(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         pGuiGraphics.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, 0xFFFFFFFF);
         pGuiGraphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height - 1, 0xFF000000);
-        pGuiGraphics.drawCenteredString(Minecraft.getInstance().font, this.getMessage(), this.getX() + this.width / 2, this.getY() + 5, 0xFFFFFFFF);
+        pGuiGraphics.drawCenteredString(Minecraft.getInstance().font, this.getMessage(), this.getX() + this.width / 2, this.getY() + 10, 0xFFFFFFFF);
     }
 
     @Override

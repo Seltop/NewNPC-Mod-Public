@@ -3,23 +3,26 @@ package com.nyfaria.newnpcmod.client.widgets;
 import com.nyfaria.newnpcmod.api.BodyPartTransforms;
 import com.nyfaria.newnpcmod.api.EntityData;
 import com.nyfaria.newnpcmod.api.ModSlider;
-import com.nyfaria.newnpcmod.api.ModUtils;
 import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.client.widgets.api.ParentWidget;
 import com.nyfaria.newnpcmod.init.EntityDataInit;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
-
 public class PositionWidget extends ParentWidget<NPCScreen> {
+
+    public static final ResourceLocation POSITION = new ResourceLocation("newnpcmod", "textures/gui/position.png");
 
     private ModSlider xRotSlider;
     private ModSlider yRotSlider;
@@ -27,124 +30,276 @@ public class PositionWidget extends ParentWidget<NPCScreen> {
     private ModSlider xPosSlider;
     private ModSlider yPosSlider;
     private ModSlider zPosSlider;
-    private EditBox xTrans;
-    private EditBox yTrans;
-    private EditBox zTrans;
-    public FilteredSelectionWidget<String, FilteredSelectionWidget.SelectionEntry<String>> bodyPartSelection;
+    private EditBox xRotBox;
+    private EditBox yRotBox;
+    private EditBox zRotBox;
+    private EditBox xPosBox;
+    private EditBox yPosBox;
+    private EditBox zPosBox;
+    //    public FilteredSelectionWidget<String, FilteredSelectionWidget.SelectionEntry<String>> bodyPartSelection;
+    public FlexButtonLayout<?> bodyPartSelection;
     private String currentPart;
-
+    private boolean showLabels = false;
     public PositionWidget(@Nullable NPCScreen parent, int pX, int pY, int pWidth, int pHeight, Component pMessage) {
         super(parent, pX, pY, pWidth, pHeight, pMessage);
     }
 
     @Override
     public void init(boolean rebuild) {
-        bodyPartSelection = new FilteredSelectionWidget<>((getX() + width / 2) - 40, getY() + 1, 80, Component.empty(), selection -> {
-            if (selection != null) {
-                this.currentPart = selection;
-                BodyPartTransforms bpt = parent.entity.getNpcData().getBodyPartTransforms().get(selection);
-                if (bpt == null) {
-                    bpt = new BodyPartTransforms(selection, 0f, 0f, 0f, 0f, 0f, 0f);
-                    parent.entity.getNpcData().getBodyPartTransforms().put(selection, bpt);
-                    NPCScreen.getNpcData().getBodyPartTransforms().put(selection, bpt);
-                }
-                xRotSlider.setValue(bpt.getxRot());
-                yRotSlider.setValue(bpt.getyRot());
-                zRotSlider.setValue(bpt.getzRot());
-                xPosSlider.setValue(bpt.x);
-                yPosSlider.setValue(bpt.y);
-                zPosSlider.setValue(bpt.z);
-            }
-        });
-        ResourceLocation entityRl = BuiltInRegistries.ENTITY_TYPE.getKey(parent.entity.getNpcData().getEntityType());
-        Registry<EntityData> entityDataRegistry = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess());
-        EntityData eData = entityDataRegistry.get(entityRl);
-        for (String bp : eData.bodyPartNames().keySet()) {
-            bodyPartSelection.addEntry(new FilteredSelectionWidget.SelectionEntry<>(bp, Component.literal(bp)));
-        }
+        bodyPartSelection = new FlexButtonLayout<>(this, getX() + 2 + 5, getY() + 5 + 1, width - 10, 20, Component.empty());
+        updateButtons();
+
+//        bodyPartSelection = new FilteredSelectionWidget<>((getX() + 2 + width / 2) - 40, getY() + 5 + 1, 80, Component.empty(), selection -> {
+//            if (selection != null) {
+//                this.currentPart = selection;
+//                BodyPartTransforms bpt = parent.entity.getNpcData().getBodyPartTransforms().get(selection);
+//                if (bpt == null) {
+//                    bpt = new BodyPartTransforms(selection, 0f, 0f, 0f, 0f, 0f, 0f);
+//                    parent.entity.getNpcData().getBodyPartTransforms().put(selection, bpt);
+//                    NPCScreen.getNpcData().getBodyPartTransforms().put(selection, bpt);
+//                }
+//                xRotSlider.setValue(bpt.getxRot());
+//                yRotSlider.setValue(bpt.getyRot());
+//                zRotSlider.setValue(bpt.getzRot());
+//                xPosSlider.setValue(bpt.x);
+//                yPosSlider.setValue(bpt.y);
+//                zPosSlider.setValue(bpt.z);
+//            }
+//        });
+//        ResourceLocation entityRl = BuiltInRegistries.ENTITY_TYPE.getKey(parent.entity.getNpcData().getEntityType());
+//        Registry<EntityData> entityDataRegistry = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess());
+//        EntityData eData = entityDataRegistry.get(entityRl);
+//        for (String bp : eData.bodyPartNames().keySet()) {
+//            bodyPartSelection.addEntry(new FilteredSelectionWidget.SelectionEntry<>(bp, Component.literal(bp)));
+//        }
         addRenderableWidget(bodyPartSelection);
-        xRotSlider = new ModSlider(getX() + 5, getY() + 33, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        xRotSlider = new ModSlider(getX() + 2 + 5 + 30, getY() +  178, width - 10 - 30, 12, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
                 parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setxRot(value);
                 NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setxRot(value);
             }
+            xRotBox.setValue(String.valueOf(Mth.floor(value)));
         });
-        yRotSlider = new ModSlider(getX() + 5, getY() + 53, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        xRotBox = new EditBox(getFont(), getX() + 2 + 5, getY() + 179, 30, 10, Component.empty());
+        xRotBox.setResponder(s -> {
+            if (s.isEmpty())
+                return;
+            try {
+                double value = Double.parseDouble(s);
+                xRotSlider.setValue(Integer.parseInt(s));
+                if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
+                    parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setxRot(value);
+                    NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setxRot(value);
+                }
+            } catch (Exception ignored) {
+            }
+        });
+        yRotSlider = new ModSlider(getX() + 2 + 5 + 30, getY() + 195, width - 10 - 30, 12, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
                 parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setyRot(value);
                 NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setyRot(value);
             }
+            yRotBox.setValue(String.valueOf(Mth.floor(value)));
         });
-        zRotSlider = new ModSlider(getX() + 5, getY() + 72, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        yRotBox = new EditBox(getFont(), getX() + 2 + 5, getY() + 196, 30, 10, Component.empty());
+        yRotBox.setResponder(s -> {
+            if (s.isEmpty())
+                return;
+            try {
+                Double value = Double.parseDouble(s);
+                yRotSlider.setValue(Integer.parseInt(s));
+                if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
+                    parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setyRot(value);
+                    NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setyRot(value);
+                }
+            } catch (Exception ignored) {
+            }
+        });
+        zRotSlider = new ModSlider(getX() + 2 + 5 + 30, getY() + 212, width - 10 - 30, 12, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
                 parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setzRot(value);
                 NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setzRot(value);
             }
+            zRotBox.setValue(String.valueOf(Mth.floor(value)));
         });
-        xPosSlider = new ModSlider(getX() + 5, getY() + 92, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        zRotBox = new EditBox(getFont(), getX() + 2 + 5, getY() + 213, 30, 10, Component.empty());
+        zRotBox.setResponder(s -> {
+            if (s.isEmpty())
+                return;
+            try {
+                Double value = Double.parseDouble(s);
+                zRotSlider.setValue(Integer.parseInt(s));
+                if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
+                    parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setzRot(value);
+                    NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setzRot(value);
+                }
+            } catch (Exception ignored) {
+            }
+        });
+        xPosSlider = new ModSlider(getX() + 2 + 5 + 30, getY() + 262 - 17, width - 10 - 30, 12, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
                 parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setX(value);
                 NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setX(value);
             }
+            xPosBox.setValue(String.valueOf(Mth.floor(value)));
         });
-        yPosSlider = new ModSlider(getX() + 5, getY() + 112, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        xPosBox = new EditBox(getFont(), getX() + 2 + 5, getY() + 263 - 17, 30, 10, Component.empty());
+        xPosBox.setResponder(s -> {
+            if (s.isEmpty())
+                return;
+            try {
+                Double value = Double.parseDouble(s);
+                xPosSlider.setValue(Integer.parseInt(s));
+                if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
+                    parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setX(value);
+                    NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setX(value);
+                }
+            } catch (Exception ignored) {
+            }
+        });
+        yPosSlider = new ModSlider(getX() + 2 + 5 + 30, getY() + 262, width - 10 - 30, 12, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
                 parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setY(value);
                 NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setY(value);
             }
+            yPosBox.setValue(String.valueOf(Mth.floor(value)));
         });
-        zPosSlider = new ModSlider(getX() + 5, getY() + 132, 160, 10, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
+        yPosBox = new EditBox(getFont(), getX() + 2 + 5, getY() + 263, 30, 10, Component.empty());
+        yPosBox.setResponder(s -> {
+            if (s.isEmpty())
+                return;
+            try {
+                Double value = Double.parseDouble(s);
+                yPosSlider.setValue(Integer.parseInt(s));
+                if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
+                    parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setY(value);
+                    NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setY(value);
+                }
+            } catch (Exception ignored) {
+            }
+        });
+        zPosSlider = new ModSlider(getX() + 2 + 5 + 30, getY() + 262 + 17, width - 10 - 30, 12, Component.empty(), Component.empty(), -180, 180, 0, false, value -> {
             if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
                 parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setZ(value);
                 NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setZ(value);
             }
+            zPosBox.setValue(String.valueOf(Mth.floor(value)));
         });
-
-
-        xTrans = new EditBox(getFont(), getX() + 5, getY() + 153, 160, 10, Component.literal(NPCScreen.NPC_DATA.getxTrans()+""));
-        xTrans.setResponder((name) -> {
-            parent.entity.getNpcData().setxTrans(ModUtils.tryParseDouble(name, 0));
-            NPCScreen.getNpcData().setxTrans(ModUtils.tryParseDouble(name, 0));
+        zPosBox = new EditBox(getFont(), getX() + 2 + 5, getY() + 263 + 17, 30, 10, Component.empty());
+        zPosBox.setResponder(s -> {
+            if (s.isEmpty())
+                return;
+            try {
+                Double value = Double.parseDouble(s);
+                zPosSlider.setValue(Integer.parseInt(s));
+                if (parent.entity.getNpcData().getBodyPartTransforms().get(currentPart) != null) {
+                    parent.entity.getNpcData().getBodyPartTransforms().get(currentPart).setZ(value);
+                    NPCScreen.getNpcData().getBodyPartTransforms().get(currentPart).setZ(value);
+                }
+            } catch (Exception ignored) {
+            }
         });
-        xTrans.setValue(NPCScreen.NPC_DATA.getxTrans()+"");
-        yTrans = new EditBox(getFont(), getX() + 5, getY() + 175, 160, 10, Component.literal(NPCScreen.NPC_DATA.getyTrans()+""));
-        yTrans.setResponder((name) -> {
-            parent.entity.getNpcData().setyTrans(ModUtils.tryParseDouble(name, 0));
-            NPCScreen.getNpcData().setyTrans(ModUtils.tryParseDouble(name, 0));
+        xRotBox.setFormatter((value, i)->{
+            return Component.literal(value).withStyle(ChatFormatting.RED).getVisualOrderText();
         });
-        yTrans.setValue(NPCScreen.NPC_DATA.getyTrans()+"");
-        zTrans = new EditBox(getFont(), getX() + 5, getY() + 197, 160, 10, Component.literal(NPCScreen.NPC_DATA.getzTrans()+""));
-        zTrans.setResponder((name) -> {
-            parent.entity.getNpcData().setzTrans(ModUtils.tryParseDouble(name, 0));
-            NPCScreen.getNpcData().setzTrans(ModUtils.tryParseDouble(name, 0));
+        yRotBox.setFormatter((value, i)->{
+            return Component.literal(value).withStyle(ChatFormatting.GREEN).getVisualOrderText();
         });
-        zTrans.setValue(NPCScreen.NPC_DATA.getzTrans()+"");
+        zRotBox.setFormatter((value, i)->{
+            return Component.literal(value).withStyle(ChatFormatting.BLUE).getVisualOrderText();
+        });
+        xPosBox.setFormatter((value, i)->{
+            return Component.literal(value).withStyle(ChatFormatting.RED).getVisualOrderText();
+        });
+        yPosBox.setFormatter((value, i)->{
+            return Component.literal(value).withStyle(ChatFormatting.GREEN).getVisualOrderText();
+        });
+        zPosBox.setFormatter((value, i)->{
+            return Component.literal(value).withStyle(ChatFormatting.BLUE).getVisualOrderText();
+        });
+        xPosSlider.visible = false;
+        yPosSlider.visible = false;
+        zPosSlider.visible = false;
+        xPosBox.visible = false;
+        yPosBox.visible = false;
+        zPosBox.visible = false;
+        xRotSlider.visible = false;
+        yRotSlider.visible = false;
+        zRotSlider.visible = false;
+        xRotBox.visible = false;
+        yRotBox.visible = false;
+        zRotBox.visible = false;
         addRenderableWidget(yRotSlider);
         addRenderableWidget(zRotSlider);
         addRenderableWidget(xRotSlider);
         addRenderableWidget(xPosSlider);
         addRenderableWidget(yPosSlider);
         addRenderableWidget(zPosSlider);
-        addRenderableWidget(xTrans);
-        addRenderableWidget(yTrans);
-        addRenderableWidget(zTrans);
-        bodyPartSelection.setFilter((filter,selection)->selection.object().contains(filter) || Objects.equals(bodyPartSelection.getSelected().object(), filter));
-        bodyPartSelection.setSelected(bodyPartSelection.stream().findFirst().get(), true);
-        this.currentPart = bodyPartSelection.stream().findFirst().get().object();
+        addRenderableWidget(xRotBox);
+        addRenderableWidget(yRotBox);
+        addRenderableWidget(zRotBox);
+        addRenderableWidget(xPosBox);
+        addRenderableWidget(yPosBox);
+        addRenderableWidget(zPosBox);
+//        bodyPartSelection.setFilter((filter,selection)->selection.object().contains(filter) || Objects.equals(bodyPartSelection.getSelected().object(), filter));
+//        bodyPartSelection.setSelected(bodyPartSelection.stream().findFirst().get(), true);
+        this.currentPart = bodyPartSelection.getButtons().stream().findFirst().get().buttons().stream().findFirst().get().getMessage().getString();
     }
 
 
+    public void updateButtons() {
+        bodyPartSelection.clearButtons();
+        ResourceLocation entityRl = BuiltInRegistries.ENTITY_TYPE.getKey(parent.entity.getNpcData().getEntityType());
+        Registry<EntityData> entityDataRegistry = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess());
+        EntityData eData = entityDataRegistry.get(entityRl);
+        for (String bp : eData.bodyPartNames().keySet()) {
+            bodyPartSelection.addButton(Button.builder(Component.literal(bp), button -> {
+                this.currentPart = bp;
+                BodyPartTransforms bpt = parent.entity.getNpcData().getBodyPartTransforms().get(bp);
+                if (bpt == null) {
+                    bpt = new BodyPartTransforms(bp, 0f, 0f, 0f, 0f, 0f, 0f);
+                    parent.entity.getNpcData().getBodyPartTransforms().put(bp, bpt);
+                    NPCScreen.getNpcData().getBodyPartTransforms().put(bp, bpt);
+                }
+                xRotSlider.setValue(bpt.getxRot());
+                xRotBox.setValue(String.valueOf(bpt.getxRot()));
+                yRotSlider.setValue(bpt.getyRot());
+                yRotBox.setValue(String.valueOf(bpt.getyRot()));
+                zRotSlider.setValue(bpt.getzRot());
+                zRotBox.setValue(String.valueOf(bpt.getzRot()));
+                xPosSlider.setValue(bpt.x);
+                xPosBox.setValue(String.valueOf(bpt.x));
+                yPosSlider.setValue(bpt.y);
+                yPosBox.setValue(String.valueOf(bpt.y));
+                zPosSlider.setValue(bpt.z);
+                zPosBox.setValue(String.valueOf(bpt.z));
+                xPosSlider.visible = true;
+                yPosSlider.visible = true;
+                zPosSlider.visible = true;
+                xPosBox.visible = true;
+                yPosBox.visible = true;
+                zPosBox.visible = true;
+                xRotSlider.visible = true;
+                yRotSlider.visible = true;
+                zRotSlider.visible = true;
+                xRotBox.visible = true;
+                yRotBox.visible = true;
+                zRotBox.visible = true;
+                showLabels = true;
+            }).size(getFont().width(bp + 8), 18).build());
+        }
+        bodyPartSelection.init(true);
+        this.currentPart = bodyPartSelection.getButtons().stream().findFirst().get().buttons().stream().findFirst().get().getMessage().getString();
+    }
+
     @Override
     protected void renderBackground(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("X Rotation"), getX() + width / 2, getY() + 25, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("Y Rotation"), getX() + width / 2, getY() + 45, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("Z Rotation"), getX() + width / 2, getY() + 65, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("X Position"), getX() + width / 2, getY() + 85, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("Y Position"), getX() + width / 2, getY() + 105, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("Z Position"), getX() + width / 2, getY() + 125, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("X Translation"), getX() + width / 2, getY() + 144, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("Y Translation"), getX() + width / 2, getY() + 166, 0xFFFFFF);
-        pGuiGraphics.drawCenteredString(getFont(), Component.literal("Z Translation"), getX() + width / 2, getY() + 188, 0xFFFFFF);
+        if(showLabels) {
+            pGuiGraphics.blit(DisplayWidget.ROTATE, getX() - 12 + width / 2, getY() + 10 + 146 + 14, 0, 0, 8, 8, 8, 8);
+            pGuiGraphics.drawCenteredString(getFont(), Component.literal("Rotation"), getX() + 2 + 15 + width / 2, getY() + 10 + 146 + 14, 0xFFFFFF);
+            pGuiGraphics.blit(POSITION, getX() - 12 + width / 2, getY() + 5 + 146 + 84, 0, 0, 8, 8, 8, 8);
+            pGuiGraphics.drawCenteredString(getFont(), Component.literal("Position"), getX() + 2 + 15 + width / 2, getY() + 5 + 146 + 84, 0xFFFFFF);
+        }
     }
 
     public Font getFont() {
