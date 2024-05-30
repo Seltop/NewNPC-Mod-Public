@@ -6,6 +6,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.nyfaria.newnpcmod.Constants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -95,6 +99,9 @@ public class HypixelItems {
     }
 
     public static NonNullList<ItemStack> bedwars() {
+        Constants.LOG.debug(String.valueOf(RenderSystem.maxSupportedTextureSize()));
+//        TextureAtlas atlas = Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS);
+//        Constants.LOG.debug(atl);
         if (!BEDWAR_ITEMS.isEmpty()) {
             return BEDWAR_ITEMS;
         }

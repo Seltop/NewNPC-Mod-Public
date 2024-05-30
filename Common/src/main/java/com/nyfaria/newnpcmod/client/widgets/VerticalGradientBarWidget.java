@@ -34,17 +34,20 @@ public class VerticalGradientBarWidget extends AbstractWidget {
     @Override
     public void onClick(double mouseX, double mouseY) {
         float oldValue = this.value;
-        this.value = 1.0f-(float)(mouseY - getY()) / (float)height;
+        this.value = (float)(mouseY - getY()) / (float)height;
         this.valueChanged.onValueChanged(oldValue, this.value);
         this.barY = (int)mouseY;
     }
 
     @Override
     protected void onDrag(double pMouseX, double pMouseY, double pDragX, double pDragY) {
-        float oldValue = this.value;
-        this.value = 1.0f-Mth.clamp((float)(pMouseY - getY()) / (float)height,0.0f,1.0f);
-        this.valueChanged.onValueChanged(oldValue, this.value);
+        this.value = Mth.clamp((float)(pMouseY - getY()) / (float)height,0.0f,1.0f);
         this.barY = Mth.clamp((int)pMouseY, getY(), getY() + height - 1);
+    }
+
+    @Override
+    public void onRelease(double pMouseX, double pMouseY) {
+        this.valueChanged.onValueChanged(0, this.value);
     }
 
     @Override

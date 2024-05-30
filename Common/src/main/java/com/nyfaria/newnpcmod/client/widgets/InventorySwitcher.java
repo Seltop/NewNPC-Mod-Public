@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
 import java.util.function.Function;
 
 public class InventorySwitcher<T extends GuiEventListener> extends ParentWidget<T> {
-    private InventorySelectorWidget<InventorySwitcher> inventorySelectorWidget;
+    private InventorySelectorWidget<InventorySwitcher<?>> inventorySelectorWidget;
     FakeSlotWidget playerInventory;
     FakeSlotWidget skyBlockInventory;
     FakeSlotWidget bedwarsInventory;

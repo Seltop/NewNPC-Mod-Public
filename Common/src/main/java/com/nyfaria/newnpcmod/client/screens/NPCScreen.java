@@ -43,6 +43,7 @@ public class NPCScreen extends Screen {
     public SkinWidget skinSelectionWidget;
     public CapeWidget capeSelectionWidget;
     public AreYouSureWidget<NPCScreen> areYouSureWidget;
+    public AreYouSureWidget<NPCScreen> areYouSureWidgetDelete;
     //    public ScrollingGridPanel<Screen> capeSelectionWidget;
     private boolean isNew;
     private final int id;
@@ -56,7 +57,9 @@ public class NPCScreen extends Screen {
         super(Component.translatable("screen.newnpcmod.npc"));
         entity = EntityInit.NPC.get().create(Minecraft.getInstance().level);
         entity.getEntityData().set(NPCEntity.NPC_DATA, NPC_DATA);
-        entity.setPos(pos);
+        entity.setYRot(Minecraft.getInstance().player.getYRot());
+        Vec3 visualPos = Minecraft.getInstance().player.position().add(Minecraft.getInstance().player.getLookAngle());
+        entity.setPos(visualPos);
         this.pos = pos;
         this.isNew = isNew;
         this.id = id;
@@ -144,6 +147,16 @@ public class NPCScreen extends Screen {
             onClose();
         });
         areYouSureWidget.visible = false;
+        areYouSureWidgetDelete = new AreYouSureWidget<>(this, width / 2 - 100, height / 2 - 25, 200, 50, Component.literal("Are you sure you want to Delete this NPC?"));
+        areYouSureWidgetDelete.setYes((button) -> {
+            Network.getNetworkHandler().sendToServer(new DeleteNPCC2S(this.id));
+            CommonClientClass.EXISTING_NPCS.remove(this.id);
+            this.onClose();
+        });
+        areYouSureWidgetDelete.setNo((button) -> {
+            areYouSureWidgetDelete.visible = false;
+        });
+        areYouSureWidgetDelete.visible = false;
 
         this.addRenderableWidget(tabsWidget);
         this.addRenderableWidget(displayWidget);
@@ -151,10 +164,8 @@ public class NPCScreen extends Screen {
         this.addRenderableWidget(inventoryWidget);
         this.addRenderableWidget(skinSelectionWidget);
         this.addRenderableWidget(capeSelectionWidget);
-        this.addRenderableWidget(new ImageButton(x + 3, this.height - 22, 20, 20, 0, 20, new ResourceLocation("trash"), (b) -> {
-            Network.getNetworkHandler().sendToServer(new DeleteNPCC2S(this.id));
-            CommonClientClass.EXISTING_NPCS.remove(this.id);
-            this.onClose();
+        this.addRenderableWidget(new ImageButton(x + 3, this.height - 22, 20, 20, 0, 0, 20, new ResourceLocation(Constants.MODID, "textures/gui/button/trash.png"),20,40, (b) -> {
+            areYouSureWidgetDelete.visible = true;
         }));
         this.addRenderableWidget(Button.builder(Component.literal("Finalize"), (p_214318_1_) -> {
             if (isNew) {
@@ -172,6 +183,7 @@ public class NPCScreen extends Screen {
             entityRotation = (float) slider1.floatValue();
         });
         this.addRenderableWidget(slider);
+        this.addRenderableWidget(areYouSureWidgetDelete);
     }
 
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
@@ -181,6 +193,7 @@ public class NPCScreen extends Screen {
         pGuiGraphics.fill(1, 13, 183, this.height - 1, 0x9F000000);
         entity.getEntityData().set(NPCEntity.NPC_DATA, NPC_DATA);
         pGuiGraphics.pose().pushPose();
+        pGuiGraphics.pose().translate(0, 0, -100);
         InventoryScreen.renderEntityInInventory(pGuiGraphics, i, j, 60, new Quaternionf().rotateZ(3.1415927F).rotateY((float) Math.toRadians(entityRotation)), null, entity);
         pGuiGraphics.pose().popPose();
     }
@@ -194,9 +207,11 @@ public class NPCScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float $$3) {
+        guiGraphics.pose().translate(0,0,100);
         if (!areYouSureWidget.visible)
             this.renderBg(guiGraphics, $$3, mouseX, mouseY);
         super.render(guiGraphics, mouseX, mouseY, $$3);
+        guiGraphics.pose().translate(0,0,-100);
     }
 
     @Override

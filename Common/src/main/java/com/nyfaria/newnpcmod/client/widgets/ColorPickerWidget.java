@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -43,25 +44,34 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
             this.currentSaturation = saturation;
             this.onColorChanged.onColorChanged(getCurrentColor(this.currentHue, this.currentSaturation, this.currentValue));
             this.valueBarWidget.setTopColor(getCurrentColor(this.currentHue, this.currentSaturation, 1.0f));
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             updateEditBoxes();
         }));
         this.valueBarWidget = this.addRenderableWidget(new VerticalGradientBarWidget(this.getX() + 81, this.getY() + 5, 12, 70, null, (oldValue, newValue) -> {
             this.currentValue = 1.0f - newValue;
             this.colorWheelWidget.setBrightness(newValue);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(getCurrentColor(this.currentHue, this.currentSaturation, this.currentValue));
             updateEditBoxes();
         }));
         this.vanillaColorPickerWidget = this.addRenderableWidget(new VanillaColorPickerWidget(this.getX() + 5, this.getY() + 77, 95, Component.literal(""), (color) -> {
             this.setFromRBG(color);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(color);
         }));
         Font font = Minecraft.getInstance().font;
         this.redEditBox = this.addRenderableWidget(new EditBox(font, this.getX() + 97, this.getY() + 5, 26, 10, Component.literal("r")));
+        redEditBox.setTooltip(Tooltip.create(Component.literal("Red")));
         this.greenEditBox = this.addRenderableWidget(new EditBox(font, this.getX() + 97, this.getY() + 20, 26, 10, Component.literal("g")));
+        greenEditBox.setTooltip(Tooltip.create(Component.literal("Green")));
         this.blueEditBox = this.addRenderableWidget(new EditBox(font, this.getX() + 97, this.getY() + 35, 26, 10, Component.literal("b")));
+        blueEditBox.setTooltip(Tooltip.create(Component.literal("Blue")));
         this.hueEditBox = this.addRenderableWidget(new EditBox(font, this.getX() + 97, this.getY() + 50, 26, 10, Component.literal("h")));
+        hueEditBox.setTooltip(Tooltip.create(Component.literal("Hue")));
         this.saturationEditBox = this.addRenderableWidget(new EditBox(font, this.getX() + 97, this.getY() + 65, 26, 10, Component.literal("s")));
+        saturationEditBox.setTooltip(Tooltip.create(Component.literal("Saturation")));
         this.valueEditBox = this.addRenderableWidget(new EditBox(font, this.getX() + 97, this.getY() + 80, 26, 10, Component.literal("v")));
+        valueEditBox.setTooltip(Tooltip.create(Component.literal("Value")));
         this.redEditBox.setMaxLength(3);
         this.greenEditBox.setMaxLength(3);
         this.blueEditBox.setMaxLength(3);
@@ -79,36 +89,42 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
             int red = tryParseInt(p_169394_);
             int newColor = FastColor.ARGB32.color(255, red, greenEditBox.getValue().isEmpty() ? 0 : Integer.parseInt(greenEditBox.getValue()), blueEditBox.getValue().isEmpty() ? 0 : Integer.parseInt(blueEditBox.getValue()));
             this.setFromRBG(newColor,false);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(newColor);
         });
         this.greenEditBox.setResponder((p_169394_) -> {
             int green = tryParseInt(p_169394_);
             int newColor = FastColor.ARGB32.color(255, redEditBox.getValue().isEmpty() ? 0 : Integer.parseInt(redEditBox.getValue()), green, blueEditBox.getValue().isEmpty() ? 0 : Integer.parseInt(blueEditBox.getValue()));
             this.setFromRBG(newColor,false);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(newColor);
         });
         this.blueEditBox.setResponder((p_169394_) -> {
             int blue = tryParseInt(p_169394_);
             int newColor = FastColor.ARGB32.color(255, redEditBox.getValue().isEmpty() ? 0 : Integer.parseInt(redEditBox.getValue()), greenEditBox.getValue().isEmpty() ? 0 : Integer.parseInt(greenEditBox.getValue()), blue);
             this.setFromRBG(newColor,false);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(newColor);
         });
         this.hueEditBox.setResponder((p_169394_) -> {
             float hue = tryParseFloat(p_169394_);
             this.currentHue = hue;
             this.setFromRBG(getCurrentColor(hue, currentSaturation, currentValue),false);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(getCurrentColor(hue, currentSaturation, currentValue));
         });
         this.saturationEditBox.setResponder((p_169394_) -> {
             float saturation = tryParseFloat(p_169394_);
             this.currentSaturation = saturation;
             this.setFromRBG(getCurrentColor(currentHue, saturation, currentValue),false);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(getCurrentColor(currentHue, saturation, currentValue));
         });
         this.valueEditBox.setResponder((p_169394_) -> {
             float value = tryParseFloat(p_169394_);
             this.currentValue = value;
             this.setFromRBG(getCurrentColor(currentHue, currentSaturation, value),false);
+            this.intEditBox.setValue("#" + Integer.toHexString(getCurrentColor(currentHue, currentSaturation, currentValue)));
             this.onColorChanged.onColorChanged(getCurrentColor(currentHue, currentSaturation, value));
         });
         intEditBox = new EditBox(font, this.getX() + 5, this.getY() + 103, 90, 10, Component.literal("Color"));
@@ -127,6 +143,7 @@ public class ColorPickerWidget<T extends GuiEventListener> extends ParentWidget<
             this.setFromRBG(intColor);
             this.onColorChanged.onColorChanged(intColor);
         });
+        intEditBox.setTooltip(Tooltip.create(Component.literal("Color (Hex or Int)")));
         this.addRenderableWidget(intEditBox);
 
 //        this.addRenderableWidget(redEditBox);

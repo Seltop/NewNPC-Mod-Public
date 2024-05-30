@@ -1,9 +1,9 @@
 package com.nyfaria.newnpcmod.entity;
 
-import com.nyfaria.newnpcmod.Constants;
-import com.nyfaria.newnpcmod.api.CustomSkinManager;
+import com.google.common.collect.ImmutableMap;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.api.NPCManager;
+import com.nyfaria.newnpcmod.client.screenshot.ScreenShotManager;
 import com.nyfaria.newnpcmod.init.DataSerializerInit;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -23,16 +23,14 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
-import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -40,9 +38,12 @@ import org.jetbrains.annotations.Nullable;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.ByteBuffer;
+import java.util.Map;
 import java.util.UUID;
 
 public class NPCEntity extends PathfinderMob {
+    public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(0.6F, 1.8F);
+    private static final Map<Pose, EntityDimensions> POSES = ImmutableMap.<Pose, EntityDimensions>builder().put(Pose.STANDING, STANDING_DIMENSIONS).put(Pose.SLEEPING, SLEEPING_DIMENSIONS).put(Pose.FALL_FLYING, EntityDimensions.scalable(0.6F, 0.6F)).put(Pose.SWIMMING, EntityDimensions.scalable(0.6F, 0.6F)).put(Pose.SPIN_ATTACK, EntityDimensions.scalable(0.6F, 0.6F)).put(Pose.CROUCHING, EntityDimensions.scalable(0.6F, 1.5F)).put(Pose.DYING, EntityDimensions.fixed(0.2F, 0.2F)).build();
     public double xCloakO = 0;
     public double yCloakO = 0;
     public double zCloakO = 0;
@@ -56,6 +57,7 @@ public class NPCEntity extends PathfinderMob {
     public static EntityDataAccessor<Integer> NPC_ID = SynchedEntityData.defineId(NPCEntity.class, EntityDataSerializers.INT);
     public UUID rotatorTarget = null;
     public LivingEntity currentEntity = null;
+
     public NPCEntity(EntityType<NPCEntity> $$0, Level $$1) {
         super($$0, $$1);
     }
@@ -79,6 +81,7 @@ public class NPCEntity extends PathfinderMob {
     public NPCData getNpcData() {
         return this.entityData.get(NPC_DATA);
     }
+
     public void setNpcData(NPCData npcData) {
         this.entityData.set(NPC_DATA, npcData);
     }
@@ -115,23 +118,41 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public void tick() {
-        if(getNpcData().getHurtTime())
+
+        if (getNpcData().getHurtTime())
             this.hurtTime = 10;
-        if(currentEntity!=null) {
-            currentEntity.tick();
+
+        if (currentEntity != null && !ScreenShotManager.SCREENSHOTTING) {
+            if(getNpcData().isHasLivingAnimations()) {
+                currentEntity.tick();
+            }
             this.fixupDimensions();
             currentEntity.hurtTime = this.hurtTime;
         }
-        super.tick();
+        if (!ScreenShotManager.SCREENSHOTTING) {
+            super.tick();
+            refreshDimensions();
+        }
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose $$0) {
-        if(currentEntity!=null) {
-            return currentEntity.getDimensions($$0);
-        }
-        return super.getDimensions($$0);
+    public boolean isDiscrete() {
+        return getNpcData().isSneaking();
     }
+
+    @Override
+    public Pose getPose() {
+        return getNpcData().isSneaking() ? Pose.CROUCHING : Pose.STANDING;
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose pPose) {
+        if (currentEntity != null) {
+            return currentEntity.getDimensions(pPose).scale(getNpcData().getScale()/5f);
+        }
+        return POSES.getOrDefault(pPose, STANDING_DIMENSIONS).scale(getNpcData().getScale()/5f);
+    }
+
 
     @Override
     public void baseTick() {
@@ -261,16 +282,16 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public ItemStack getUseItem() {
-        if ((getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof BowItem ||getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof CrossbowItem) && getNpcData().getArmorItems().get(4).getCount() > 0) {
+        if ((getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof BowItem || getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof CrossbowItem) && getNpcData().getArmorItems().get(4).getCount() > 0) {
             return getItemBySlot(EquipmentSlot.MAINHAND);
         }
         if ((getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof BowItem || getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof CrossbowItem) && getNpcData().getArmorItems().get(4).getCount() > 0) {
             return getItemBySlot(EquipmentSlot.OFFHAND);
         }
-        if(getNpcData().isUsingRightHand() && getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof ShieldItem){
+        if (getNpcData().isUsingRightHand() && getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof ShieldItem) {
             return getItemBySlot(EquipmentSlot.MAINHAND);
         }
-        if(getNpcData().isUsingLeftHand() && getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ShieldItem){
+        if (getNpcData().isUsingLeftHand() && getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ShieldItem) {
             return getItemBySlot(EquipmentSlot.OFFHAND);
         }
         return super.getUseItem();
@@ -304,13 +325,13 @@ public class NPCEntity extends PathfinderMob {
                 return 72000 - 18;
             }
         }
-        if(getUseItem().getItem() instanceof CrossbowItem){
+        if (getUseItem().getItem() instanceof CrossbowItem) {
             int count = getNpcData().getArmorItems().get(4).getCount();
             if (count == 1) {
                 return CrossbowItem.getChargeDuration(getUseItem());
             }
             if (count == 2) {
-                return (int)(CrossbowItem.getChargeDuration(getUseItem()) * 0.58) - 1;
+                return (int) (CrossbowItem.getChargeDuration(getUseItem()) * 0.58) - 1;
             }
             if (count >= 3) {
                 return 0;
@@ -321,7 +342,7 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     protected void actuallyHurt(DamageSource source, float $$1) {
-        if(source == level().damageSources().genericKill()){
+        if (source == level().damageSources().genericKill()) {
             super.actuallyHurt(source, $$1);
         }
     }
@@ -329,7 +350,7 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public boolean hurt(DamageSource $$0, float $$1) {
-        if($$0 == level().damageSources().genericKill()){
+        if ($$0 == level().damageSources().genericKill()) {
             return super.hurt($$0, $$1);
         }
         return false;
@@ -341,8 +362,17 @@ public class NPCEntity extends PathfinderMob {
     }
 
     @Override
+    public boolean isCrouching() {
+        return getNpcData().isSneaking();
+    }
+
+
+    @Override
     public float getNameTagOffsetY() {
-        return super.getNameTagOffsetY() * (getNpcData().isSneaking() ? 0.8f : 1f);
+        if(currentEntity != null)
+            return currentEntity.getNameTagOffsetY();
+//        return ((super.getNameTagOffsetY()* (getNpcData().getScale() / 5f) * (getNpcData().isSneaking() ? 0.8f : 0.9f)) );
+        return this.getBbHeight() + (0.5f * (getNpcData().getScale() / 5f));
     }
 
     public boolean isCapeLoaded() {
@@ -362,9 +392,17 @@ public class NPCEntity extends PathfinderMob {
     }
 
     public ResourceLocation getSkinTextureLocation() {
-        if(this.entityData.get(NPC_DATA).getCachedSkinData() == null){
+        if (this.entityData.get(NPC_DATA).getCachedSkinData() == null) {
             return new ResourceLocation("textures/entity/player/wide/steve.png");
         }
         return getNpcData().getFileSkin();
+    }
+
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        if(currentEntity != null)
+            return currentEntity.getBoundingBoxForCulling().inflate(getNpcData().getScale()/5d);
+        return super.getBoundingBoxForCulling().inflate(getNpcData().getScale()/5d);
     }
 }

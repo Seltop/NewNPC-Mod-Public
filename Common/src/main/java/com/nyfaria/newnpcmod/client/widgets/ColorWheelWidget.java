@@ -77,10 +77,14 @@ public class ColorWheelWidget extends AbstractWidget {
         }
         this.currentHue = (float) (Math.atan2(y - centerY, x - centerX) / PI2);
         this.currentSaturation = (float) Math.sqrt((float) dist2) / (float) radius;
-        this.onColorChanged.onColorChanged(currentHue, currentSaturation);
         this.colorWheelBlipLocationX = (int) mouseX;
         this.colorWheelBlipLocationY = (int) mouseY;
         return true;
+    }
+
+    @Override
+    public void onRelease(double pMouseX, double pMouseY) {
+        this.onColorChanged.onColorChanged(currentHue, currentSaturation);
     }
 
     public void setFromRGB(int color) {

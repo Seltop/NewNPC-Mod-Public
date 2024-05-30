@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.function.Function;
 
 public class InventorySelectorWidget<T extends GuiEventListener> extends ParentWidget<T> {
@@ -80,7 +81,8 @@ public class InventorySelectorWidget<T extends GuiEventListener> extends ParentW
         filtered.add(ItemStack.EMPTY);
         listSize = filtered.size();
         for (ItemStack stack : filtered) {
-            this.addRenderableWidget(new FakeSlotWidget(stack.copy(), getX() + ((i % 6) * 20), getY() + scrollYOffset + yO + ((i / 6) * 20), 20, 20, null, stack1 -> {
+            FakeSlotWidget fakeSlot;
+            this.addRenderableWidget(fakeSlot = new FakeSlotWidget(stack.copy(), getX() + ((i % 6) * 20), getY() + scrollYOffset + yO + ((i / 6) * 20), 20, 20, null, stack1 -> {
                 if (attachedFakeSlot.getStack().isEmpty() || !ItemStack.isSameItemSameTags(attachedFakeSlot.getStack(), stack1.getStack())) {
                     attachedFakeSlot.setStack(stack1.getStack().copyWithCount(1));
                 } else if (attachedFakeSlot.getStack().getCount() < attachedFakeSlot.getStack().getMaxStackSize()) {
@@ -90,12 +92,18 @@ public class InventorySelectorWidget<T extends GuiEventListener> extends ParentW
                 }
             }, null, true));
             i++;
+            if(fakeSlot.getY() < getY() - fakeSlot.getHeight()){
+                fakeSlot.visible = false;
+            } else if (fakeSlot.getY() > getScissorsBottomYOffset()){
+                fakeSlot.visible = true;
+            }
         }
     }
 
     @Override
     public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
         if (isMouseOver(pMouseX, pMouseY) && (listSize > 30)) {
+            int og = scrollYOffset;
             scrollYOffset += pDelta * 10;
             if (scrollYOffset > 0) {
                 scrollYOffset = 0;
@@ -105,7 +113,15 @@ public class InventorySelectorWidget<T extends GuiEventListener> extends ParentW
             if (scrollYOffset < max) {
                 scrollYOffset = max;
             }
-            init(true);
+            int scrollAmount = og - scrollYOffset;
+            for (FakeSlotWidget widget : (List<FakeSlotWidget>)children().stream().filter(w->w instanceof FakeSlotWidget).toList()) {
+                widget.setY(widget.getY() - scrollAmount);
+                if(widget.getY() < getY() - widget.getHeight()){
+                    widget.visible = false;
+                } else if (widget.getY() > getScissorsBottomYOffset()){
+                    widget.visible = true;
+                }
+            }
             return super.mouseScrolled(pMouseX, pMouseY, pDelta);
         }
         return false;

@@ -6,6 +6,7 @@ import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.client.widgets.api.ModCheckBox;
 import com.nyfaria.newnpcmod.client.widgets.api.ParentWidget;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;

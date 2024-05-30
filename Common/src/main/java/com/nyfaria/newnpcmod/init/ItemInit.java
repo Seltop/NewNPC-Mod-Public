@@ -22,7 +22,11 @@ public class ItemInit {
             .icon(() -> new ItemStack(ItemInit.NPC_WAND.get()))
             .displayItems(
                     (itemDisplayParameters, output) -> {
-                        ITEMS.getEntries().forEach((registryObject) -> output.accept(new ItemStack(registryObject.get())));
+                        output.accept(ItemInit.NPC_WAND.get());
+                        output.accept(ItemInit.NPC_PRESETS.get());
+                        output.accept(ItemInit.NPC_ROTATOR.get());
+                        output.accept(ItemInit.NPC_STAMP.get());
+                        output.accept(ItemInit.NPC_DEACTIVATOR.get());
                     }).title(Component.translatable("itemGroup." + Constants.MODID + ".tab"))
             .build());
 

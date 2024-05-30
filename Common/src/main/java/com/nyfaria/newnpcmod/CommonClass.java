@@ -1,5 +1,6 @@
 package com.nyfaria.newnpcmod;
 
+import com.nyfaria.newnpcmod.api.HypixelItems;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.init.BlockInit;
 import com.nyfaria.newnpcmod.init.DataSerializerInit;
@@ -30,6 +31,7 @@ public class CommonClass {
         PacketInit.loadClass();
         EntityDataInit.loadClass();
         DataSerializerInit.loadClass();
+        HypixelItems.skyblock();
     }
 
 

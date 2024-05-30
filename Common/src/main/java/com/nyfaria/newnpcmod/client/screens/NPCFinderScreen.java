@@ -27,7 +27,6 @@ public class NPCFinderScreen extends Screen {
 
     @Override
     protected void init() {
-        TabsWidget tabsWidget = new TabsWidget(0,0,12,180,Component.literal("NPC Finder"),b->{},"NPC Finder");
         scrollingButtonListWidget = new ScrollingButtonListWidget<>(this,0,20, 180,this.height-42, Component.literal("NPCs"));
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
             scrollingButtonListWidget.addButton(Button.builder(Component.literal(s+": "+npcData.getName()),button->{
@@ -50,7 +49,6 @@ public class NPCFinderScreen extends Screen {
         this.addRenderableWidget(tP);
         this.addRenderableWidget(delete);
         this.addRenderableWidget(edit);
-        this.addRenderableWidget(tabsWidget);
         this.addRenderableWidget(scrollingButtonListWidget);
 
     }
@@ -68,9 +66,10 @@ public class NPCFinderScreen extends Screen {
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
         int i = 180 + (this.width - 180) / 2;
         int j = (this.height) / 2 + 50;
-        pGuiGraphics.fill(0, 12, 180, this.height, 0xFFFFFFFF);
-        pGuiGraphics.fill(1, 13, 179, this.height - 1, 0xFF000000);
+        NPCScreen.drawBorder(pGuiGraphics,0, 0, 180, this.height, 0xFFFFFFFF,1);
+        pGuiGraphics.fill(1, 1, 179, this.height - 1, 0x9F000000);
         InventoryScreen.renderEntityInInventoryFollowsMouse(pGuiGraphics, i, j, 60, 0, 0, entity);
+        pGuiGraphics.drawCenteredString(this.font, Component.literal("NPC Finder"), 90, 5, 0xFFFFFF);
     }
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float $$3) {

@@ -32,6 +32,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
     private EditBox filter;
     private DownloadSkinWidget downloadSkinWidget;
     private int widgetWidth = 181;
+    private String skinFolderString = "new_npc_mod/skins";
 
     public SkinWidget(@Nullable NPCScreen parent, int pX, int pY, int pWidth, int pHeight, int columns) {
         super(parent, pX, pY, pWidth, pHeight, Component.empty());
@@ -55,13 +56,13 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
     @Override
     public void init(boolean rebuild) {
         this.widgetWidth = 181;
-        String folder = "new_npc_mod/skins";
+        skinFolderString = "new_npc_mod/skins";
         if (parent.entity.getNpcData().getEntityType() != EntityType.PLAYER) {
             ResourceLocation resourceLocation = EntityType.getKey(parent.entity.getNpcData().getEntityType());
-            folder = "new_npc_mod/skins/" + resourceLocation.getNamespace() + "/" + resourceLocation.getPath();
+            skinFolderString = "new_npc_mod/skins/" + resourceLocation.getNamespace() + "/" + resourceLocation.getPath();
         }
         loadSkinsFromFolder("customnpcs/assets/customnpcs/textures");
-        loadSkinsFromFolder(folder);
+        loadSkinsFromFolder(skinFolderString);
         downloadSkinWidget = new DownloadSkinWidget(this, getX() + this.width / 2 - 85, getY() + 60, this.widgetWidth - 10, 80, Component.empty());
         downloadSkinWidget.visible = false;
         ImageButton download = new ImageButton(getX() + this.widgetWidth - 55, getY() + 5, 20, 20, 0, 0, 20, new ResourceLocation(Constants.MODID, "textures/gui/button/plus_green.png"), 20, 40, (p_214318_1_) -> {
@@ -84,16 +85,27 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
         filter = new EditBox(Minecraft.getInstance().font, this.getX() + 5, this.getY() + 32, this.widgetWidth - 5, 15, Component.empty());
         filter.setHint(Component.literal("Filter").withStyle(ChatFormatting.GRAY));
         filter.setResponder(value -> {
-            this.children().removeAll(this.renderables);
-            this.renderables.clear();
             rebuildSkins();
         });
         this.addRenderableNoScissorWidget(filter);
         this.addRenderableNoScissorWidget(downloadSkinWidget);
         downloadSkinWidget.visible = false;
+        this.addRenderableNoScissorWidget(Button.builder(Component.literal("<"), button -> {
+            this.visible = false;
+            parent.displayWidget.visible = true;
+        }).pos(getX() + 5, getY() + 5).width(20).build());
     }
 
     public void rebuildSkins() {
+        skinFolderString = "new_npc_mod/skins";
+        if (parent.entity.getNpcData().getEntityType() != EntityType.PLAYER) {
+            ResourceLocation resourceLocation = EntityType.getKey(parent.entity.getNpcData().getEntityType());
+            skinFolderString = "new_npc_mod/skins/" + resourceLocation.getNamespace() + "/" + resourceLocation.getPath();
+        }
+        loadSkinsFromFolder("customnpcs/assets/customnpcs/textures");
+        loadSkinsFromFolder(skinFolderString);
+        this.children().removeAll(this.renderables);
+        this.renderables.clear();
         ByteBuffer buffer = NPCScreen.getNpcData().getCachedSkinData();
         AtomicInteger x = new AtomicInteger();
         AtomicInteger y = new AtomicInteger();
@@ -132,7 +144,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
             CustomSkinManager.getAllSkinsForEntity(parent.entity.getNpcData().getEntityType()).forEach(skin -> {
                 this.addRenderableWidget(new EntityDisplayWidget<>(
                         getX() + x.get(),
-                        getY() + 30 + y.get(),
+                        getY() + 48 + y.get(),
                         (this.widgetWidth - 3) / 3,
                         60,
                         parent.entity,
@@ -197,7 +209,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
         super.renderAfterScissor(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
         pGuiGraphics.pose().pushPose();
         pGuiGraphics.pose().scale(2, 2, 2);
-        pGuiGraphics.drawString(Minecraft.getInstance().font, "Skins", Mth.floor((this.getX() + 5) * 0.5), Mth.floor((this.getY() + 8) * 0.5), 0xFFFFFFFF);
+        pGuiGraphics.drawString(Minecraft.getInstance().font, "Skins", Mth.floor((this.getX() + 30) * 0.5), Mth.floor((this.getY() + 8) * 0.5), 0xFFFFFFFF);
         pGuiGraphics.pose().popPose();
     }
 }

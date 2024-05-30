@@ -21,6 +21,7 @@
     "FogRendererMixin",
     "KeyBoardHandlerMixin",
     "LevelRendererMixin",
+    "LocalPlayerMixin",
     "MinecraftMixin",
     "MouseHandlerMixin",
     "NativeImageMixin"

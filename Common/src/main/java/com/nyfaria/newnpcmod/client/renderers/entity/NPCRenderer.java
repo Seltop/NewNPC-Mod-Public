@@ -6,6 +6,7 @@ import com.nyfaria.newnpcmod.api.BlockLightGetter;
 import com.nyfaria.newnpcmod.api.BodyPartTransforms;
 import com.nyfaria.newnpcmod.api.EntityData;
 import com.nyfaria.newnpcmod.api.SkinType;
+import com.nyfaria.newnpcmod.client.screenshot.ScreenShotManager;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.init.EntityDataInit;
 import com.nyfaria.newnpcmod.platform.Services;
@@ -57,7 +58,7 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
             poseStack.mulPose(Axis.XP.rotationDegrees((float)entity.getNpcData().getxRot()));
             poseStack.mulPose(Axis.ZP.rotationDegrees((float)entity.getNpcData().getzRot()));
             CustomPlayerRenderer playerRenderer = new CustomPlayerRenderer(context, entity.getNpcData().getUrlSkinType() != SkinType.DEFAULT);
-            shadowRadius = playerRenderer.shadowRadius;
+            shadowRadius = playerRenderer.shadowRadius * entity.getNpcData().getScale()/5f;
             playerRenderer.render(entity, yaw, partielTicks, poseStack, buffer, packedLight);
         } else {
             if (entity.currentEntity == null || entity.currentEntity.getType() != (entity.getNpcData().getEntityType())) {
@@ -78,7 +79,7 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
             } else {
                 entityModel = ((LivingEntityRenderer) entityRenderer).getModel();
             }
-            entityModel.setupAnim(entity.currentEntity, 0,0,entity.getNpcData().isHasLivingAnimations() ? entity.tickCount : 0,0,0);
+            entityModel.setupAnim(entity.currentEntity, 0,0,entity.getNpcData().isHasLivingAnimations() && !ScreenShotManager.SCREENSHOTTING ? entity.tickCount : 0,0,0);
             Object2ObjectMap<String, BodyPartTransforms> ogTransforms = new Object2ObjectOpenHashMap<>();
             entity.getNpcData().getBodyPartTransforms().forEach((part, transform) -> {
                 Field field = Arrays.stream(entityModel.getClass().getDeclaredFields())
@@ -110,8 +111,10 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
                 try {
                     livingEntityRenderer.scale(entity.currentEntity, poseStack, partielTicks);
                 } catch (Exception ignored){}
+                float scale = entity.getNpcData().getScale()/5f;
+                poseStack.scale(scale,scale,scale);
                 poseStack.translate(0.0D, -1.501D, 0.0D);
-                shadowRadius = livingEntityRenderer.shadowRadius;
+                shadowRadius = livingEntityRenderer.shadowRadius * scale;
                 blockLight = ((BlockLightGetter<LivingEntity>) livingEntityRenderer).getLightValue(entity.currentEntity, entity.blockPosition());
                 boolean flag = livingEntityRenderer.isBodyVisible(entity.currentEntity);
                 boolean flag1 = !flag && !entity.currentEntity.isInvisibleTo(Minecraft.getInstance().player);
@@ -128,7 +131,10 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
 //                poseStack.scale(1,1,-1);
                 poseStack.popPose();
                 if(shouldShowName(entity)) {
+                    poseStack.pushPose();
+                    poseStack.scale(scale,scale,scale);
                     renderNameTag(entity, entity.getDisplayName(), poseStack, buffer, packedLight);
+                    poseStack.popPose();
                 }
             }
             entityModel.setupAnim(entity.currentEntity, 0,0,entity.tickCount,0,0);
@@ -153,6 +159,9 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
             });
 
         }
+        poseStack.mulPose(Axis.YN.rotationDegrees((float)entity.getNpcData().getyRot()));
+        poseStack.mulPose(Axis.XN.rotationDegrees((float)entity.getNpcData().getxRot()));
+        poseStack.mulPose(Axis.ZN.rotationDegrees((float)entity.getNpcData().getzRot()));
     }
 
     @Override

@@ -41,9 +41,15 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
     private EditBox xTrans;
     private EditBox yTrans;
     private EditBox zTrans;
+    private EditBox scale;
     private FilteredSelectionWidget<EntityType<?>, FilteredSelectionWidget.SelectionEntry<EntityType<?>>> entityType;
     public static final ResourceLocation COLOR_WHEEL = new ResourceLocation(Constants.MODID, "textures/gui/button/color_wheel.png");
     public static final ResourceLocation ROTATE = new ResourceLocation(Constants.MODID, "textures/gui/rotate.png");
+    private Button skinChange;
+    private Button skinRemove;
+    private Button capeChange;
+    private Button capeRemove;
+
 
     public DisplayWidget(NPCScreen parent, int pX, int pY, int pWidth, int pHeight, Component pMessage) {
         super(parent, pX, pY, pWidth, pHeight, pMessage);
@@ -90,6 +96,7 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
                 super.onPress();
                 parent.entity.getEntityData().get(NPCEntity.NPC_DATA).setSneaking(this.selected());
                 NPCScreen.NPC_DATA.setSneaking(this.selected());
+                parent.entity.refreshDimensions();
             }
         };
         ModCheckBox hurtTime = new ModCheckBox(getX() + 2 + 2 + 44 + 21, getY() + 5 + 114, 10, 10, Component.nullToEmpty("Hurt"), NPCScreen.NPC_DATA.getHurtTime(), true) {
@@ -167,6 +174,15 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
             parent.entity.getNpcData().setCachedSkinData(null);
             NPCScreen.getNpcData().setCachedSkinData(null);
             parent.positionWidget.updateButtons();
+            if(type == EntityType.PLAYER){
+                skinType.active = true;
+                capeChange.active = true;
+                capeRemove.active = true;
+            } else {
+                skinType.active = false;
+                capeChange.active = false;
+                capeRemove.active = false;
+            }
             parent.skinSelectionWidget.rebuild();
         });
         EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess()).forEach((entityData) -> {
@@ -230,31 +246,39 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
         yBodyRot.setValue((int) NPCScreen.getNpcData().getyRot() + "");
         zBodyRot.setValue((int) NPCScreen.getNpcData().getzRot() + "");
 
+        scale = new EditBox(font, getX() + 2 + 35, getY() + 5 + 240, 142, 15, Component.literal(NPCScreen.NPC_DATA.getScale() + ""));
+        scale.setResponder((name) -> {
+            parent.entity.getNpcData().setScale(ModUtils.tryParseInt(name, 5));
+            NPCScreen.getNpcData().setScale(ModUtils.tryParseInt(name, 5));
+            parent.entity.refreshDimensions();
+        });
+        scale.setValue(NPCScreen.NPC_DATA.getScale() + "");
+        this.addRenderableWidget(scale);
         this.addWidget(skinType);
         this.addWidget(entityType);
-        this.addRenderableWidget(Button.builder(Component.literal("Change"), button -> {
+        this.addRenderableWidget(skinChange = Button.builder(Component.literal("Change"), button -> {
                     this.visible = false;
-                    parent.skinSelectionWidget.init(true);
+                    parent.skinSelectionWidget.rebuildSkins();
                     parent.skinSelectionWidget.visible = true;
                 })
                 .pos(getX() + 34, getY() + 5 + 23)
                 .size(70, 18)
                 .build());
-        this.addRenderableWidget(Button.builder(Component.literal("Remove"), button -> {
+        this.addRenderableWidget(skinRemove = Button.builder(Component.literal("Remove"), button -> {
                     NPCScreen.getNpcData().setCachedSkinData(null);
                     parent.entity.getNpcData().setCachedSkinData(null);
                 })
                 .pos(getX() + 35 + 73, getY() + 5 + 23)
                 .size(70, 18)
                 .build());
-        this.addRenderableWidget(Button.builder(Component.literal("Change"), button -> {
+        this.addRenderableWidget(capeChange = Button.builder(Component.literal("Change"), button -> {
                     this.visible = false;
                     parent.capeSelectionWidget.visible = true;
                 })
                 .pos(getX() + 34, getY() + 5 + 65)
                 .size(70, 18)
                 .build());
-        this.addRenderableWidget(Button.builder(Component.literal("Remove"), button -> {
+        this.addRenderableWidget(capeRemove = Button.builder(Component.literal("Remove"), button -> {
                     NPCScreen.getNpcData().setCachedCapeData(null);
                     parent.entity.getNpcData().setCachedCapeData(null);
                     parent.entity.getNpcData().setHasCape(false);
@@ -269,7 +293,8 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
         this.addRenderableWidget(yBodyRotSlider);
         this.addRenderableWidget(xBodyRotSlider);
         this.addRenderableWidget(zBodyRotSlider);
-        this.addRenderableWidget(new ImageButton(getX() + 2 + 35 + 82, getY() + 5 + 1, 20, 20, 0, 0, 20, COLOR_WHEEL, 20, 40, (p_214318_1_) -> {
+        ImageButton colorWheel;
+        this.addRenderableWidget(colorWheel = new ImageButton(getX() + 2 + 35 + 82, getY() + 5 + 1, 20, 20, 0, 0, 20, COLOR_WHEEL, 20, 40, (p_214318_1_) -> {
             if (colorPicker.visible) {
                 colorPicker.visible = false;
                 colorPicker.active = false;
@@ -278,6 +303,7 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
                 colorPicker.active = true;
             }
         }));
+        colorWheel.setTooltip(Tooltip.create(Component.literal("Change Name Color")));
         this.addRenderableWidget(colorPicker);
         this.addRenderableWidget(livingAnimations);
         addRenderableWidget(xTrans);
@@ -289,11 +315,13 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
         this.addRenderableWidget(name);
         this.renderables.add(entityType);
         this.renderables.add(skinType);
-        colorPicker.setTooltip(Tooltip.create(Component.literal("Change Name Color")));
         checkbox.setTooltip(Tooltip.create(Component.literal("Hide/Show Name")));
         xBodyRotSlider.setTooltip(Tooltip.create(Component.literal("X Rotation")));
         yBodyRotSlider.setTooltip(Tooltip.create(Component.literal("Y Rotation")));
         zBodyRotSlider.setTooltip(Tooltip.create(Component.literal("Z Rotation")));
+        xTrans.setTooltip(Tooltip.create(Component.literal("X")));
+        yTrans.setTooltip(Tooltip.create(Component.literal("Y")));
+        zTrans.setTooltip(Tooltip.create(Component.literal("Z")));
     }
 
     @Override
@@ -315,6 +343,8 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
             }
         }
         pGuiGraphics.drawCenteredString(font, Component.literal("Position Offset"), getX() + 2 + width / 2 / 2, getY() + 5 + 200, 0xFFFFFF);
+        pGuiGraphics.drawString(font, "Scale", getX() + 2 + 2, getY() + 5 + 244, 0xFFFFFF);
+
 //        pGuiGraphics.drawCenteredString(font, Component.literal("Y Translation"), getX() + 2 + width / 2 / 2, getY() + 5 + 86 + 165, 0xFFFFFF);
 //        pGuiGraphics.drawCenteredString(font, Component.literal("Z Translation"), getX() + 2 + width / 2 / 2, getY() + 5 + 86 + 187, 0xFFFFFF);
     }

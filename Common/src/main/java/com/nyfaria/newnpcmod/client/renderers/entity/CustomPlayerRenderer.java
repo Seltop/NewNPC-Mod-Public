@@ -9,6 +9,8 @@ import com.nyfaria.newnpcmod.client.renderers.layer.NPCItemInHandLayer;
 import com.nyfaria.newnpcmod.compat.NoLoadCompatHelp;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.platform.Services;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -27,6 +29,7 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, CustomPlayerModel<NPCEntity>> {
@@ -53,11 +56,34 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
     }
 
     @Override
-    protected void renderNameTag(NPCEntity pEntity, Component $$1, PoseStack pMatrixStack, MultiBufferSource $$3, int $$4) {
+    protected void renderNameTag(NPCEntity pEntity, Component pDisplayName, PoseStack pMatrixStack, MultiBufferSource pBuffer, int pPackedLight) {
 //        pMatrixStack.mulPose(Axis.ZN.rotationDegrees((float) pEntity.getNpcData().getzRot()));
 //        pMatrixStack.mulPose(Axis.XN.rotationDegrees((float) pEntity.getNpcData().getxRot()));
 //        pMatrixStack.mulPose(Axis.YN.rotationDegrees((float) pEntity.getNpcData().getyRot()));
-        super.renderNameTag(pEntity, $$1, pMatrixStack, $$3, $$4);
+//        pMatrixStack.translate(0.0F, -0.25875F, 0.0F);
+        float scale = pEntity.getNpcData().getScale() / 5f;
+        double d0 = this.entityRenderDispatcher.distanceToSqr(pEntity);
+        if (!(d0 > 4096.0D)) {
+            boolean flag = !pEntity.isDiscrete();
+            float f = pEntity.getNameTagOffsetY();
+            int i = "deadmau5".equals(pDisplayName.getString()) ? -10 : 0;
+            pMatrixStack.pushPose();
+            pMatrixStack.translate(0.0F, f, 0.0F);
+            pMatrixStack.scale(scale, scale, scale);
+            pMatrixStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+            pMatrixStack.scale(-0.025F, -0.025F, 0.025F);
+            Matrix4f matrix4f = pMatrixStack.last().pose();
+            float f1 = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
+            int j = (int)(f1 * 255.0F) << 24;
+            Font font = this.getFont();
+            float f2 = (float)(-font.width(pDisplayName) / 2);
+            font.drawInBatch(pDisplayName, f2, (float)i, 553648127, false, matrix4f, pBuffer, flag ? Font.DisplayMode.SEE_THROUGH : Font.DisplayMode.NORMAL, j, pPackedLight);
+            if (flag) {
+                font.drawInBatch(pDisplayName, f2, (float)i, -1, false, matrix4f, pBuffer, Font.DisplayMode.NORMAL, 0, pPackedLight);
+            }
+
+            pMatrixStack.popPose();
+        }
     }
 
     public Vec3 getRenderOffset(NPCEntity pEntity, float pPartialTicks) {
@@ -185,8 +211,8 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
     }
 
     public void scale(NPCEntity pLivingEntity, PoseStack pMatrixStack, float pPartialTickTime) {
-        float f = 0.9375F;
-        pMatrixStack.scale(0.9375F, 0.9375F, 0.9375F);
+        float f = 0.9375F * (pLivingEntity.getNpcData().getScale() / 5f);
+        pMatrixStack.scale(f,f,f);
     }
 
 

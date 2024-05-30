@@ -108,8 +108,8 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
 
             guiGraphics.pose().translate(0, 0, 100);
 
-            guiGraphics.fill(x, y + ENTRY_HEIGHT - 1, x + width, y + ENTRY_HEIGHT + boxHeight - 1, 0xFFFFFFFF);
-            guiGraphics.fill(x + 1, y + ENTRY_HEIGHT, x + width - 1, y + ENTRY_HEIGHT + boxHeight - 2, 0xFF000000);
+            guiGraphics.fill(x - 1, y + ENTRY_HEIGHT - 1, x + width + 1, y + ENTRY_HEIGHT + boxHeight - 1, 0xFFFFFFFF);
+            guiGraphics.fill(x , y + ENTRY_HEIGHT, x + width, y + ENTRY_HEIGHT + boxHeight - 2, 0xFF000000);
 
             guiGraphics.blit(ICON_OVERLAY_LOCATION, x + width - 14, y + 1 + 5, 114, 5, 11, 7);
 
@@ -121,7 +121,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
                     int entryY = y + ((i + 1) * ENTRY_HEIGHT);
 
                     E entry = entriesFiltered.get(idx);
-                    entry.render(guiGraphics, null, x + 1, entryY, width - 2, entry == hoverEntry, this.active ? 16777215 : 10526880, alpha);
+                    entry.render(guiGraphics, null, x , entryY, width, entry == hoverEntry, this.active ? 16777215 : 10526880, alpha);
                 }
             }
 
@@ -175,7 +175,7 @@ public class FilteredSelectionWidget<T, E extends FilteredSelectionWidget.Select
 
             return true;
         }
-        if (!this.isVisible()) {
+        if (!this.isVisible() || !this.active) {
             return false;
         } else {
             boolean flag = pMouseX >= (double) x && pMouseX < (double) (x + this.width - 17) && pMouseY >= (double) y && pMouseY < (double) (y + this.height);
