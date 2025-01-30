@@ -44,30 +44,40 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
     @Override
     public void init(boolean rebuild) {
         MHFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20, getY() + 5,  20, 20, EMPTY_SLOT_SWORD, this::setWidget, stack -> {
-            parent.entity.getNpcData().getHandItems().set(0, stack.getStack());
-            NPCScreen.NPC_DATA.getHandItems().set(0, stack.getStack());
+//            parent.entity.getNpcData().getHandItems().set(0, stack.getStack().isEmpty() ? ItemStack.EMPTY :  stack.getStack().copy());
+            if(stack.getStack().isEmpty()){
+                NPCScreen.NPC_DATA.getHandItems().set(0, ItemStack.EMPTY);
+            } else {
+                NPCScreen.NPC_DATA.getHandItems().set(0, stack.getStack().copy());
+            }
+//            NPCScreen.NPC_DATA.getHandItems().set(0, stack.getStack().isEmpty() ? ItemStack.EMPTY :  stack.getStack().copy());
             useMainItem.visible = !stack.getStack().isEmpty();
         });
         this.addRenderableWidget(MHFakeSlotWidget);
         OHFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20 + 20, getY() + 5,  20, 20, InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD, this::setWidget, stack -> {
-            parent.entity.getNpcData().getHandItems().set(1, stack.getStack());
-            NPCScreen.NPC_DATA.getHandItems().set(1, stack.getStack());
+//            parent.entity.getNpcData().getHandItems().set(1, stack.getStack().isEmpty() ? ItemStack.EMPTY : stack.getStack().copy());
+            if(stack.getStack().isEmpty()){
+                NPCScreen.NPC_DATA.getHandItems().set(1, ItemStack.EMPTY);
+            } else {
+                NPCScreen.NPC_DATA.getHandItems().set(1, stack.getStack().copy());
+            }
+//            NPCScreen.NPC_DATA.getHandItems().set(1,  stack.getStack().isEmpty() ? ItemStack.EMPTY : stack.getStack().copy());
             useOffHandItem.visible = !stack.getStack().isEmpty();
         });
         this.addRenderableWidget(OHFakeSlotWidget);
         bootsFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20 + 40, getY() + 5,  20, 20, InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS, fakeSlot -> setWidget(fakeSlot, stack -> stack.getItem() instanceof Equipable e && e.getEquipmentSlot() == EquipmentSlot.FEET), stack -> {
-            parent.entity.getNpcData().getArmorItems().set(0, stack.getStack());
-            NPCScreen.NPC_DATA.getArmorItems().set(0, stack.getStack());
+            parent.entity.getNpcData().getArmorItems().set(0, stack.getStack().isEmpty() ? ItemStack.EMPTY : stack.getStack().copy());
+            NPCScreen.NPC_DATA.getArmorItems().set(0, stack.getStack().copy());
         });
         this.addRenderableWidget(bootsFakeSlotWidget);
         leggingsFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20 + 60, getY() + 5,  20, 20, InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS, fakeSlot -> setWidget(fakeSlot, stack -> stack.getItem() instanceof Equipable e && e.getEquipmentSlot() == EquipmentSlot.LEGS), stack -> {
-            parent.entity.getNpcData().getArmorItems().set(1, stack.getStack());
-            NPCScreen.NPC_DATA.getArmorItems().set(1, stack.getStack());
+            parent.entity.getNpcData().getArmorItems().set(1, stack.getStack().copy());
+            NPCScreen.NPC_DATA.getArmorItems().set(1, stack.getStack().copy());
         });
         this.addRenderableWidget(leggingsFakeSlotWidget);
         chestplateFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20 + 80, getY() + 5,  20, 20, InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE, fakeSlot -> setWidget(fakeSlot, stack -> stack.getItem() instanceof Equipable e && e.getEquipmentSlot() == EquipmentSlot.CHEST), stack -> {
-            parent.entity.getNpcData().getArmorItems().set(2, stack.getStack());
-            NPCScreen.NPC_DATA.getArmorItems().set(2, stack.getStack());
+            parent.entity.getNpcData().getArmorItems().set(2, stack.getStack().copy());
+            NPCScreen.NPC_DATA.getArmorItems().set(2, stack.getStack().copy());
             if (stack.getStack().getItem() instanceof ElytraItem) {
                 elytraProgress.visible = true;
             } else {
@@ -76,13 +86,13 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         });
         this.addRenderableWidget(chestplateFakeSlotWidget);
         helmetFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20 + 100, getY() + 5,  20, 20, InventoryMenu.EMPTY_ARMOR_SLOT_HELMET, this::setWidget, stack -> {
-            parent.entity.getNpcData().getArmorItems().set(3, stack.getStack());
-            NPCScreen.NPC_DATA.getArmorItems().set(3, stack.getStack());
+            parent.entity.getNpcData().getArmorItems().set(3, stack.getStack().copy());
+            NPCScreen.NPC_DATA.getArmorItems().set(3, stack.getStack().copy());
         });
         this.addRenderableWidget(helmetFakeSlotWidget);
         arrowsFakeSlotWidget = new FakeSlotWidget(ItemStack.EMPTY, getX() + 20 + 120, getY() + 5,  20, 20, new ResourceLocation(Constants.MODID, "textures/gui/arrow.png"), this::setWidgetFromArrows, stack -> {
-            parent.entity.getNpcData().getArmorItems().set(4, stack.getStack());
-            NPCScreen.NPC_DATA.getArmorItems().set(4, stack.getStack());
+            parent.entity.getNpcData().getArmorItems().set(4, stack.getStack().copy());
+            NPCScreen.NPC_DATA.getArmorItems().set(4, stack.getStack().copy());
             ItemStack bow;
             if (NPCScreen.getNpcData().getHandItems().get(0).getItem() instanceof BowItem) {
                 bow = NPCScreen.getNpcData().getHandItems().get(0);

@@ -118,12 +118,13 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public void tick() {
-
+        NPCData npcData = getNpcData();
         if (getNpcData().getHurtTime())
             this.hurtTime = 10;
 
         if (currentEntity != null && !ScreenShotManager.SCREENSHOTTING) {
             if(getNpcData().isHasLivingAnimations()) {
+                currentEntity.setSilent(true);
                 currentEntity.tick();
             }
             this.fixupDimensions();
@@ -389,6 +390,11 @@ public class NPCEntity extends PathfinderMob {
 
     public void setTexture(String texture) throws IOException {
         this.entityData.get(NPC_DATA).setCachedSkinData(ByteBuffer.wrap(IOUtils.toByteArray(new URL(texture))));
+    }
+
+    @Override
+    public void checkDespawn() {
+
     }
 
     public ResourceLocation getSkinTextureLocation() {

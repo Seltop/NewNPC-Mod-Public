@@ -71,7 +71,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
         });
         download.setTooltip(Tooltip.create(Component.literal("Download Skin")));
         this.addRenderableNoScissorWidget(download);
-        Button upload = Button.builder(Component.literal("↑"), button -> {
+        Button upload = ModButton.modBuilder(Component.literal("↑"), button -> {
             try {
                 if (!skinFolder.exists())
                     skinFolder.mkdirs();
@@ -90,7 +90,7 @@ public class SkinWidget extends ParentWidget<NPCScreen> {
         this.addRenderableNoScissorWidget(filter);
         this.addRenderableNoScissorWidget(downloadSkinWidget);
         downloadSkinWidget.visible = false;
-        this.addRenderableNoScissorWidget(Button.builder(Component.literal("<"), button -> {
+        this.addRenderableNoScissorWidget(ModButton.modBuilder(Component.literal("<"), button -> {
             this.visible = false;
             parent.displayWidget.visible = true;
         }).pos(getX() + 5, getY() + 5).width(20).build());

@@ -4,6 +4,7 @@ import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.api.NPCManager;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.init.EntityInit;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -29,8 +30,17 @@ public class NPCStamp extends Item {
             NPCEntity entity = EntityInit.NPC.get().create(context.getLevel());
             NPCData npcData = new NPCData();
             npcData.deserialize(stack.getOrCreateTag().getCompound("npcData"));
+            if(context.getPlayer().isShiftKeyDown()){
+                npcData.setxTrans(context.getClickLocation().x());
+                npcData.setyTrans(context.getClickLocation().y());
+                npcData.setzTrans(context.getClickLocation().z());
+            } else {
+                npcData.setxTrans(BlockPos.containing(context.getClickLocation()).getCenter().x());
+                npcData.setyTrans(context.getClickLocation().y());
+                npcData.setzTrans(BlockPos.containing(context.getClickLocation()).getCenter().z());
+            }
             entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
-            entity.setPos(context.getClickLocation().x(), context.getClickLocation().y(), context.getClickLocation().z());
+            entity.setPos(npcData.getxTrans(), npcData.getyTrans(), npcData.getzTrans());
             entity.setNpcId(NPCManager.getNextId());
             NPCManager.addExisting(entity.getNpcId(), entity.blockPosition(),npcData,context.getLevel());
             context.getLevel().addFreshEntity(entity);

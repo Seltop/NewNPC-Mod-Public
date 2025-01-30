@@ -6,6 +6,7 @@
   "refmap": "${mod_id}.refmap.json",
   "plugin": "com.nyfaria.newnpcmod.MixinConfigPlugin",
   "mixins": [
+    "IrisPipelineMixin",
     "NPCDataReloadListenerMixin",
     "NPCEntityMixin",
     "PlayerListMixin"
@@ -14,6 +15,7 @@
     "ChromaColorBlockEntityRendererMixin",
     "ChromaColorBlockRendererMixin",
     "ChromaColorEntityRendererMixin",
+    "ChromaColorSkyLevelRendererMixin",
     "ChromaFogRendererMixin",
     "ChromaLiquidBlockRendererMixin",
     "EntityRenderDispatcherMixin",

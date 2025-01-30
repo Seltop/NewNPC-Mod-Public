@@ -2,6 +2,7 @@ package com.nyfaria.newnpcmod.client.screens;
 
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.client.widgets.AreYouSureWidget;
+import com.nyfaria.newnpcmod.client.widgets.ModButton;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.network.packets.c2s.SetSlotOnStackC2S;
 import commonnetwork.api.Network;
@@ -56,7 +57,7 @@ public class PresetSaveScreen extends Screen {
             } catch (IOException ignored) {
             }
         };
-        Button saveButton = Button.builder(Component.literal("Save"),onPress1)
+        Button saveButton = ModButton.modBuilder(Component.literal("Save"),onPress1)
                 .pos(this.width / 2 - 65, this.height / 2 + 12)
                 .size(130, 20)
                 .build();

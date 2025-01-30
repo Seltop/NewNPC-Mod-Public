@@ -10,7 +10,10 @@ import com.nyfaria.newnpcmod.api.EntityData;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.client.screens.NPCFinderScreen;
 import com.nyfaria.newnpcmod.client.screens.NPCScreen;
+import com.nyfaria.newnpcmod.client.screens.PresetSaveScreen;
+import com.nyfaria.newnpcmod.client.screens.PresetScreen;
 import com.nyfaria.newnpcmod.client.screens.ScreenShotScreen;
+import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.network.packets.c2s.SetTPToPointC2S;
 import com.nyfaria.newnpcmod.platform.Services;
 import commonnetwork.api.Network;
@@ -28,6 +31,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.ArrayUtils;
 
@@ -158,6 +162,13 @@ public class CommonClientClass {
     }
     public static void openNPCFinderScreen(){
         Minecraft.getInstance().setScreen(new NPCFinderScreen());
+    }
+
+    public static void openPresetSaveScreen(NPCEntity npc, ItemStack stack){
+        Minecraft.getInstance().setScreen(new PresetSaveScreen(npc, stack));
+    }
+    public static void openPresetScreen(Vec3 pos, ItemStack stack){
+        Minecraft.getInstance().setScreen(new PresetScreen(pos,stack));
     }
 
 

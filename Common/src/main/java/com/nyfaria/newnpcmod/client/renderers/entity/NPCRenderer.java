@@ -14,6 +14,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HorseModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -54,6 +55,9 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
         }
 
         if ((entity.getNpcData().getEntityType() == EntityType.PLAYER)) {
+            if(entity.currentEntity != null) {
+                entity.currentEntity = null;
+            }
             poseStack.mulPose(Axis.YP.rotationDegrees((float)entity.getNpcData().getyRot()));
             poseStack.mulPose(Axis.XP.rotationDegrees((float)entity.getNpcData().getxRot()));
             poseStack.mulPose(Axis.ZP.rotationDegrees((float)entity.getNpcData().getzRot()));
@@ -63,7 +67,7 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
         } else {
             if (entity.currentEntity == null || entity.currentEntity.getType() != (entity.getNpcData().getEntityType())) {
                 entity.currentEntity = entity.getNpcData().getEntityType().create(Minecraft.getInstance().level);
-                
+
             }
             if(entity.currentEntity == null)return;
             if(entity.currentEntity instanceof AgeableMob) {
@@ -79,6 +83,7 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
             } else {
                 entityModel = ((LivingEntityRenderer) entityRenderer).getModel();
             }
+            entityModel.prepareMobModel(entity.currentEntity, 0, 0, 0);
             entityModel.setupAnim(entity.currentEntity, 0,0,entity.getNpcData().isHasLivingAnimations() && !ScreenShotManager.SCREENSHOTTING ? entity.tickCount : 0,0,0);
             Object2ObjectMap<String, BodyPartTransforms> ogTransforms = new Object2ObjectOpenHashMap<>();
             entity.getNpcData().getBodyPartTransforms().forEach((part, transform) -> {

@@ -48,8 +48,8 @@ dependencies {
     implementation 'mysticdrew:common-networking-common:1.0.1-1.20.1'
 
     implementation('com.example:marvin-1.5.5')
-    compileOnly('com.example:oculus-1.6.9')
-    implementation("maven.modrinth:3dskinlayers:z7pEP8p7")
+    implementation "curse.maven:oculus-581495:5299671"
+    implementation("maven.modrinth:3dskinlayers:qgzIF2oI")
 //    implementation("com.example:imageio-webp:3.10.1")
     implementation("org.sejda.imageio:webp-imageio:0.1.6")
 }

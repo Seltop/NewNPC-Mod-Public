@@ -3,6 +3,7 @@ package com.nyfaria.newnpcmod.network.packets.c2s;
 import com.google.common.collect.Lists;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.api.NPCManager;
+import com.nyfaria.newnpcmod.api.SkinDownloader;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.Constants;
 import commonnetwork.networking.data.PacketContext;
@@ -33,9 +34,17 @@ public record UpdateNPCC2S(int id, NPCData npcData) {
                 Entity entity = filtered.isEmpty() ? null : filtered.get(0);
                 boolean exists = entity != null;
                 if(exists) {
+                    NPCData data = ctx.message().npcData;
+                    if(data.getSkinUrl() != null) {
+                        SkinDownloader.getTextureBufferFromURL(data.getSkinUrl().toString());
+                    } else {
+
+                    }
                     entity.getEntityData().set(NPCEntity.NPC_DATA, ctx.message().npcData);
                 }
                 entity.moveTo(ctx.message().npcData.getxTrans(), ctx.message().npcData.getyTrans(), ctx.message().npcData.getzTrans());
+
+
                 NPCManager.updateExisting(ctx.message().id, entity.blockPosition(),ctx.message().npcData, ctx.sender().level(), exists);
             } catch (Exception ignored) {
             }

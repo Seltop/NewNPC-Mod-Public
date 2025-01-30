@@ -256,7 +256,7 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
         this.addRenderableWidget(scale);
         this.addWidget(skinType);
         this.addWidget(entityType);
-        this.addRenderableWidget(skinChange = Button.builder(Component.literal("Change"), button -> {
+        this.addRenderableWidget(skinChange = ModButton.modBuilder(Component.literal("Change"), button -> {
                     this.visible = false;
                     parent.skinSelectionWidget.rebuildSkins();
                     parent.skinSelectionWidget.visible = true;
@@ -264,21 +264,21 @@ public class DisplayWidget extends ParentWidget<NPCScreen> {
                 .pos(getX() + 34, getY() + 5 + 23)
                 .size(70, 18)
                 .build());
-        this.addRenderableWidget(skinRemove = Button.builder(Component.literal("Remove"), button -> {
+        this.addRenderableWidget(skinRemove = ModButton.modBuilder(Component.literal("Remove"), button -> {
                     NPCScreen.getNpcData().setCachedSkinData(null);
                     parent.entity.getNpcData().setCachedSkinData(null);
                 })
                 .pos(getX() + 35 + 73, getY() + 5 + 23)
                 .size(70, 18)
                 .build());
-        this.addRenderableWidget(capeChange = Button.builder(Component.literal("Change"), button -> {
+        this.addRenderableWidget(capeChange = ModButton.modBuilder(Component.literal("Change"), button -> {
                     this.visible = false;
                     parent.capeSelectionWidget.visible = true;
                 })
                 .pos(getX() + 34, getY() + 5 + 65)
                 .size(70, 18)
                 .build());
-        this.addRenderableWidget(capeRemove = Button.builder(Component.literal("Remove"), button -> {
+        this.addRenderableWidget(capeRemove = ModButton.modBuilder(Component.literal("Remove"), button -> {
                     NPCScreen.getNpcData().setCachedCapeData(null);
                     parent.entity.getNpcData().setCachedCapeData(null);
                     parent.entity.getNpcData().setHasCape(false);

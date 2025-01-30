@@ -136,7 +136,7 @@ public class CustomLayerFeatureRenderer extends RenderLayer<NPCEntity, CustomPla
                 }
 
                 mesh.setPosition(x, y, 0.0F);
-                mesh.render((ModelPart)layer.vanillaGetter.get(), matrixStack, vertices, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+                mesh.render((ModelPart)layer.vanillaGetter.get(), matrixStack, vertices, light, overlay, 16777215);
                 matrixStack.popPose();
             }
         }

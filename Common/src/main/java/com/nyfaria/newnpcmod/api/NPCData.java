@@ -5,7 +5,6 @@ import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftSessionService;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import net.minecraft.client.resources.SkinManager;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -13,7 +12,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,7 +24,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.Map;
-import java.util.UUID;
 
 public class NPCData {
     @Nullable
@@ -154,10 +151,10 @@ public class NPCData {
     }
 
     public ResourceLocation getFileSkin() {
-        if(fileSkin.getPath().contains("steve") && getSkinUrl()!=null){
+        if (fileSkin.getPath().contains("steve") && getSkinUrl() != null) {
             try {
                 ByteBuffer buffer = SkinDownloader.getTextureBufferFromURL(getSkinUrl().toString());
-                CustomSkinManager.getOrCreateSkinTexture(getName(),buffer);
+                CustomSkinManager.getOrCreateSkinTexture(getName(), buffer);
                 setCachedSkinData(buffer);
             } catch (IOException e) {
             }
@@ -309,18 +306,23 @@ public class NPCData {
     public void setUsingLeftHand(boolean usingLeftHand) {
         this.usingLeftHand = usingLeftHand;
     }
+
     public boolean isUsingLeftHand() {
         return usingLeftHand;
     }
+
     public void setUsingRightHand(boolean usingRightHand) {
         this.usingRightHand = usingRightHand;
     }
+
     public boolean isUsingRightHand() {
         return usingRightHand;
     }
+
     public boolean isUsingHand(HumanoidArm hand) {
         return hand == HumanoidArm.RIGHT ? usingRightHand : usingLeftHand;
     }
+
     public CompoundTag serialize() {
         CompoundTag tag = new CompoundTag();
         if (skinUrl != null) {
@@ -426,13 +428,18 @@ public class NPCData {
         }
         elytraProgress = compoundTag.getDouble("elytraProgress");
         activated = compoundTag.getBoolean("activated");
-        scale = compoundTag.getInt("scale");
+        if (compoundTag.contains("scale"))
+            scale = compoundTag.getInt("scale");
+        else {
+            scale = 5;
+        }
         hasLivingAnimations = compoundTag.getBoolean("hasLivingAnimations");
         hurtTime = compoundTag.getBoolean("hurtTime");
         usingLeftHand = compoundTag.getBoolean("usingLeftHand");
         usingRightHand = compoundTag.getBoolean("usingRightHand");
     }
-    public NPCData copy(){
+
+    public NPCData copy() {
         NPCData npcData = new NPCData();
         npcData.skinUrl = skinUrl;
         npcData.cachedSkinData = cachedSkinData;
@@ -478,7 +485,11 @@ public class NPCData {
     public static NPCData convertLegacy(CompoundTag compoundTag, MinecraftServer server) throws IOException {
         NPCData npcData = new NPCData();
         npcData.setxRot(compoundTag.getDouble("xRot"));
-        npcData.setScale(compoundTag.getInt("size"));
+        if(compoundTag.contains("size")) {
+            npcData.setScale(compoundTag.getInt("size"));
+        } else {
+            npcData.setScale(5);
+        }
         if (compoundTag.contains("PuppetHead")) {
             CompoundTag headConfig = compoundTag.getCompound("NpcModelData").getCompound("HeadConfig");
             CompoundTag puppetHead = compoundTag.getCompound("PuppetHead");
@@ -519,21 +530,21 @@ public class NPCData {
         if (compoundTag.getShort("HurtTime") > 0) {
             npcData.setHurtTime(true);
         }
-        if(compoundTag.contains("Sneaking")) {
+        if (compoundTag.contains("Sneaking")) {
             npcData.setSneaking(compoundTag.getBoolean("Sneaking"));
         }
-        if(compoundTag.contains("ShowName")) {
+        if (compoundTag.contains("ShowName")) {
             npcData.setShowName(compoundTag.getInt("ShowName") == 1);
         }
-        if(compoundTag.contains("SkinUsername")) {
+        if (compoundTag.contains("SkinUsername")) {
             GameProfile gameProfile = NbtUtils.readGameProfile(compoundTag.getCompound("SkinUsername"));
             MinecraftSessionService sessionService = server.getSessionService();
             Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> textures = sessionService.getTextures(gameProfile, true);
-            if(textures.isEmpty()) {
+            if (textures.isEmpty()) {
                 return npcData;
             }
             MinecraftProfileTexture skinProfileTexture = textures.get(MinecraftProfileTexture.Type.SKIN);
-            if(skinProfileTexture == null) {
+            if (skinProfileTexture == null) {
                 return npcData;
             }
             npcData.setSkinUrl(new URL(skinProfileTexture.getUrl()));
@@ -542,12 +553,12 @@ public class NPCData {
             npcData.setName(compoundTag.getString("Name"));
             npcData.setCachedSkinData(SkinDownloader.getTextureBufferFromURL(skinProfileTexture.getUrl()));
         }
-        if(compoundTag.contains("Weapons")){
+        if (compoundTag.contains("Weapons")) {
             ListTag weapons = compoundTag.getList("Weapons", 10);
             for (int i = 0; i < weapons.size(); i++) {
                 CompoundTag weapon = weapons.getCompound(i);
                 Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(weapon.getString("id")));
-                if(item == null) {
+                if (item == null) {
                     continue;
                 }
                 ItemStack itemStack = new ItemStack(item);

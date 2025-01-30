@@ -104,9 +104,9 @@ public class SkinLayersCompatHelper {
         ResourceLocation skinLocation = abstractClientPlayerEntity.getSkinTextureLocation();
         if (skinLocation == null) {
             return false;
-        } else if (skinLocation.equals(settings.getCurrentSkin()) && thinArms == settings.hasThinArms()) {
+        } /*else if (skinLocation.equals(settings.getCurrentSkin()) && thinArms == settings.hasThinArms()) {
             return settings.getHeadMesh() != null;
-        } else {
+        }*/ else {
             NativeImage skin = getSkinTexture(abstractClientPlayerEntity);
             if (skin != null && skin.getWidth() == 64 && skin.getHeight() == 64) {
                 settings.setLeftLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 4, 12, 4, 0, 48, true, 0.0F));

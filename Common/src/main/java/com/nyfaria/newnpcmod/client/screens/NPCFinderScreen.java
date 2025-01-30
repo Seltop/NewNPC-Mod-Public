@@ -1,6 +1,7 @@
 package com.nyfaria.newnpcmod.client.screens;
 
 import com.nyfaria.newnpcmod.client.CommonClientClass;
+import com.nyfaria.newnpcmod.client.widgets.ModButton;
 import com.nyfaria.newnpcmod.client.widgets.ScrollingButtonListWidget;
 import com.nyfaria.newnpcmod.client.widgets.TabsWidget;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
@@ -29,19 +30,19 @@ public class NPCFinderScreen extends Screen {
     protected void init() {
         scrollingButtonListWidget = new ScrollingButtonListWidget<>(this,0,20, 180,this.height-42, Component.literal("NPCs"));
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
-            scrollingButtonListWidget.addButton(Button.builder(Component.literal(s+": "+npcData.getName()),button->{
+            scrollingButtonListWidget.addButton(ModButton.modBuilder(Component.literal(s+": "+npcData.getName()), button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
                 this.currentId = s;
             }).build(), true);
         });
-        Button tP = Button.builder(Component.literal("TP"),button->{
+        Button tP = ModButton.modBuilder(Component.literal("TP"),button->{
             Network.getNetworkHandler().sendToServer(new TPToNPCC2S(this.currentId));
         }).size(58,20).pos(2,this.height - 21).build();
-        Button delete = Button.builder(Component.literal("Edit"),button->{
+        Button delete = ModButton.modBuilder(Component.literal("Edit"),button->{
             NPCScreen.setNpcData(entity.getNpcData().copy());
             this.minecraft.setScreen(new NPCScreen(entity.position(),this.currentId, false));
         }).size(58,20).pos(61,this.height - 21).build();
-        Button edit = Button.builder(Component.literal("Delete"),button->{
+        Button edit = ModButton.modBuilder(Component.literal("Delete"),button->{
             Network.getNetworkHandler().sendToServer(new DeleteNPCC2S(this.currentId));
             CommonClientClass.EXISTING_NPCS.remove(this.currentId);
             rebuildButtons();
@@ -57,7 +58,7 @@ public class NPCFinderScreen extends Screen {
         scrollingButtonListWidget.clearButtons();
         scrollingButtonListWidget.scroll = 0;
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
-            scrollingButtonListWidget.addButton(Button.builder(Component.literal(s+": "+npcData.getName()),button->{
+            scrollingButtonListWidget.addButton(ModButton.modBuilder(Component.literal(s+": "+npcData.getName()),button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
                 this.currentId = s;
             }).build(),true);

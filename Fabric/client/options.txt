@@ -121,6 +121,9 @@ key_key.hotbar.9:key.keyboard.9
 key_newnpcmod.setpoint:key.keyboard.f6
 key_newnpcmod.screenshot:key.keyboard.f7
 key_newnpcmod.tp_to_point:key.keyboard.f6
+key_iris.keybind.reload:key.keyboard.r
+key_iris.keybind.toggleShaders:key.keyboard.k
+key_iris.keybind.shaderPackSelection:key.keyboard.o
 soundCategory_master:1.0
 soundCategory_music:0.0
 soundCategory_record:1.0

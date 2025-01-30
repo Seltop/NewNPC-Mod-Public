@@ -21,8 +21,8 @@ public class AreYouSureWidget<T extends Screen> extends ParentWidget<T> {
 
     @Override
     public void init(boolean rebuild) {
-        Button yesButton = Button.builder(Component.translatable(Constants.MODID + ".button.yes"), this::yes).pos(getX()+width/2 - 32, getY()+height/2).size(30, 20).build();
-        Button noButton = Button.builder(Component.translatable(Constants.MODID + ".button.no"), this::no).pos(getX()+width/2 + 2, getY()+height/2).size(30, 20).build();
+        Button yesButton = ModButton.modBuilder(Component.translatable(Constants.MODID + ".button.yes"), this::yes).pos(getX()+width/2 - 32, getY()+height/2).size(30, 20).build();
+        Button noButton = ModButton.modBuilder(Component.translatable(Constants.MODID + ".button.no"), this::no).pos(getX()+width/2 + 2, getY()+height/2).size(30, 20).build();
         this.addRenderableWidget(yesButton);
         this.addRenderableWidget(noButton);
     }

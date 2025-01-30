@@ -260,7 +260,7 @@ public class PositionWidget extends ParentWidget<NPCScreen> {
         Registry<EntityData> entityDataRegistry = EntityDataInit.getRegistry(Minecraft.getInstance().level.registryAccess());
         EntityData eData = entityDataRegistry.get(entityRl);
         for (String bp : eData.bodyPartNames().keySet()) {
-            bodyPartSelection.addButton(Button.builder(Component.literal(bp), button -> {
+            bodyPartSelection.addButton(ModButton.modBuilder(Component.literal(bp), button -> {
                 this.currentPart = bp;
                 BodyPartTransforms bpt = parent.entity.getNpcData().getBodyPartTransforms().get(bp);
                 if (bpt == null) {

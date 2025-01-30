@@ -45,57 +45,58 @@ public class HypixelItems {
 
 
     public static NonNullList<ItemStack> skyblock() {
-        if (!SKYBLOCK_ITEMS.isEmpty()) {
-            return SKYBLOCK_ITEMS;
-        }
-        try {
-            URL url = new URL("https://api.hypixel.net/resources/skyblock/items");
-            URLConnection connection = url.openConnection();
-            BufferedReader reader = new BufferedReader(new java.io.InputStreamReader(connection.getInputStream()));
-            StringBuilder builder = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                builder.append(line);
-            }
-
-            JsonObject object = new Gson().fromJson(builder.toString(), JsonObject.class);
-            JsonArray array = object.getAsJsonArray("items");
-            List<ItemStack> items = new ArrayList<>();
-            for (JsonElement obj : array) {
-                JsonObject item = obj.getAsJsonObject();
-                ResourceLocation rl = new ResourceLocation("minecraft", item.get("material").getAsString().toLowerCase());
-                if (rl.toString().equals("minecraft:skull_item")) {
-                    rl = new ResourceLocation("minecraft", "player_head");
-                }
-
-                ItemStack i = new ItemStack(BuiltInRegistries.ITEM.get(rl));
-                if (i.getItem() == Items.PLAYER_HEAD && item.has("skin")) {
-                    String base64Skin = item.get("skin").getAsString();
-
-                    GameProfile profile = new GameProfile(UUID.randomUUID(), null);
-                    profile.getProperties().put("textures", new Property("textures", base64Skin));
-                    CompoundTag tag = new CompoundTag();
-                    tag.put("SkullOwner", NbtUtils.writeGameProfile(new CompoundTag(), profile));
-                    i.setTag(tag);
-                }
-                i.setHoverName(Component.literal(item.get("name").getAsString()));
-                if (item.has("color") && i.getItem().toString().toLowerCase().contains("leather")) {
-                    int red = Integer.parseInt(item.get("color").getAsString().split(",")[0]);
-                    int green = Integer.parseInt(item.get("color").getAsString().split(",")[1]);
-                    int blue = Integer.parseInt(item.get("color").getAsString().split(",")[2]);
-                    ((DyeableLeatherItem) i.getItem()).setColor(i, new Color(red, green, blue).getRGB());
-                }
-                items.add(i);
-            }
-
-            for (ItemStack toAdd : items) {
-                if (toAdd.isEmpty()) continue;
-                SKYBLOCK_ITEMS.add(toAdd);
-            }
-        } catch (IOException ignored) {
-
-        }
-        return SKYBLOCK_ITEMS;
+//        if (!SKYBLOCK_ITEMS.isEmpty()) {
+//            return SKYBLOCK_ITEMS;
+//        }
+//        try {
+//            URL url = new URL("https://api.hypixel.net/resources/skyblock/items");
+//            URLConnection connection = url.openConnection();
+//            BufferedReader reader = new BufferedReader(new java.io.InputStreamReader(connection.getInputStream()));
+//            StringBuilder builder = new StringBuilder();
+//            String line;
+//            while ((line = reader.readLine()) != null) {
+//                builder.append(line);
+//            }
+//
+//            JsonObject object = new Gson().fromJson(builder.toString(), JsonObject.class);
+//            JsonArray array = object.getAsJsonArray("items");
+//            List<ItemStack> items = new ArrayList<>();
+//            for (JsonElement obj : array) {
+//                JsonObject item = obj.getAsJsonObject();
+//                ResourceLocation rl = new ResourceLocation("minecraft", item.get("material").getAsString().toLowerCase());
+//                if (rl.toString().equals("minecraft:skull_item")) {
+//                    rl = new ResourceLocation("minecraft", "player_head");
+//                }
+//
+//                ItemStack i = new ItemStack(BuiltInRegistries.ITEM.get(rl));
+//                if (i.getItem() == Items.PLAYER_HEAD && item.has("skin")) {
+//                    String base64Skin = item.get("skin").getAsString();
+//
+//                    GameProfile profile = new GameProfile(UUID.randomUUID(), null);
+//                    profile.getProperties().put("textures", new Property("textures", base64Skin));
+//                    CompoundTag tag = new CompoundTag();
+//                    tag.put("SkullOwner", NbtUtils.writeGameProfile(new CompoundTag(), profile));
+//                    i.setTag(tag);
+//                }
+//                i.setHoverName(Component.literal(item.get("name").getAsString()));
+//                if (item.has("color") && i.getItem().toString().toLowerCase().contains("leather")) {
+//                    int red = Integer.parseInt(item.get("color").getAsString().split(",")[0]);
+//                    int green = Integer.parseInt(item.get("color").getAsString().split(",")[1]);
+//                    int blue = Integer.parseInt(item.get("color").getAsString().split(",")[2]);
+//                    ((DyeableLeatherItem) i.getItem()).setColor(i, new Color(red, green, blue).getRGB());
+//                }
+//                items.add(i);
+//            }
+//
+//            for (ItemStack toAdd : items) {
+//                if (toAdd.isEmpty()) continue;
+//                SKYBLOCK_ITEMS.add(toAdd);
+//            }
+//        } catch (IOException ignored) {
+//
+//        }
+//        return SKYBLOCK_ITEMS;
+        return NonNullList.of(Items.SPRUCE_WOOD.getDefaultInstance());
     }
 
     public static NonNullList<ItemStack> bedwars() {

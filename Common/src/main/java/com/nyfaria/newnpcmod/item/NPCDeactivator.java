@@ -46,10 +46,12 @@ public class NPCDeactivator extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand) {
-        if (entity instanceof NPCEntity npc) {
-            npc.getNpcData().setActivated(false);
-            NPCManager.updateExisting(npc.getNpcId(),npc.blockPosition(),npc.getNpcData(),player.level(),true);
-            return InteractionResult.SUCCESS;
+        if(entity.level().isClientSide) {
+            if (entity instanceof NPCEntity npc) {
+                npc.getNpcData().setActivated(false);
+                NPCManager.updateExisting(npc.getNpcId(), npc.blockPosition(), npc.getNpcData(), player.level(), true);
+                return InteractionResult.SUCCESS;
+            }
         }
         return super.interactLivingEntity(stack, player, entity, hand);
     }

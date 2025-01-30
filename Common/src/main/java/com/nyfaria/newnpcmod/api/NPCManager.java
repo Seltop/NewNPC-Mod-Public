@@ -1,6 +1,7 @@
 package com.nyfaria.newnpcmod.api;
 
 import com.nyfaria.newnpcmod.entity.NPCEntity;
+import com.nyfaria.newnpcmod.init.EntityInit;
 import com.nyfaria.newnpcmod.network.packets.s2c.SendExistingToPlayerPacketS2C;
 import com.nyfaria.newnpcmod.network.packets.s2c.SendPremadesToPlayerPacketS2C;
 import commonnetwork.api.Network;
@@ -18,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
-import org.apache.commons.compress.utils.Lists;
 import org.apache.commons.io.FileUtils;
 
 import java.io.File;
@@ -63,7 +63,7 @@ public class NPCManager {
         EXISTING_NPCS.remove(id);
         level.players().forEach(NPCManager::sendExistingToPlayer);
         if (exists) {
-            Lists.newArrayList(((ServerLevel) level).getAllEntities().iterator()).stream().filter(entity -> entity instanceof NPCEntity).forEach(entity -> {
+            ((ServerLevel) level).getEntities(EntityInit.NPC.get(), j -> true).stream().filter(entity -> entity instanceof NPCEntity).forEach(entity -> {
                 if (((NPCEntity) entity).npcId == id) {
                     entity.discard();
                 }
@@ -153,7 +153,7 @@ public class NPCManager {
         for (int i = 0; i < 10; i++) {
             File file = server.getServerDirectory().toPath().resolve("customnpcs/clones/" + i).toFile();
             if (!file.exists()) {
-                return;
+                continue;
             }
             if (file.isDirectory()) {
                 for (File listFile : file.listFiles()) {

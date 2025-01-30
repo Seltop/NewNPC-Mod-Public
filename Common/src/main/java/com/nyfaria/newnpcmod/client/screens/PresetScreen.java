@@ -3,6 +3,7 @@ package com.nyfaria.newnpcmod.client.screens;
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.client.CommonClientClass;
+import com.nyfaria.newnpcmod.client.widgets.ModButton;
 import com.nyfaria.newnpcmod.client.widgets.PresetButtonWidget;
 import com.nyfaria.newnpcmod.client.widgets.ScrollingButtonListWidget;
 import com.nyfaria.newnpcmod.client.widgets.TabsWidget;
@@ -55,8 +56,8 @@ public class PresetScreen extends Screen {
                             NPCData data = new NPCData();
                             data.deserialize(NbtIo.readCompressed(f));
                             personal.addButton(new PresetButtonWidget<>(Component.literal(f.getName().replace(".nbt","")), 0, 0, 110, 11, entity, (widget) -> {
-                                entity.setNpcData(data);
-                            }, data));
+                                entity.setNpcData(data.copy());
+                            }, data.copy()));
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
@@ -72,18 +73,19 @@ public class PresetScreen extends Screen {
 
         CommonClientClass.PREMADE_DATA_STORE.forEach((fileName, data) -> {
                     premade.addButton(new PresetButtonWidget<>(Component.literal(fileName),0, 0, 110, 11, entity, (widget) -> {
-                        entity.setNpcData(data);
+                        entity.setNpcData(data.copy());
                     }, data));
                 });
         personal.visible = false;
         this.addRenderableWidget(tabsWidget);
         this.addRenderableWidget(personal);
         this.addRenderableWidget(premade);
-        this.addRenderableWidget(Button.builder(Component.literal("Finalize"), (p_214318_1_) -> {
+        this.addRenderableWidget(ModButton.modBuilder(Component.literal("Finalize"), (p_214318_1_) -> {
             entity.getNpcData().setxTrans(pos.x);
             entity.getNpcData().setyTrans(pos.y);
             entity.getNpcData().setzTrans(pos.z);
-            Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData()));
+            Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData().copy()));
+            this.onClose();
         }).pos(x+2, y+180 - 22).width(176).build());
     }
 

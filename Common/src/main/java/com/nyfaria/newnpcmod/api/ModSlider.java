@@ -1,5 +1,6 @@
 package com.nyfaria.newnpcmod.api;
 
+import com.nyfaria.newnpcmod.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -12,7 +13,7 @@ import java.text.DecimalFormat;
 import java.util.function.Consumer;
 
 public class ModSlider extends AbstractSliderButton {
-    public static final ResourceLocation SLIDER_LOCATION = new ResourceLocation("textures/gui/slider.png");
+    public static final ResourceLocation SLIDER_LOCATION = new ResourceLocation(Constants.MODID,"textures/gui/slider.png");
     protected Component prefix;
     protected Component suffix;
 

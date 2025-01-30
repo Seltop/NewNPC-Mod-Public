@@ -8,6 +8,7 @@ import com.nyfaria.newnpcmod.client.widgets.AreYouSureWidget;
 import com.nyfaria.newnpcmod.client.widgets.CapeWidget;
 import com.nyfaria.newnpcmod.client.widgets.DisplayWidget;
 import com.nyfaria.newnpcmod.client.widgets.InventoryWidget;
+import com.nyfaria.newnpcmod.client.widgets.ModButton;
 import com.nyfaria.newnpcmod.client.widgets.PositionWidget;
 import com.nyfaria.newnpcmod.client.widgets.SkinWidget;
 import com.nyfaria.newnpcmod.client.widgets.TabsWidget;
@@ -23,6 +24,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.TextAndImageButton;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -147,10 +149,12 @@ public class NPCScreen extends Screen {
             onClose();
         });
         areYouSureWidget.visible = false;
-        areYouSureWidgetDelete = new AreYouSureWidget<>(this, width / 2 - 100, height / 2 - 25, 200, 50, Component.literal("Are you sure you want to Delete this NPC?"));
+        areYouSureWidgetDelete = new AreYouSureWidget<>(this, width / 2 - 100, height / 2 - 25, 230, 50, Component.literal("Are you sure you want to Delete this NPC?"));
         areYouSureWidgetDelete.setYes((button) -> {
-            Network.getNetworkHandler().sendToServer(new DeleteNPCC2S(this.id));
-            CommonClientClass.EXISTING_NPCS.remove(this.id);
+            if(!isNew) {
+                Network.getNetworkHandler().sendToServer(new DeleteNPCC2S(this.id));
+                CommonClientClass.EXISTING_NPCS.remove(this.id);
+            }
             this.onClose();
         });
         areYouSureWidgetDelete.setNo((button) -> {
@@ -167,7 +171,7 @@ public class NPCScreen extends Screen {
         this.addRenderableWidget(new ImageButton(x + 3, this.height - 22, 20, 20, 0, 0, 20, new ResourceLocation(Constants.MODID, "textures/gui/button/trash.png"),20,40, (b) -> {
             areYouSureWidgetDelete.visible = true;
         }));
-        this.addRenderableWidget(Button.builder(Component.literal("Finalize"), (p_214318_1_) -> {
+        this.addRenderableWidget(ModButton.modBuilder(Component.literal("Finalize"), (p_214318_1_) -> {
             if (isNew) {
                 Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData()));
                 onClose();

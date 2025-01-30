@@ -29,7 +29,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
-//    implementation project(":Common")
+    compileOnly project(":Common")
     include(implementation(annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.2.0-rc.3")))
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
@@ -37,13 +37,11 @@ dependencies {
 //    include(modImplementation("de.siphalor:amecsapi-1.20:${amecs_versions}"))
     include('com.example:marvin-1.5.5:1.5.5')
     implementation('com.example:marvin-1.5.5')
-    modImplementation "curse.maven:irisshaders-455508:5095005"
-    modImplementation "maven.modrinth:sodium:mc1.20.1-0.5.8"
-    include(modImplementation("committee.nova.mkb.fabric:mkb-${minecraft_version}:1.2.0") {
-        transitive = false
-    })
+    modImplementation "curse.maven:irisshaders-455508:5425378"
+    modImplementation "maven.modrinth:sodium:mc1.20.1-0.5.10"
+    modImplementation "curse.maven:modern-keybinding-fabric-695433:4913784"
 
-    modImplementation("maven.modrinth:3dskinlayers:GeQIXZBw")
+    modImplementation("maven.modrinth:3dskinlayers:nMrKSYUo")
 //    include('com.example:imageio-webp:3.10.1')
 //    implementation('com.example:imageio-webp:3.10.1')
     include('org.sejda.imageio:webp-imageio:0.1.6')

@@ -19,7 +19,7 @@ import java.util.UUID;
 
 public class CustomSkinTexture extends SimpleTexture {
     private static final Set<UUID> usedIds = new HashSet<>();
-    private final WeakReference<ByteBuffer> dataRef;
+    private final ByteBuffer dataRef;
 
     public static CustomSkinTexture create(String name, ByteBuffer data) {
         return new CustomSkinTexture(new ResourceLocation(Constants.MODID, String.format("textures/generated/%s", name)), data);
@@ -30,7 +30,7 @@ public class CustomSkinTexture extends SimpleTexture {
 
     private CustomSkinTexture(ResourceLocation location, ByteBuffer data) {
         super(location);
-        this.dataRef = new WeakReference<>(Objects.requireNonNull(data));
+        this.dataRef = data;
     }
 
     public ResourceLocation getLocation() {
@@ -38,7 +38,7 @@ public class CustomSkinTexture extends SimpleTexture {
     }
 
     public NativeImage asNative(){
-        ByteBuffer data = this.dataRef.get();
+        ByteBuffer data = this.dataRef;
 
         if (data == null)
             return null;
@@ -55,7 +55,7 @@ public class CustomSkinTexture extends SimpleTexture {
     }
     @Override
     public void load(ResourceManager manager) {
-        ByteBuffer data = this.dataRef.get();
+        ByteBuffer data = this.dataRef;
 
         if (data == null)
             return;
