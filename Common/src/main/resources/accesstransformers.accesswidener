@@ -42,3 +42,4 @@ accessible method net/minecraft/client/renderer/entity/WitherSkeletonRenderer sc
 accessible method net/minecraft/client/renderer/entity/LivingEntityRenderer scale (Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;F)V
 accessible method net/minecraft/world/item/CrossbowItem addChargedProjectile (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V
 accessible method net/minecraft/world/item/CrossbowItem clearChargedProjectiles (Lnet/minecraft/world/item/ItemStack;)V
+accessible field com/mojang/blaze3d/platform/NativeImage pixels J
