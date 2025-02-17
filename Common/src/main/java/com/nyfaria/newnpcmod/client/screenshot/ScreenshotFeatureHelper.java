@@ -10,6 +10,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
+
+import com.nyfaria.newnpcmod.client.ImageFixer;
 import marvin.color.MarvinColorModelConverter;
 import marvin.image.MarvinImage;
 import marvin.io.MarvinImageIO;
@@ -57,8 +59,7 @@ public class ScreenshotFeatureHelper {
         try {
             bytes = image.asByteArray();
         } catch (IOException var6) {
-            IOException e = var6;
-            e.printStackTrace();
+	        var6.printStackTrace();
         }
 
         InputStream is = new ByteArrayInputStream(bytes);

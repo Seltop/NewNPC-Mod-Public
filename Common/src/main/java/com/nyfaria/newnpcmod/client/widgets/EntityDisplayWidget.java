@@ -51,8 +51,8 @@ public class EntityDisplayWidget<T extends LivingEntity> extends AbstractButton 
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
 
     }
-    public interface OnPress {
-        void onPress(EntityDisplayWidget widget);
+    public interface OnPress<T extends LivingEntity> {
+        void onPress(EntityDisplayWidget<T> widget);
     }
 
 }
