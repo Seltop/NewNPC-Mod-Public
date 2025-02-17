@@ -2,6 +2,7 @@ package com.nyfaria.newnpcmod.client.screens;
 
 import com.nyfaria.newnpcmod.client.screenshot.IrisAPIHelper;
 import com.nyfaria.newnpcmod.client.screenshot.ScreenShotManager;
+import com.nyfaria.newnpcmod.client.widgets.ModButton;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -36,7 +37,7 @@ public class ScreenShotScreen extends Screen {
    public void renderBackground(GuiGraphics guiGraphics) {
       int centerX = this.width / 2;
       NPCScreen.drawBorder(guiGraphics, centerX - 88, this.height - 73 - 14, 176, 63, -1, 1);
-      guiGraphics.fill(centerX - 87, this.height 73 - 13, centerX + 87, this.height - 73 - 11 + 59, -822083584);
+      guiGraphics.fill(centerX - 87, this.height, 73 - 13, centerX + 87, this.height - 73 - 11 + 59, -822083584);
       guiGraphics.drawCenteredString(this.font, "Resolution", centerX, this.height - 82, -1);
    }
 
