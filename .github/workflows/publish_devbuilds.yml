@@ -40,19 +40,34 @@ jobs:
 #      - name: Run datagen
 #        run: ./gradlew runDatagen
 
-      - name: Build
-        run: ./gradlew build
-        #env:
-        #  BETA: 1 # exclude assets if it's a beta dev build
+      - name: Build Fabric
+        run: ./gradlew -p Fabric build
 
-      - name: Publish artifacts
+
+      - name: Publish FABRIC artifacts
         uses: DrTheodor/discord-webhook-upload-action@v1.2
         with:
           url: ${{ secrets.DEV_BUILDS }}
-          file: 'build/libs/*'
-          username: DevBuilds
-          avatar: 'data:image/jpeg;base64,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'
+          file: 'Fabric/build/libs/*'
+          username: FABRIC builds
+          avatar: 'https://wiki.tf2classic.com/w/images/e/ec/Engineer_RED.png'
           commit: '> :sparkles: [%MESSAGE%](<%LINK%>) by [%AUTHOR%](<%AUTHOR_LINK%>)'
-          message: | 
+          message: |
+            <@!316546939481096192> <:new1:1253371736510959636><:new2:1253371805734015006> New `${{ github.repository }}` dev build `#${{ github.run_number }}`:
+            %COMMITS%
+
+      - name: Build Forge
+        run: ./gradlew -p Forge build
+
+
+      - name: Publish FORGE artifacts
+        uses: DrTheodor/discord-webhook-upload-action@v1.2
+        with:
+          url: ${{ secrets.DEV_BUILDS }}
+          file: 'Forge/build/libs/*'
+          username: FORGE builds
+          avatar: 'https://wiki.tf2classic.com/w/images/b/b3/Engineer_BLU.png'
+          commit: '> :sparkles: [%MESSAGE%](<%LINK%>) by [%AUTHOR%](<%AUTHOR_LINK%>)'
+          message: |
             <@!316546939481096192> <:new1:1253371736510959636><:new2:1253371805734015006> New `${{ github.repository }}` dev build `#${{ github.run_number }}`:
             %COMMITS%
