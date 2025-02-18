@@ -1,11 +1,7 @@
 package com.nyfaria.newnpcmod.init;
 
 import com.nyfaria.newnpcmod.Constants;
-import com.nyfaria.newnpcmod.item.NPCDeactivator;
-import com.nyfaria.newnpcmod.item.NPCPresets;
-import com.nyfaria.newnpcmod.item.NPCRotator;
-import com.nyfaria.newnpcmod.item.NPCStamp;
-import com.nyfaria.newnpcmod.item.NPCWand;
+import com.nyfaria.newnpcmod.item.*;
 import com.nyfaria.newnpcmod.registration.RegistrationProvider;
 import com.nyfaria.newnpcmod.registration.RegistryObject;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +23,7 @@ public class ItemInit {
                         output.accept(ItemInit.NPC_ROTATOR.get());
                         output.accept(ItemInit.NPC_STAMP.get());
                         output.accept(ItemInit.NPC_DEACTIVATOR.get());
+                        output.accept(ItemInit.NPC_DELETE.get());
                     }).title(Component.translatable("itemGroup." + Constants.MODID + ".tab"))
             .build());
 
@@ -35,6 +32,7 @@ public class ItemInit {
     public static final RegistryObject<Item> NPC_ROTATOR = ITEMS.register("npc_rotator", () -> new NPCRotator(getItemProperties()));
     public static final RegistryObject<Item> NPC_STAMP = ITEMS.register("npc_stamp", () -> new NPCStamp(getItemProperties()));
     public static final RegistryObject<Item> NPC_DEACTIVATOR = ITEMS.register("npc_deactivator", () -> new NPCDeactivator(getItemProperties()));
+    public static final RegistryObject<Item> NPC_DELETE = ITEMS.register("npc_delete", () -> new NPCDelete(getItemProperties()));
     public static Item.Properties getItemProperties() {
         return new Item.Properties().stacksTo(1);
     }
