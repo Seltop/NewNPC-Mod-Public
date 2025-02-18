@@ -56,14 +56,14 @@ loom {
     runs {
         client {
             client()
-            vmArgs("-XX:+AllowEnhancedClassRedefinition")
+            // vmArgs("-XX:+AllowEnhancedClassRedefinition")
             setConfigName("Fabric Client")
             ideConfigGenerated(true)
             runDir("client")
         }
         server {
             server()
-            vmArgs("-XX:+AllowEnhancedClassRedefinition")
+            // vmArgs("-XX:+AllowEnhancedClassRedefinition")
             setConfigName("Fabric Server")
             ideConfigGenerated(true)
             runDir("server")
