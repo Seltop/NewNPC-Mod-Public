@@ -13,7 +13,7 @@ on:
     branches:
       - '**'
 jobs:
-  fabric_build:
+  fabric:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -54,7 +54,7 @@ jobs:
           message: |
             <@!316546939481096192> <:new1:1253371736510959636><:new2:1253371805734015006> New `${{ github.repository }}` dev build `#${{ github.run_number }}`:
             %COMMITS%
-  forge_build:
+  forge:
     runs-on: ubuntu-latest
     permissions:
       contents: read
