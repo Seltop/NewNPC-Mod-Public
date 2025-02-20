@@ -62,6 +62,7 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
             poseStack.mulPose(Axis.XP.rotationDegrees((float)entity.getNpcData().getxRot()));
             poseStack.mulPose(Axis.ZP.rotationDegrees((float)entity.getNpcData().getzRot()));
             CustomPlayerRenderer playerRenderer = new CustomPlayerRenderer(context, entity.getNpcData().getUrlSkinType() != SkinType.DEFAULT);
+            blockLight = ((BlockLightGetter<LivingEntity>) playerRenderer).getLightValue(entity, entity.blockPosition());
             shadowRadius = playerRenderer.shadowRadius * entity.getNpcData().getScale()/5f;
             playerRenderer.render(entity, yaw, partielTicks, poseStack, buffer, packedLight);
         } else {
