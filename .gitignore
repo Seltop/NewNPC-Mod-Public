@@ -21,3 +21,6 @@ build
 # other
 eclipse
 run
+/Forge/client/
+/Fabric/client/
+/Common/src/generated/
