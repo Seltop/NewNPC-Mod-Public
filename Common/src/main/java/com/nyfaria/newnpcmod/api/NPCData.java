@@ -12,6 +12,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -57,8 +58,7 @@ public class NPCData {
     private boolean activated = true;
     private int scale = 5;
     private boolean hasLivingAnimations = false;
-    private boolean usingLeftHand = false;
-    private boolean usingRightHand = false;
+    private HumanoidArm hand = HumanoidArm.RIGHT;
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
@@ -304,23 +304,23 @@ public class NPCData {
     }
 
     public void setUsingLeftHand(boolean usingLeftHand) {
-        this.usingLeftHand = usingLeftHand;
+        this.hand = usingLeftHand ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
     }
 
     public boolean isUsingLeftHand() {
-        return usingLeftHand;
+        return hand == HumanoidArm.LEFT;
     }
 
     public void setUsingRightHand(boolean usingRightHand) {
-        this.usingRightHand = usingRightHand;
+        this.hand = usingRightHand ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
     }
 
     public boolean isUsingRightHand() {
-        return usingRightHand;
+        return hand == HumanoidArm.RIGHT;
     }
 
     public boolean isUsingHand(HumanoidArm hand) {
-        return hand == HumanoidArm.RIGHT ? usingRightHand : usingLeftHand;
+        return this.hand == hand;
     }
 
     public CompoundTag serialize() {
@@ -374,8 +374,7 @@ public class NPCData {
         tag.putInt("scale", scale);
         tag.putBoolean("hasLivingAnimations", hasLivingAnimations);
         tag.putBoolean("hurtTime", hurtTime);
-        tag.putBoolean("usingLeftHand", usingLeftHand);
-        tag.putBoolean("usingRightHand", usingRightHand);
+        tag.putInt("hand", hand == HumanoidArm.LEFT ? 0 : 1);
         return tag;
     }
 
@@ -435,8 +434,7 @@ public class NPCData {
         }
         hasLivingAnimations = compoundTag.getBoolean("hasLivingAnimations");
         hurtTime = compoundTag.getBoolean("hurtTime");
-        usingLeftHand = compoundTag.getBoolean("usingLeftHand");
-        usingRightHand = compoundTag.getBoolean("usingRightHand");
+        hand = compoundTag.getInt("hand") == 0 ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         return this;
     }
 
@@ -477,8 +475,7 @@ public class NPCData {
         npcData.scale = scale;
         npcData.hasLivingAnimations = hasLivingAnimations;
         npcData.hurtTime = hurtTime;
-        npcData.usingLeftHand = usingLeftHand;
-        npcData.usingRightHand = usingRightHand;
+        npcData.hand = hand;
         return npcData;
 
     }
