@@ -39,7 +39,7 @@ dependencies {
     implementation('com.example:marvin-1.5.5')
     modImplementation "curse.maven:irisshaders-455508:5425378"
     modImplementation "maven.modrinth:sodium:mc1.20.1-0.5.10"
-    modImplementation "curse.maven:modern-keybinding-fabric-695433:4913784"
+    include(modImplementation "curse.maven:modern-keybinding-fabric-695433:4913784")
 
     modImplementation("maven.modrinth:3dskinlayers:nMrKSYUo")
 //    include('com.example:imageio-webp:3.10.1')
