@@ -49,6 +49,8 @@ public class NewNPCModClient implements ClientModInitializer {
             while(screenShotKey.consumeClick()) {
                 Minecraft.getInstance().setScreen(new ScreenShotScreen());
             }
+
+            CustomSkinManager.tick();
 //            if(!ImageHandler.lunarLoaderThread.isAlive()){
 //                ImageHandler.lunarLoaderThread.start();
 //            }

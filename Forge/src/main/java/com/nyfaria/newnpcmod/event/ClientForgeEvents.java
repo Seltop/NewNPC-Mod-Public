@@ -1,6 +1,7 @@
 package com.nyfaria.newnpcmod.event;
 
 import com.nyfaria.newnpcmod.Constants;
+import com.nyfaria.newnpcmod.api.CustomSkinManager;
 import com.nyfaria.newnpcmod.client.CommonClientClass;
 import com.nyfaria.newnpcmod.client.ImageHandler;
 import com.nyfaria.newnpcmod.client.renderers.entity.NPCRenderer;
@@ -27,6 +28,8 @@ public class ClientForgeEvents {
     public static void onKeyPress(TickEvent.ClientTickEvent event){
         if(event.phase == TickEvent.Phase.END){
             CommonClientClass.keyBindEvent();
+
+            CustomSkinManager.tick();
         }
     }
 }

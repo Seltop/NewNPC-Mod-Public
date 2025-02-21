@@ -5,6 +5,7 @@ import com.google.common.collect.Multimap;
 import com.mojang.logging.LogUtils;
 import com.nyfaria.newnpcmod.Constants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
@@ -16,11 +17,7 @@ import org.slf4j.Logger;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class CustomSkinManager {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -30,6 +27,8 @@ public class CustomSkinManager {
     private static final Map<ByteBuffer, CustomSkinTexture> LUNAR_CAPES = new HashMap<>();
     private static final Map<ByteBuffer, CustomSkinTexture> MINECRAFT_CAPES = new HashMap<>();
     private static final Multimap<EntityType<?>, Pair<ByteBuffer, CustomSkinTexture>> ENTITY_SKINS = HashMultimap.create();
+    private static final Queue<CustomSkinTexture> TO_REGISTER = new LinkedList<>();
+    private static int ticks;
 
 
     public static Map<ByteBuffer, CustomSkinTexture> getAllSkins() {
@@ -96,7 +95,7 @@ public class CustomSkinManager {
             }
 
             texture = CustomSkinTexture.create(name.toLowerCase(), PlayerSkinImageUtil.applyLegacySkinFixes(data));
-            Minecraft.getInstance().getTextureManager().register(texture.getLocation(), texture);
+            TO_REGISTER.add(texture);
             SKINS.put(data, texture);
             try {
                 CustomSkinManager.saveSkinsToNBTFile();
@@ -106,6 +105,17 @@ public class CustomSkinManager {
         }
 
         return texture;
+    }
+
+    public static void tick() {
+        ticks++;
+
+        if (ticks % 5 != 0) return;
+
+
+        CustomSkinTexture texture = TO_REGISTER.poll();
+        if (texture == null) return;
+        Minecraft.getInstance().getTextureManager().register(texture.getLocation(), texture);
     }
 
     @Nullable
