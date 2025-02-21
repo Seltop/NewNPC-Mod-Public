@@ -37,6 +37,7 @@ jobs:
 
       - name: Data Generation
         run: ./gradlew -p Forge Data
+        continue-on-error: true
 
       - name: Build Fabric
         run: ./gradlew -p Fabric build
@@ -77,6 +78,7 @@ jobs:
 
       - name: Data Generation
         run: ./gradlew -p Forge Data
+        continue-on-error: true
 
       - name: Build Forge
         run: ./gradlew -p Forge build
