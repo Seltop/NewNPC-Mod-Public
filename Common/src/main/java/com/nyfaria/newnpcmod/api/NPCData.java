@@ -379,7 +379,7 @@ public class NPCData {
         return tag;
     }
 
-    public void deserialize(CompoundTag compoundTag) {
+    public NPCData deserialize(CompoundTag compoundTag) {
         if (compoundTag.contains("skinUrl")) {
             try {
                 skinUrl = new URL(compoundTag.getString("skinUrl"));
@@ -437,6 +437,7 @@ public class NPCData {
         hurtTime = compoundTag.getBoolean("hurtTime");
         usingLeftHand = compoundTag.getBoolean("usingLeftHand");
         usingRightHand = compoundTag.getBoolean("usingRightHand");
+        return this;
     }
 
     public NPCData copy() {
