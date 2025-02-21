@@ -79,7 +79,7 @@ public class ScreenShotManager {
                 IS_RENDERING_ENTITIES = false;
                 IS_RENDERING_BLOCKS = true;
                 IS_RENDERING_SKY = true;
-                Minecraft.getInstance().options.particles().set(ParticleStatus.ALL);
+                // Minecraft.getInstance().options.particles().set(ParticleStatus.ALL);
             } else if (SCREENSHOT_COUNT == 2) {
                 BACKGROUND = ScreenshotFeatureHelper.fromNativeImage(image);
                 HIDE_PARTICLES = false;
