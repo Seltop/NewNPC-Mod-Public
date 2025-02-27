@@ -45,15 +45,14 @@ public class ModButton extends Button {
    }
 
    public static class Builder {
-      private final Component message;
-      private final Button.OnPress onPress;
-      @Nullable
-      private Tooltip tooltip;
-      private int x;
-      private int y;
-      private int width = 150;
-      private int height = 20;
-      private Button.CreateNarration createNarration;
+      final Component message;
+      final Button.OnPress onPress;
+      @Nullable Tooltip tooltip;
+      int x;
+      int y;
+      int width = 150;
+      int height = 20;
+      Button.CreateNarration createNarration;
 
       public Builder(Component pMessage, Button.OnPress pOnPress) {
          this.createNarration = ModButton.DEFAULT_NARRATION;

@@ -2,6 +2,7 @@ package com.nyfaria.newnpcmod.client.screens;
 
 import com.nyfaria.newnpcmod.client.CommonClientClass;
 import com.nyfaria.newnpcmod.client.widgets.ModButton;
+import com.nyfaria.newnpcmod.client.widgets.NpcHeadButton;
 import com.nyfaria.newnpcmod.client.widgets.ScrollingButtonListWidget;
 import com.nyfaria.newnpcmod.client.widgets.TabsWidget;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
@@ -29,12 +30,6 @@ public class NPCFinderScreen extends Screen {
     @Override
     protected void init() {
         scrollingButtonListWidget = new ScrollingButtonListWidget<>(this,0,20, 180,this.height-42, Component.literal("NPCs"));
-        CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
-            scrollingButtonListWidget.addButton(ModButton.modBuilder(Component.literal(s+": "+npcData.getName()), button->{
-                this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
-                this.currentId = s;
-            }).build(), true);
-        });
         Button tP = ModButton.modBuilder(Component.literal("TP"),button->{
             Network.getNetworkHandler().sendToServer(new TPToNPCC2S(this.currentId));
         }).size(58,20).pos(2,this.height - 21).build();
@@ -52,16 +47,17 @@ public class NPCFinderScreen extends Screen {
         this.addRenderableWidget(edit);
         this.addRenderableWidget(scrollingButtonListWidget);
 
+        this.rebuildButtons();
     }
 
     public void rebuildButtons(){
         scrollingButtonListWidget.clearButtons();
         scrollingButtonListWidget.scroll = 0;
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
-            scrollingButtonListWidget.addButton(ModButton.modBuilder(Component.literal(s+": "+npcData.getName()),button->{
+            scrollingButtonListWidget.addButton(NpcHeadButton.builder(Component.literal(s+": "+npcData.getName()), button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
                 this.currentId = s;
-            }).build(),true);
+            }, npcData).build(),true);
         });
     }
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
