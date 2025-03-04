@@ -29,6 +29,8 @@ public class PresetScreen extends Screen {
     private ScrollingButtonListWidget<PresetScreen> personal;
     private ScrollingButtonListWidget<PresetScreen> premade;
     private final ItemStack stack;
+    private File selectedFile = null;
+    private ModButton deleteButton;
 
     public PresetScreen(Vec3 pos, ItemStack stack) {
         super(Component.empty());
@@ -57,9 +59,10 @@ public class PresetScreen extends Screen {
                             data.deserialize(NbtIo.readCompressed(f));
                             personal.addButton(new PresetButtonWidget<>(Component.literal(f.getName().replace(".nbt","")), 0, 0, 110, 11, entity, (widget) -> {
                                 entity.setNpcData(data.copy());
+                                selectedFile = f;
                             }, data.copy()));
-                        } catch (Exception e) {
-                            e.printStackTrace();
+                        } catch (Exception ignored) {
+
                         }
                     }
                 }
@@ -87,6 +90,30 @@ public class PresetScreen extends Screen {
             Network.getNetworkHandler().sendToServer(new SpawnNPCC2S(pos, entity.getNpcData().copy()));
             this.onClose();
         }).pos(x+2, y+180 - 22).width(176).build());
+
+        // bin button
+        deleteButton = ModButton.modBuilder(Component.literal("DEL"), (button) -> {
+            if (selectedFile == null) return;
+
+            // attempt to move file into "/deleted" subfolder
+            try {
+                File deletedFolder = new File(selectedFile.getParentFile().getParentFile(), "deleted");
+                if (!deletedFolder.exists()) {
+                    deletedFolder.mkdirs();
+                }
+                File newFile = new File(deletedFolder, selectedFile.getName());
+                if (selectedFile.renameTo(newFile)) {
+                    Constants.LOG.info("Moved preset to deleted folder: {}", selectedFile.getName());
+                    selectedFile = null;
+                    tabsWidget.refresh();
+                    entity.setNpcData(new NPCData());
+                }
+            } catch (Exception e) {
+	            Constants.LOG.error("Failed to delete preset: {}", selectedFile.getName(), e);
+            }
+        }).pos(x+153, y+180 - 44).width(25).build();
+
+        this.addRenderableWidget(deleteButton);
     }
 
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
@@ -101,6 +128,8 @@ public class PresetScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        deleteButton.visible = personal.visible && selectedFile != null;
+
         this.renderBg(guiGraphics, partialTicks, mouseX, mouseY);
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
     }

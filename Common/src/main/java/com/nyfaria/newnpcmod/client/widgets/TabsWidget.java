@@ -104,6 +104,10 @@ public class TabsWidget extends AbstractWidget {
         });
     }
 
+    public void refresh() {
+        onClickTab.onClick(selectedTab);
+    }
+
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
 
