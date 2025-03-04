@@ -17,7 +17,11 @@ public class NPCRotator extends Item {
     @Override
     public InteractionResult interactLivingEntity(ItemStack itemStack, Player player, LivingEntity livingEntity, InteractionHand interactionHand) {
         if(livingEntity instanceof NPCEntity entity){
-            if(entity.getRotatorTarget() != null){
+            if (player.isShiftKeyDown()) {
+                entity.setRotatorTargetHeadOnly(!entity.isRotatorTargetHeadOnly());
+            }
+
+            if(entity.getRotatorTarget() != null && !player.isShiftKeyDown()){
                 NPCManager.updateExisting(entity.getNpcId(), entity.blockPosition(), entity.getNpcData(), player.level(), true);
                 entity.setRotatorTarget(null);
                 return InteractionResult.SUCCESS;

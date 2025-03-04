@@ -1,6 +1,7 @@
 package com.nyfaria.newnpcmod.entity;
 
 import com.google.common.collect.ImmutableMap;
+import com.nyfaria.newnpcmod.api.BodyPartTransforms;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.api.NPCManager;
 import com.nyfaria.newnpcmod.client.screenshot.ScreenShotManager;
@@ -31,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -39,6 +41,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 public class NPCEntity extends PathfinderMob {
@@ -55,19 +58,12 @@ public class NPCEntity extends PathfinderMob {
     public int npcId = 0;
     public static EntityDataAccessor<NPCData> NPC_DATA = SynchedEntityData.defineId(NPCEntity.class, DataSerializerInit.NPC_DATA);
     public static EntityDataAccessor<Integer> NPC_ID = SynchedEntityData.defineId(NPCEntity.class, EntityDataSerializers.INT);
-    public UUID rotatorTarget = null;
+    public static EntityDataAccessor<Optional<UUID>> ROTATOR_TARGET = SynchedEntityData.defineId(NPCEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    public static EntityDataAccessor<Boolean> ROTATOR_TARGET_HEAD_ONLY = SynchedEntityData.defineId(NPCEntity.class, EntityDataSerializers.BOOLEAN);
     public LivingEntity currentEntity = null;
 
     public NPCEntity(EntityType<NPCEntity> $$0, Level $$1) {
         super($$0, $$1);
-    }
-
-    public UUID getRotatorTarget() {
-        return rotatorTarget;
-    }
-
-    public void setRotatorTarget(UUID rotatorTarget) {
-        this.rotatorTarget = rotatorTarget;
     }
 
     public void setNpcId(int npcId) {
@@ -86,6 +82,19 @@ public class NPCEntity extends PathfinderMob {
         this.entityData.set(NPC_DATA, npcData);
     }
 
+    public void setRotatorTargetHeadOnly(boolean rotatorTargetHeadOnly) {
+        this.entityData.set(ROTATOR_TARGET_HEAD_ONLY, rotatorTargetHeadOnly);
+    }
+    public boolean isRotatorTargetHeadOnly() {
+        return this.entityData.get(ROTATOR_TARGET_HEAD_ONLY);
+    }
+    public UUID getRotatorTarget() {
+        return this.entityData.get(ROTATOR_TARGET).orElse(null);
+    }
+    public void setRotatorTarget(UUID rotatorTarget) {
+        this.entityData.set(ROTATOR_TARGET, Optional.ofNullable(rotatorTarget));
+    }
+
     @Override
     public boolean isNoGravity() {
         return true;
@@ -96,6 +105,8 @@ public class NPCEntity extends PathfinderMob {
         super.defineSynchedData();
         this.entityData.define(NPC_DATA, new NPCData());
         this.entityData.define(NPC_ID, 0);
+        this.entityData.define(ROTATOR_TARGET, Optional.empty());
+        this.entityData.define(ROTATOR_TARGET_HEAD_ONLY, false);
     }
 
     @Override
@@ -159,10 +170,30 @@ public class NPCEntity extends PathfinderMob {
     public void baseTick() {
         super.baseTick();
         if (level().isClientSide) return;
-        if (this.rotatorTarget != null) {
-            Player player = this.level().getPlayerByUUID(this.rotatorTarget);
+        if (this.getRotatorTarget() != null) {
+            Player player = this.level().getPlayerByUUID(this.getRotatorTarget());
             if (player != null) {
-                this.lookAt(player, 30.0F, 30.0F);
+                if (!this.isRotatorTargetHeadOnly()) {
+                    this.lookAt(player, 30.0F, 30.0F);
+                } else {
+                    // rotate head to look at player
+                    Vec3 playerEyes = player.getEyePosition(1.0F);
+                    Vec3 npcEyes = this.getEyePosition(1.0F);
+
+                    BodyPartTransforms headTransforms = getNpcData().getBodyPartTransforms().computeIfAbsent("head", (name) -> new BodyPartTransforms("head", 0, 0, 0, 0, 0, 0));
+
+                    double deltaX = npcEyes.x - playerEyes.x;
+                    double deltaY = npcEyes.y - playerEyes.y;
+                    double deltaZ = npcEyes.z - playerEyes.z;
+
+                    double distanceXZ = Math.sqrt(deltaX * deltaX + deltaZ * deltaZ);
+
+                    float yRot = (float) ((Mth.atan2(deltaZ, deltaX) * (180F / Math.PI)) - 90F + this.getNpcData().getyRot());
+                    float xRot = (float) ((Mth.atan2(deltaY, distanceXZ) * (180F / Math.PI)));
+
+                    headTransforms.setyRot(yRot);
+                    headTransforms.setxRot(xRot);
+                }
             }
         }
         if (NPCManager.EXISTING_NPCS.containsKey(getNpcId())) {
