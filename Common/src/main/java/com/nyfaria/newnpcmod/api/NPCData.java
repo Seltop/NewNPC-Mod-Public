@@ -59,6 +59,7 @@ public class NPCData {
     private int scale = 5;
     private boolean hasLivingAnimations = false;
     private HumanoidArm hand = HumanoidArm.RIGHT;
+    public boolean isSaddled = false;
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
@@ -375,6 +376,8 @@ public class NPCData {
         tag.putBoolean("hasLivingAnimations", hasLivingAnimations);
         tag.putBoolean("hurtTime", hurtTime);
         tag.putInt("hand", hand == HumanoidArm.LEFT ? 0 : 1);
+        tag.putBoolean("isSaddled", isSaddled);
+
         return tag;
     }
 
@@ -435,6 +438,8 @@ public class NPCData {
         hasLivingAnimations = compoundTag.getBoolean("hasLivingAnimations");
         hurtTime = compoundTag.getBoolean("hurtTime");
         hand = compoundTag.getInt("hand") == 0 ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
+        isSaddled = compoundTag.getBoolean("isSaddled");
+
         return this;
     }
 
@@ -476,6 +481,8 @@ public class NPCData {
         npcData.hasLivingAnimations = hasLivingAnimations;
         npcData.hurtTime = hurtTime;
         npcData.hand = hand;
+        npcData.isSaddled = isSaddled;
+
         return npcData;
 
     }

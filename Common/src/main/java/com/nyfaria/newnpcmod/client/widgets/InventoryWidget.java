@@ -10,6 +10,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
@@ -35,6 +36,7 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
     private FakeSlotWidget arrowsFakeSlotWidget;
     private ModCheckBox useMainItem;
     private ModCheckBox useOffHandItem;
+    private ModCheckBox saddled;
     private static final ResourceLocation EMPTY_SLOT_SWORD = new ResourceLocation("textures/item/empty_slot_sword.png");
 
     public InventoryWidget(@Nullable NPCScreen parent, int pX, int pY, int pWidth, int pHeight, Component pMessage) {
@@ -161,6 +163,16 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         this.addRenderableWidget(useOffHandItem);
         useOffHandItem.visible = !OHFakeSlotWidget.getStack().isEmpty();
 
+        saddled = new ModCheckBox(getX() + 4, getY() + 5 + height - 25, 10, 10, Component.literal("Saddled"), parent.entity.getNpcData().isSaddled, true) {
+            @Override
+            public void onPress() {
+                super.onPress();
+                parent.entity.getNpcData().isSaddled = this.selected();
+                NPCScreen.NPC_DATA.isSaddled = this.selected();
+            }
+        };
+        this.addRenderableWidget(saddled);
+        saddled.visible = (parent.entity.currentEntity instanceof Saddleable);
 
         MHFakeSlotWidget.setStack(parent.entity.getNpcData().getHandItems().get(0), false);
         OHFakeSlotWidget.setStack(parent.entity.getNpcData().getHandItems().get(1), false);
@@ -200,6 +212,7 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         useMainItem.visible = !MHFakeSlotWidget.getStack().isEmpty();
         useOffHandItem.visible = !OHFakeSlotWidget.getStack().isEmpty();
         elytraProgress.visible = chestplateFakeSlotWidget.getStack().is(Items.ELYTRA);
+        saddled.visible = (parent.entity.currentEntity instanceof Saddleable);
     }
 
     @Override

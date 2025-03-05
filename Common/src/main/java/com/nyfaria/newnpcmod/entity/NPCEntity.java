@@ -40,6 +40,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.ByteBuffer;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -122,9 +123,22 @@ public class NPCEntity extends PathfinderMob {
         super.readAdditionalSaveData($$0);
         NPCData npcData = new NPCData();
         npcData.deserialize($$0.getCompound("NPCData"));
+
+        boolean refreshEntity = (this.getNpcData().isSaddled != npcData.isSaddled);
+
         this.entityData.set(NPC_DATA, npcData);
         this.entityData.set(NPC_ID, $$0.getInt("npcId"));
 
+        if (refreshEntity) {
+            this.currentEntity = null;
+        }
+    }
+
+    @Override
+    public void onSyncedDataUpdated(List<SynchedEntityData.DataValue<?>> pDataValues) {
+        super.onSyncedDataUpdated(pDataValues);
+
+        this.currentEntity = null;
     }
 
     @Override

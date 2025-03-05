@@ -29,6 +29,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,12 +69,15 @@ public class NPCRenderer<T extends NPCEntity> extends LivingEntityRenderer<T, En
         } else {
             if (entity.currentEntity == null || entity.currentEntity.getType() != (entity.getNpcData().getEntityType())) {
                 entity.currentEntity = entity.getNpcData().getEntityType().create(Minecraft.getInstance().level);
-
+                if (entity.currentEntity instanceof Saddleable && entity.getNpcData().isSaddled) {
+                    ((Saddleable) entity.currentEntity).equipSaddle(null);
+                }
             }
             if(entity.currentEntity == null)return;
             if(entity.currentEntity instanceof AgeableMob) {
                 ((AgeableMob)entity.currentEntity).setBaby(false);
             }
+
             entity.currentEntity.hurtTime = entity.hurtTime;
             entity.currentEntity.moveTo(entity.position());
             EntityRenderer entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity.currentEntity);
