@@ -18,13 +18,35 @@ public record SendExistingToPlayerPacketS2C(Int2ObjectMap<NPCData> data){
 
 
     public static SendExistingToPlayerPacketS2C decode(FriendlyByteBuf buf) {
-        CompoundTag dataTag = buf.readNbt();
         Int2ObjectMap<NPCData> data = new Int2ObjectOpenHashMap<>();
-        for (String key : dataTag.getAllKeys()) {
-            NPCData npcData = new NPCData();
-            npcData.deserialize(dataTag.getCompound(key));
-            data.put(Integer.parseInt(key),npcData);
+
+//        CompoundTag dataTag = buf.readNbt();
+//        for (String key : dataTag.getAllKeys()) {
+//            NPCData npcData = new NPCData();
+//            npcData.deserialize(dataTag.getCompound(key));
+//            data.put(Integer.parseInt(key),npcData);
+//        }
+
+        int size = buf.readInt();
+        int chunks = size / 10;
+
+        if (size % 10 != 0) {
+            chunks++;
         }
+
+        try {
+            for (int i = 0; i < chunks; i++) {
+                CompoundTag dataTag = buf.readNbt();
+                for (String key : dataTag.getAllKeys()) {
+                    NPCData npcData = new NPCData();
+                    npcData.deserialize(dataTag.getCompound(key));
+                    data.put(Integer.parseInt(key), npcData);
+                }
+            }
+        } catch (Exception e) {
+	        Constants.LOG.error("Error decoding SendExistingToPlayerPacketS2C: {}", e.getMessage());
+        }
+
         return new SendExistingToPlayerPacketS2C(data);
     }
 
@@ -38,8 +60,29 @@ public record SendExistingToPlayerPacketS2C(Int2ObjectMap<NPCData> data){
     }
 
     public void encode(FriendlyByteBuf buf) {
-        CompoundTag dataTag = new CompoundTag();
-        data.forEach((s, npcData) -> dataTag.put(s+"", npcData.serialize()));
-        buf.writeNbt(dataTag);
+        // CompoundTag dataTag = new CompoundTag();
+        // data.forEach((s, npcData) -> dataTag.put(s+"", npcData.serialize()));
+        // buf.writeNbt(dataTag);
+        // split up into 10 data chunks
+        int chunks = data.size() / 10;
+
+        if (data.size() % 10 != 0) {
+            chunks++;
+        }
+
+        try {
+            buf.writeInt(data.size());
+            for (int i = 0; i < chunks; i++) {
+                CompoundTag dataTag = new CompoundTag();
+                int start = i * 10;
+                int end = Math.min((i + 1) * 10, data.size());
+                for (int j = start; j < end; j++) {
+                    dataTag.put(j + "", data.get(j).serialize());
+                }
+                buf.writeNbt(dataTag);
+            }
+        } catch (Exception e) {
+	        Constants.LOG.error("Error encoding SendExistingToPlayerPacketS2C: {}", e.getMessage());
+        }
     }
 }
