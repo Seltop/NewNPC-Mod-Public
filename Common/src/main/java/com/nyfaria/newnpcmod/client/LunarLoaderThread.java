@@ -62,13 +62,13 @@ public class LunarLoaderThread extends Thread {
                      ImageIO.write(blankImage, "png", baos);
                      CustomSkinManager.getOrCreateLunarCapeTexture(path.getFileName().toString().split("\\.")[0], ByteBuffer.wrap(baos.toByteArray()));
                   }
-               } catch (IOException var16) {
+               } catch (Exception var16) {
                   Constants.LOG.error("Error loading lunar cape: {}", path.getFileName().toString());
                }
 
                CustomSkinManager.createLunarNBTCache();
             });
-         } catch (IOException ignored) {
+         } catch (Exception ignored) {
          }
       }
 
@@ -100,7 +100,7 @@ public class LunarLoaderThread extends Thread {
       try {
          BufferedImage input = ImageIO.read(new File(inputFilePath));
          ImageIO.write(input, "png", new File(outputFilePath));
-      } catch (IOException var3) {
+      } catch (Exception var3) {
       }
 
    }
