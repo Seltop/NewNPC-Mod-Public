@@ -6,8 +6,9 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.nyfaria.newnpcmod.mixin.NativeImageMixin;
+
 import java.io.File;
+import java.lang.reflect.Field;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
@@ -91,8 +92,15 @@ public class ScreenshotHelper {
     private static void downloadFromFramebuffer(NativeImage image) {
         RenderSystem.assertOnRenderThread();
         GlStateManager._pixelStore(3333, 4);
-        long pixels = 1l;//TODO ((NativeImageMixin)image).getPixels();
-        GlStateManager._readPixels(0, 0, image.getWidth(), image.getHeight(), 6408, 5121, pixels);
+
+        try {
+            Field pixelsField = NativeImage.class.getDeclaredField("pixels");
+            pixelsField.setAccessible(true);
+            long pixels = pixelsField.getLong(image);
+            GlStateManager._readPixels(0, 0, image.getWidth(), image.getHeight(), 6408, 5121, pixels);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
     }
 
     public static NativeImage takeScreenshot(RenderTarget pFramebuffer) {
