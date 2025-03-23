@@ -25,7 +25,8 @@
     "LevelRendererMixin",
     "LocalPlayerMixin",
     "MinecraftMixin",
-    "MouseHandlerMixin"
+    "MouseHandlerMixin",
+    "ParticleEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

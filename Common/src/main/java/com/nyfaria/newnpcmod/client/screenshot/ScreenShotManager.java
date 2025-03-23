@@ -79,13 +79,13 @@ public class ScreenShotManager {
                 IS_RENDERING_ENTITIES = false;
                 IS_RENDERING_BLOCKS = true;
                 IS_RENDERING_SKY = true;
-                // Minecraft.getInstance().options.particles().set(ParticleStatus.ALL);
+                Minecraft.getInstance().options.particles().set(ParticleStatus.ALL);
             } else if (SCREENSHOT_COUNT == 2) {
                 BACKGROUND = ScreenshotFeatureHelper.fromNativeImage(image);
                 HIDE_PARTICLES = false;
                 IS_RENDERING_ENTITIES = true;
                 IS_RENDERING_BLOCKS = false;
-                IS_RENDERING_SKY = false;
+                IS_RENDERING_SKY = false; // <- This is the line that makes the sky green. Change to false & see comment further down to re-enable functionality.
                 SCREENSHOT_BEGIN_TICK = TICKS;
                 ++SCREENSHOT_COUNT;
                 boolean shaders = IrisAPIHelper.areShadersEnabled();
@@ -94,13 +94,12 @@ public class ScreenShotManager {
                     IrisAPIHelper.setShadersEnabledAndApply(false);
                 }
             } else if (SCREENSHOT_COUNT == 3) {
-                CURRENT_NPC = VISIBLE_NPCS.get(0);
                 CURRENT_ENTITY = 0;
                 CURRENT_NPC = VISIBLE_NPCS.get(CURRENT_ENTITY);
                 SCREENSHOT_BEGIN_TICK = TICKS;
                 ++SCREENSHOT_COUNT;
                 images.add(image);
-            } else if (!IrisAPIHelper.isAvailable() & (CURRENT_ENTITY < VISIBLE_NPC_COUNT && VISIBLE_NPC_COUNT > 1 && SCREENSHOT_COUNT != -1)) {
+            } else if ((CURRENT_ENTITY < VISIBLE_NPC_COUNT && VISIBLE_NPC_COUNT > 1 && SCREENSHOT_COUNT != -1)) {
                 ++CURRENT_ENTITY;
                 if (CURRENT_ENTITY >= VISIBLE_NPC_COUNT) {
                     SCREENSHOT_COUNT = -1;
@@ -119,6 +118,7 @@ public class ScreenShotManager {
                 if (!IS_RENDERING_SKY) {
                     HIDE_PARTICLES = false;
                 }
+
 
                 IS_RENDERING_ENTITIES = true;
                 IS_RENDERING_BLOCKS = true;
@@ -167,8 +167,8 @@ public class ScreenShotManager {
         RENDER_QUALITY = 1;
         CURRENT_ENTITY = 0;
         VISIBLE_NPC_COUNT = 0;
-        VISIBLE_NPCS = new ArrayList();
+        VISIBLE_NPCS = new ArrayList<>();
         CURRENT_NPC = null;
-        images = new ArrayList();
+        images = new ArrayList<>();
     }
 }
