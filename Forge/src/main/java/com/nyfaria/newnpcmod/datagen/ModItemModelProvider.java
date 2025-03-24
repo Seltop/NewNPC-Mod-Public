@@ -30,7 +30,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                         ItemInit.NPC_ROTATOR,
                         ItemInit.NPC_STAMP,
                         ItemInit.NPC_DEACTIVATOR,
-                        ItemInit.NPC_WAND
+                        ItemInit.NPC_WAND,
+                        ItemInit.NPC_DELETE
                 )
                 .map(Supplier::get)
                 .forEach(this::simpleGeneratedModel);
