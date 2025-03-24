@@ -33,7 +33,7 @@ dependencies {
     include(implementation(annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.2.0-rc.3")))
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
-    include(modImplementation 'mysticdrew:common-networking-fabric:1.0.1-1.20.1')
+    include(modImplementation "mysticdrew:common-networking-fabric:${project.common_network_version}")
 //    include(modImplementation("de.siphalor:amecsapi-1.20:${amecs_versions}"))
     include('com.example:marvin-1.5.5:1.5.5')
     implementation('com.example:marvin-1.5.5')

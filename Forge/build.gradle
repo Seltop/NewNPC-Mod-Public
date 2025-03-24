@@ -101,8 +101,8 @@ dependencies {
     }
     annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
     implementation fg.deobf('mysticdrew:common-networking-forge:1.0.1-1.20.1')
-    jarJar('mysticdrew:common-networking-forge:1.0.1-1.20.1') {
-        jarJar.ranged(it, '[1.0.1-1.20.1,)')
+    jarJar(implementation("mysticdrew:common-networking-forge:${project.common_network_version}")) {
+        transitive = false
     }
 
     minecraftLibrary(fg.deobf('com.example:marvin:1.5.5'))

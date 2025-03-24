@@ -45,7 +45,7 @@ dependencies {
     implementation("com.github.llamalad7.mixinextras:mixinextras-forge:0.2.0-rc.3")
     annotationProcessor("com.github.llamalad7.mixinextras:mixinextras-forge:0.2.0-rc.3")
     implementation "fuzs.forgeconfigapiport:forgeconfigapiport-common:${project.forge_config_api_port_version}"
-    implementation 'mysticdrew:common-networking-common:1.0.1-1.20.1'
+    implementation "mysticdrew:common-networking-common:${project.common_network_version}"
 
     implementation('com.example:marvin-1.5.5')
     implementation "curse.maven:oculus-581495:5299671"
