@@ -77,6 +77,7 @@ public class PresetScreen extends Screen {
         CommonClientClass.PREMADE_DATA_STORE.forEach((fileName, data) -> {
                     premade.addButton(new PresetButtonWidget<>(Component.literal(fileName),0, 0, 110, 11, entity, (widget) -> {
                         entity.setNpcData(data.copy());
+                        selectedFile = Minecraft.getInstance().gameDirectory; // an invalid representation of the file, but its purely so the finalize functionality works
                     }, data));
                 });
         personal.visible = false;
@@ -84,6 +85,11 @@ public class PresetScreen extends Screen {
         this.addRenderableWidget(personal);
         this.addRenderableWidget(premade);
         this.addRenderableWidget(ModButton.modBuilder(Component.literal("Finalize"), (p_214318_1_) -> {
+            if (selectedFile == null) {
+                this.onClose();
+                return;
+            };
+
             entity.getNpcData().setxTrans(pos.x);
             entity.getNpcData().setyTrans(pos.y);
             entity.getNpcData().setzTrans(pos.z);

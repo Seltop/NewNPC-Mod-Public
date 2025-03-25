@@ -63,12 +63,13 @@ public class LunarLoaderThread extends Thread {
                      CustomSkinManager.getOrCreateLunarCapeTexture(path.getFileName().toString().split("\\.")[0], ByteBuffer.wrap(baos.toByteArray()));
                   }
                } catch (Exception var16) {
-                  Constants.LOG.error("Error loading lunar cape: {}", path.getFileName().toString());
+                  Constants.LOG.error("Error loading lunar cape: {} {}", path.getFileName().toString(), var16);
                }
 
                CustomSkinManager.createLunarNBTCache();
             });
-         } catch (Exception ignored) {
+         } catch (Exception e) {
+            Constants.LOG.error("Directory not found: {}", dir, e);
          }
       }
 
