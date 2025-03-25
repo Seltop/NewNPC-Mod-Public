@@ -7,9 +7,11 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionHand;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -60,6 +63,7 @@ public class NPCData {
     private boolean hasLivingAnimations = false;
     private HumanoidArm hand = HumanoidArm.RIGHT;
     public boolean isSaddled = false;
+    public ResourceKey<Level> entityLevel; // The dimension in which the related entity resides.
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
@@ -378,6 +382,10 @@ public class NPCData {
         tag.putInt("hand", hand == HumanoidArm.LEFT ? 0 : 1);
         tag.putBoolean("isSaddled", isSaddled);
 
+        if (entityLevel != null) {
+            tag.putString("entityLevel", entityLevel.location().toString());
+        }
+
         return tag;
     }
 
@@ -440,6 +448,10 @@ public class NPCData {
         hand = compoundTag.getInt("hand") == 0 ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         isSaddled = compoundTag.getBoolean("isSaddled");
 
+        if (compoundTag.contains("entityLevel")) {
+            entityLevel = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compoundTag.getString("entityLevel")));
+        }
+
         return this;
     }
 
@@ -482,6 +494,7 @@ public class NPCData {
         npcData.hurtTime = hurtTime;
         npcData.hand = hand;
         npcData.isSaddled = isSaddled;
+        npcData.entityLevel = entityLevel;
 
         return npcData;
 

@@ -183,6 +183,11 @@ public class NPCEntity extends PathfinderMob {
     @Override
     public void baseTick() {
         super.baseTick();
+
+        if (this.getNpcData().entityLevel == null) {
+            this.getNpcData().entityLevel = this.level().dimension();
+        }
+
         if (level().isClientSide) return;
         if (this.getRotatorTarget() != null) {
             Player player = this.level().getPlayerByUUID(this.getRotatorTarget());

@@ -54,6 +54,9 @@ public class NPCFinderScreen extends Screen {
         scrollingButtonListWidget.clearButtons();
         scrollingButtonListWidget.scroll = 0;
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
+            // ensure theyre in the clients dimension
+            if (!(Minecraft.getInstance().level.dimension().equals(npcData.entityLevel))) return;
+
             scrollingButtonListWidget.addButton(NpcHeadButton.builder(Component.literal(s+": "+npcData.getName()), button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);
                 this.currentId = s;
