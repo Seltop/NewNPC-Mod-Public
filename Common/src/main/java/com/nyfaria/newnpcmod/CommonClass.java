@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.UUID;
 
 public class CommonClass {
-    public static Object2ObjectMap<UUID, Vec3> POSITION_POINTS = new Object2ObjectOpenHashMap<>();
+    public static Object2ObjectMap<UUID, PositionPoint> POSITION_POINTS = new Object2ObjectOpenHashMap<>();
     public static void init() {
         ItemInit.loadClass();
         BlockInit.loadClass();
@@ -34,5 +34,19 @@ public class CommonClass {
         HypixelItems.skyblock();
     }
 
+    public record PositionPoint(Vec3 pos, float yaw, float pitch) {
+        public void execute(ServerPlayer player) {
+            player.teleportTo(pos.x, pos.y, pos.z);
+            player.setYRot(yaw);
+            player.setXRot(pitch);
+            player.hurtMarked = true;
+        }
 
+        public static PositionPoint from(ServerPlayer player) {
+            Vec3 pos = player.position();
+            float yaw = player.getYRot();
+            float pitch = player.getXRot();
+            return new PositionPoint(pos, yaw, pitch);
+        }
+    }
 }

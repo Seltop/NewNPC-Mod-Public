@@ -20,9 +20,7 @@ public record TPToPointC2S() {
 
     public static void handle(PacketContext<TPToPointC2S> ctx)  {
         if (!Side.CLIENT.equals(ctx.side()) && CommonClass.POSITION_POINTS.containsKey(ctx.sender().getUUID())) {
-            Vec3 pos = CommonClass.POSITION_POINTS.get(ctx.sender().getUUID());
-            ctx.sender().teleportTo(pos.x, pos.y(), pos.z());
-            ctx.sender().hurtMarked = true;
+            CommonClass.POSITION_POINTS.get(ctx.sender().getUUID()).execute(ctx.sender());
         }
     }
 

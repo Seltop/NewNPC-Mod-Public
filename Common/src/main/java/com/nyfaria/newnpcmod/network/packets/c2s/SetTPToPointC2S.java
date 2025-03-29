@@ -7,6 +7,7 @@ import commonnetwork.networking.data.Side;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 
 public record SetTPToPointC2S() {
     public static final ResourceLocation LOCATION = new ResourceLocation(Constants.MODID, "set_tp_to_point_c2s");
@@ -18,8 +19,9 @@ public record SetTPToPointC2S() {
 
     public static void handle(PacketContext<SetTPToPointC2S> ctx) {
         if (!Side.CLIENT.equals(ctx.side())) {
-            CommonClass.POSITION_POINTS.put(ctx.sender().getUUID(), ctx.sender().position());
-            ctx.sender().sendSystemMessage(Component.translatable("message." + Constants.MODID + ".set_tp_point"), true);
+            ServerPlayer player = ctx.sender();
+            CommonClass.POSITION_POINTS.put(player.getUUID(), CommonClass.PositionPoint.from(player));
+            player.sendSystemMessage(Component.translatable("message." + Constants.MODID + ".set_tp_point"), true);
         }
     }
 
