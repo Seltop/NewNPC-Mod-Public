@@ -1,5 +1,6 @@
 package com.nyfaria.newnpcmod.item;
 
+import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.api.NPCManager;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
@@ -7,6 +8,7 @@ import com.nyfaria.newnpcmod.init.EntityInit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -14,8 +16,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
@@ -79,6 +84,19 @@ public class NPCStamp extends Item {
             return InteractionResult.SUCCESS;
         }
         return super.interactLivingEntity(stack, player, target, hand);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+        super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+
+        List<NPCData> data = getNpcData(pStack);
+
+        if (data.isEmpty()) {
+            pTooltipComponents.add(Component.translatable("tooltip." + Constants.MODID + ".empty"));
+        } else {
+            pTooltipComponents.add(Component.translatable("tooltip." + Constants.MODID + ".selected", getCurrentIndex(pStack) + 1, data.size(), data.get(getCurrentIndex(pStack)).getName()));
+        }
     }
 
     /**
