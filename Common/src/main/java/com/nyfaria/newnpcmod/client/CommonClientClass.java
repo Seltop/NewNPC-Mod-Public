@@ -15,6 +15,7 @@ import com.nyfaria.newnpcmod.client.screens.PresetScreen;
 import com.nyfaria.newnpcmod.client.screens.ScreenShotScreen;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.network.packets.c2s.SetTPToPointC2S;
+import com.nyfaria.newnpcmod.network.packets.c2s.TPToPointC2S;
 import com.nyfaria.newnpcmod.platform.Services;
 import commonnetwork.api.Network;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
@@ -64,7 +65,7 @@ public class CommonClientClass {
             Network.getNetworkHandler().sendToServer(new SetTPToPointC2S());
         }
         while (TP_TO_POINT.consumeClick()) {
-            Network.getNetworkHandler().sendToServer(new SetTPToPointC2S());
+            Network.getNetworkHandler().sendToServer(new TPToPointC2S());
         }
         while (SCREEN_SHOT_SCREEN.consumeClick()) {
             Minecraft.getInstance().setScreen(new ScreenShotScreen());
