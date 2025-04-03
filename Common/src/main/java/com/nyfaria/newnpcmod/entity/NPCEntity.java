@@ -24,6 +24,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.BowItem;
@@ -94,6 +95,31 @@ public class NPCEntity extends PathfinderMob {
     }
     public void setRotatorTarget(UUID rotatorTarget) {
         this.entityData.set(ROTATOR_TARGET, Optional.ofNullable(rotatorTarget));
+    }
+
+    @Override
+    public boolean canPickUpLoot() {
+        return true;
+    }
+
+    @Override
+    public void onItemPickup(ItemEntity pItemEntity) {
+        super.onItemPickup(pItemEntity);
+
+        // sync back to the npc data
+        for (int i = 0; i < getNpcData().getArmorItems().size(); i++) {
+            if (getItemBySlot(EquipmentSlot.values()[i]).isEmpty()) {
+                getNpcData().getArmorItems().set(i, pItemEntity.getItem());
+                break;
+            }
+        }
+
+        for (int i = 0; i < getNpcData().getHandItems().size(); i++) {
+            if (getItemBySlot(EquipmentSlot.values()[i + 4]).isEmpty()) {
+                getNpcData().getHandItems().set(i, pItemEntity.getItem());
+                break;
+            }
+        }
     }
 
     @Override
