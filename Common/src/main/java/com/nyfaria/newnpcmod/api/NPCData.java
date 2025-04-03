@@ -64,6 +64,7 @@ public class NPCData {
     private HumanoidArm hand = HumanoidArm.RIGHT;
     public boolean isSaddled = false;
     public ResourceKey<Level> entityLevel; // The dimension in which the related entity resides.
+    public boolean canPickupItems = true;
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
