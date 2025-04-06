@@ -205,12 +205,12 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         helmetFakeSlotWidget.setStack(parent.entity.getNpcData().getArmorItems().get(3), false);
         arrowsFakeSlotWidget.setStack(parent.entity.getNpcData().getArmorItems().get(4), false);
 
-        createTransformBoxes(() -> NPCScreen.getNpcData().itemTransforms.get(HumanoidArm.LEFT), 0, (transforms) -> {
+        createTransformBoxes(() -> NPCScreen.getNpcData().itemTransforms.computeIfAbsent(HumanoidArm.LEFT, (arm) -> NPCData.RenderTransforms.empty()), 0, (transforms) -> {
             NPCScreen.getNpcData().itemTransforms.put(HumanoidArm.LEFT, transforms);
             parent.entity.getNpcData().itemTransforms.put(HumanoidArm.LEFT, transforms);
         });
 
-        createTransformBoxes(() -> NPCScreen.getNpcData().itemTransforms.get(HumanoidArm.RIGHT), 3, (transforms) -> {
+        createTransformBoxes(() -> NPCScreen.getNpcData().itemTransforms.computeIfAbsent(HumanoidArm.RIGHT, (arm) -> NPCData.RenderTransforms.empty()), 3, (transforms) -> {
             NPCScreen.getNpcData().itemTransforms.put(HumanoidArm.RIGHT, transforms);
             parent.entity.getNpcData().itemTransforms.put(HumanoidArm.RIGHT, transforms);
         });

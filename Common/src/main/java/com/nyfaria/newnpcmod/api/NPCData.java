@@ -98,6 +98,10 @@ public class NPCData {
 
             return new RenderTransforms(translation, rotation);
         }
+
+        public static RenderTransforms empty() {
+            return new RenderTransforms(new Vec3(0, 0, 0), new Vec3(0, 0, 0));
+        }
     }
 
     public NPCData() {
