@@ -17,7 +17,7 @@ public class NPCDelete extends Item {
 
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand) {
-		if(entity.level().isClientSide) {
+		if(!entity.level().isClientSide) {
 			if (entity instanceof NPCEntity npc) {
 				npc.discard();
 				return InteractionResult.SUCCESS;
