@@ -21,12 +21,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.ByteBuffer;
+import java.util.EnumMap;
 import java.util.Map;
 
 public class NPCData {
@@ -65,10 +67,38 @@ public class NPCData {
     public boolean isSaddled = false;
     public ResourceKey<Level> entityLevel; // The dimension in which the related entity resides.
     public boolean canPickupItems = true;
+    public EnumMap<HumanoidArm, RenderTransforms> itemTransforms = new EnumMap<>(HumanoidArm.class);
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
     private final NonNullList<ItemStack> handItems = NonNullList.withSize(2, ItemStack.EMPTY);
+
+    public record RenderTransforms(Vec3 translation, Vec3 rotation) {
+        public RenderTransforms() {
+            this(new Vec3(0, 0, 0), new Vec3(0, 0, 0));
+        }
+
+        public CompoundTag toNbt() {
+            CompoundTag tag = new CompoundTag();
+
+            tag.putDouble("TranslationX", translation.x);
+            tag.putDouble("TranslationY", translation.y);
+            tag.putDouble("TranslationZ", translation.z);
+
+            tag.putDouble("RotationX", rotation.x);
+            tag.putDouble("RotationY", rotation.y);
+            tag.putDouble("RotationZ", rotation.z);
+
+            return tag;
+        }
+
+        public static RenderTransforms fromNbt(CompoundTag tag) {
+            Vec3 translation = new Vec3(tag.getDouble("TranslationX"), tag.getDouble("TranslationY"), tag.getDouble("TranslationZ"));
+            Vec3 rotation = new Vec3(tag.getDouble("RotationX"), tag.getDouble("RotationY"), tag.getDouble("RotationZ"));
+
+            return new RenderTransforms(translation, rotation);
+        }
+    }
 
     public NPCData() {
     }
@@ -382,6 +412,9 @@ public class NPCData {
         tag.putBoolean("hurtTime", hurtTime);
         tag.putInt("hand", hand == HumanoidArm.LEFT ? 0 : 1);
         tag.putBoolean("isSaddled", isSaddled);
+        tag.putBoolean("canPickupItems", canPickupItems);
+        tag.put("LeftItemTransforms", itemTransforms.get(HumanoidArm.LEFT).toNbt());
+        tag.put("RightItemTransforms", itemTransforms.get(HumanoidArm.RIGHT).toNbt());
 
         if (entityLevel != null) {
             tag.putString("entityLevel", entityLevel.location().toString());
@@ -448,6 +481,9 @@ public class NPCData {
         hurtTime = compoundTag.getBoolean("hurtTime");
         hand = compoundTag.getInt("hand") == 0 ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         isSaddled = compoundTag.getBoolean("isSaddled");
+        canPickupItems = compoundTag.getBoolean("canPickupItems");
+        itemTransforms.put(HumanoidArm.LEFT, RenderTransforms.fromNbt(compoundTag.getCompound("LeftItemTransforms")));
+        itemTransforms.put(HumanoidArm.RIGHT, RenderTransforms.fromNbt(compoundTag.getCompound("RightItemTransforms")));
 
         if (compoundTag.contains("entityLevel")) {
             entityLevel = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compoundTag.getString("entityLevel")));
@@ -495,6 +531,8 @@ public class NPCData {
         npcData.hurtTime = hurtTime;
         npcData.hand = hand;
         npcData.isSaddled = isSaddled;
+        npcData.canPickupItems = canPickupItems;
+        npcData.itemTransforms = itemTransforms;
         npcData.entityLevel = entityLevel;
 
         return npcData;

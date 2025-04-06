@@ -2,14 +2,21 @@ package com.nyfaria.newnpcmod.client.widgets;
 
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.ModSlider;
+import com.nyfaria.newnpcmod.api.ModUtils;
+import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.client.widgets.api.ModCheckBox;
 import com.nyfaria.newnpcmod.client.widgets.api.ParentWidget;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ArrowItem;
@@ -20,9 +27,13 @@ import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.FireworkRocketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class InventoryWidget extends ParentWidget<NPCScreen> {
     private InventorySwitcher<InventoryWidget> inventorySwitcher;
@@ -37,6 +48,7 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
     private ModCheckBox useMainItem;
     private ModCheckBox useOffHandItem;
     private ModCheckBox saddled;
+    private ModCheckBox pickup;
     private static final ResourceLocation EMPTY_SLOT_SWORD = new ResourceLocation("textures/item/empty_slot_sword.png");
 
     public InventoryWidget(@Nullable NPCScreen parent, int pX, int pY, int pWidth, int pHeight, Component pMessage) {
@@ -174,6 +186,17 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         this.addRenderableWidget(saddled);
         saddled.visible = (parent.entity.currentEntity instanceof Saddleable);
 
+        pickup = new ModCheckBox(getX() + 4, getY() + 5 + height - 25, 10, 10, Component.literal("Saddled"), parent.entity.getNpcData().isSaddled, true) {
+            @Override
+            public void onPress() {
+                super.onPress();
+                parent.entity.getNpcData().canPickupItems = this.selected();
+                NPCScreen.NPC_DATA.canPickupItems = this.selected();
+            }
+        };
+        this.addRenderableWidget(pickup);
+        pickup.visible = true;
+
         MHFakeSlotWidget.setStack(parent.entity.getNpcData().getHandItems().get(0), false);
         OHFakeSlotWidget.setStack(parent.entity.getNpcData().getHandItems().get(1), false);
         bootsFakeSlotWidget.setStack(parent.entity.getNpcData().getArmorItems().get(0), false);
@@ -181,6 +204,51 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         chestplateFakeSlotWidget.setStack(parent.entity.getNpcData().getArmorItems().get(2), false);
         helmetFakeSlotWidget.setStack(parent.entity.getNpcData().getArmorItems().get(3), false);
         arrowsFakeSlotWidget.setStack(parent.entity.getNpcData().getArmorItems().get(4), false);
+
+        createTransformBoxes(() -> NPCScreen.getNpcData().itemTransforms.get(HumanoidArm.LEFT), 0, (transforms) -> {
+            NPCScreen.getNpcData().itemTransforms.put(HumanoidArm.LEFT, transforms);
+            parent.entity.getNpcData().itemTransforms.put(HumanoidArm.LEFT, transforms);
+        });
+
+        createTransformBoxes(() -> NPCScreen.getNpcData().itemTransforms.get(HumanoidArm.RIGHT), 3, (transforms) -> {
+            NPCScreen.getNpcData().itemTransforms.put(HumanoidArm.RIGHT, transforms);
+            parent.entity.getNpcData().itemTransforms.put(HumanoidArm.RIGHT, transforms);
+        });
+    }
+
+    private List<EditBox> createTransformBoxes(Supplier<NPCData.RenderTransforms> transforms, int index, Consumer<NPCData.RenderTransforms> setter) {
+        List<EditBox> translationBoxes = createVec3Boxes(() -> transforms.get().translation(), index, (value) -> {
+            NPCData.RenderTransforms created = new NPCData.RenderTransforms(value, transforms.get().rotation());
+            setter.accept(created);
+        });
+
+        List<EditBox> rotationBoxes = createVec3Boxes(() -> transforms.get().translation(), index + 1, (value) -> {
+            NPCData.RenderTransforms created = new NPCData.RenderTransforms(transforms.get().translation(), value);
+            setter.accept(created);
+        });
+
+        return List.of(translationBoxes, rotationBoxes).stream().flatMap(List::stream).toList();
+    }
+
+    private List<EditBox> createVec3Boxes(Supplier<Vec3> supplier, int index, Consumer<Vec3> setter) {
+        return List.of(
+                createTransformBox(0, index, (value) -> setter.accept(new Vec3(value, supplier.get().y, supplier.get().z)), (float) supplier.get().x, ChatFormatting.RED),
+                createTransformBox(1, index, (value) -> setter.accept(new Vec3(supplier.get().x, value, supplier.get().z)), (float) supplier.get().y, ChatFormatting.GREEN),
+                createTransformBox(2, index, (value) -> setter.accept(new Vec3(supplier.get().x, supplier.get().y, value)), (float) supplier.get().z, ChatFormatting.BLUE)
+        );
+    }
+
+    private EditBox createTransformBox(int xIndex, int yIndex, Consumer<Float> setter, float initial, ChatFormatting... style) {
+        EditBox box = new EditBox(Minecraft.getInstance().font, getX() + 2 + 5 + (54 * (xIndex)), getY() + (yIndex * 30) + 5 + 105, 54, 15, Component.literal(NPCScreen.NPC_DATA.getxTrans() + ""));
+        box.setResponder((name) -> {
+            setter.accept(ModUtils.tryParseFloat(name, 0f));
+        });
+        box.setValue(initial + "");
+        box.setFormatter((value, i)-> Component.literal(value).withStyle(style).getVisualOrderText());
+
+        addRenderableWidget(box);
+
+        return box;
     }
 
     public void setWidgetFromArrows(FakeSlotWidget widget) {
@@ -213,6 +281,14 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         useOffHandItem.visible = !OHFakeSlotWidget.getStack().isEmpty();
         elytraProgress.visible = chestplateFakeSlotWidget.getStack().is(Items.ELYTRA);
         saddled.visible = (parent.entity.currentEntity instanceof Saddleable);
+
+        Font font = Minecraft.getInstance().font;
+        pGuiGraphics.drawString(font, "Left Hand", getX() + 7, getY() + 85, 0xFFFFFF);
+        pGuiGraphics.drawString(font, "Translation", getX() + 10, getY() + 100, 0xFFFFFF);
+        pGuiGraphics.drawString(font, "Rotation", getX() + 10, getY() + 130, 0xFFFFFF);
+        pGuiGraphics.drawString(font, "Right Hand", getX() + 7, getY() + 175, 0xFFFFFF);
+        pGuiGraphics.drawString(font, "Translation", getX() + 10, getY() + 190, 0xFFFFFF);
+        pGuiGraphics.drawString(font, "Rotation", getX() + 10, getY() + 220, 0xFFFFFF);
     }
 
     @Override

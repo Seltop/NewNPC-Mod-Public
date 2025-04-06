@@ -1,10 +1,7 @@
 package com.nyfaria.newnpcmod.client.widgets;
 
 import com.nyfaria.newnpcmod.Constants;
-import com.nyfaria.newnpcmod.api.CustomSkinManager;
-import com.nyfaria.newnpcmod.api.ModSlider;
-import com.nyfaria.newnpcmod.api.ModUtils;
-import com.nyfaria.newnpcmod.api.SkinType;
+import com.nyfaria.newnpcmod.api.*;
 import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.client.widgets.api.ModCheckBox;
 import com.nyfaria.newnpcmod.client.widgets.api.ParentWidget;
@@ -23,8 +20,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 public class DisplayWidget extends ParentWidget<NPCScreen> {
     private Font font;

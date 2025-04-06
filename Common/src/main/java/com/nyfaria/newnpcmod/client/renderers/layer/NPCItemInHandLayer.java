@@ -1,6 +1,8 @@
 package com.nyfaria.newnpcmod.client.renderers.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
@@ -11,12 +13,15 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+import net.minecraft.commands.arguments.coordinates.RotationArgument;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
 
 public class NPCItemInHandLayer<T extends NPCEntity, M extends EntityModel<T> & ArmedModel & HeadedModel> extends ItemInHandLayer<T, M> {
    private final ItemInHandRenderer itemInHandRenderer;
@@ -29,10 +34,24 @@ public class NPCItemInHandLayer<T extends NPCEntity, M extends EntityModel<T> & 
    }
 
    protected void renderArmWithItem(LivingEntity pLivingEntity, ItemStack pItemStack, ItemDisplayContext pDisplayContext, HumanoidArm pArm, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
-      if (pItemStack.is(Items.SPYGLASS) && ((NPCEntity)pLivingEntity).getNpcData().isUsingHand(pArm)) {
+      NPCData data = ((NPCEntity)pLivingEntity).getNpcData();
+
+      if (pItemStack.is(Items.SPYGLASS) && data.isUsingHand(pArm)) {
          this.renderArmWithSpyglass(pLivingEntity, pItemStack, pArm, pPoseStack, pBuffer, pPackedLight);
       } else {
+         pPoseStack.pushPose();
+
+         Vec3 translation = data.itemTransforms.get(pArm).translation().scale(0.0625F);
+         pPoseStack.translate(translation.x, translation.y, translation.z);
+
+         Vec3 rotation = data.itemTransforms.get(pArm).rotation();
+         pPoseStack.mulPose(Axis.XP.rotationDegrees((float) rotation.x));
+         pPoseStack.mulPose(Axis.YP.rotationDegrees((float) rotation.y));
+         pPoseStack.mulPose(Axis.ZP.rotationDegrees((float) rotation.z));
+
          super.renderArmWithItem(pLivingEntity, pItemStack, pDisplayContext, pArm, pPoseStack, pBuffer, pPackedLight);
+
+         pPoseStack.popPose();
       }
 
    }
