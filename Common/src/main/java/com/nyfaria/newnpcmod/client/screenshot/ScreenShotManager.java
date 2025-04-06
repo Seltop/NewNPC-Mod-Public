@@ -132,12 +132,7 @@ public class ScreenShotManager {
                 if (RENDER_METHOD == 1) {
                     Util.ioPool().execute(() -> {
                         images.forEach((imageFL) -> {
-                            CombineByMask combineByMask = new CombineByMask();
-                            combineByMask.load();
-                            combineByMask.setAttribute("combinationImage", FULL_FRAME.clone());
-                            MarvinImage transparent = ScreenshotFeatureHelper.fromNativeImage(imageFL);
-                            combineByMask.process(transparent.clone(), transparent);
-                            ScreenshotFeatureHelper.saveImage(transparent);
+                            ScreenshotFeatureHelper.saveImage(ScreenshotFeatureHelper.processTransparentVersion(imageFL));
                         });
                         ScreenshotFeatureHelper.saveImage(BACKGROUND);
                         BACKGROUND = null;
