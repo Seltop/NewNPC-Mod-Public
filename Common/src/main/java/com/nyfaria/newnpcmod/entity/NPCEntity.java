@@ -215,6 +215,16 @@ public class NPCEntity extends PathfinderMob {
         }
 
         if (level().isClientSide) return;
+
+        if (this.getNpcData().entityId == -1) {
+            this.getNpcData().entityId = this.getId();
+
+            // send to all
+            for (Player player : level().players()) {
+                NPCManager.sendExistingToPlayer(player);
+            }
+        }
+
         if (this.getRotatorTarget() != null) {
             Player player = this.level().getPlayerByUUID(this.getRotatorTarget());
             if (player != null) {

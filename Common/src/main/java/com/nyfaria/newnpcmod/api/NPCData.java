@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,6 +31,7 @@ import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class NPCData {
     @Nullable
@@ -66,12 +68,19 @@ public class NPCData {
     private HumanoidArm hand = HumanoidArm.RIGHT;
     public boolean isSaddled = false;
     public ResourceKey<Level> entityLevel; // The dimension in which the related entity resides.
+    public int entityId = -1; // The ID of the related entity.
     public boolean canPickupItems = true;
     public EnumMap<HumanoidArm, RenderTransforms> itemTransforms = new EnumMap<>(HumanoidArm.class);
 
     private final NonNullList<ItemStack> armorItems = NonNullList.withSize(5, ItemStack.EMPTY);
 
     private final NonNullList<ItemStack> handItems = NonNullList.withSize(2, ItemStack.EMPTY);
+
+    public Optional<Entity> getRelatedEntity(Level level) {
+        if (this.entityId == -1) return Optional.empty();
+
+        return Optional.ofNullable(level.getEntity(this.entityId));
+    }
 
     public record RenderTransforms(Vec3 translation, Vec3 rotation) {
         public RenderTransforms() {
@@ -424,6 +433,8 @@ public class NPCData {
             tag.putString("entityLevel", entityLevel.location().toString());
         }
 
+        tag.putInt("entityId", entityId);
+
         return tag;
     }
 
@@ -493,6 +504,8 @@ public class NPCData {
             entityLevel = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compoundTag.getString("entityLevel")));
         }
 
+        entityId = compoundTag.contains("entityId") ? compoundTag.getInt("entityId") : -1;
+
         return this;
     }
 
@@ -538,6 +551,7 @@ public class NPCData {
         npcData.canPickupItems = canPickupItems;
         npcData.itemTransforms = itemTransforms;
         npcData.entityLevel = entityLevel;
+        npcData.entityId = entityId;
 
         return npcData;
 

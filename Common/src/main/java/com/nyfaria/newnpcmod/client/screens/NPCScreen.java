@@ -1,5 +1,6 @@
 package com.nyfaria.newnpcmod.client.screens;
 
+import com.nyfaria.newnpcmod.CommonClass;
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.ModSlider;
 import com.nyfaria.newnpcmod.api.NPCData;
@@ -35,6 +36,7 @@ import org.joml.Quaternionf;
 
 public class NPCScreen extends Screen {
     public static NPCData NPC_DATA = new NPCData();
+    private static NPCData STALE_DATA = new NPCData();
 
     public NPCEntity entity;
     public EditBox textures;
@@ -57,6 +59,9 @@ public class NPCScreen extends Screen {
 
     public NPCScreen(Vec3 pos, int id, boolean isNew) {
         super(Component.translatable("screen.newnpcmod.npc"));
+
+        STALE_DATA = CommonClientClass.EXISTING_NPCS.getOrDefault(id, NPC_DATA.copy());
+
         entity = EntityInit.NPC.get().create(Minecraft.getInstance().level);
         entity.getEntityData().set(NPCEntity.NPC_DATA, NPC_DATA);
         entity.setYRot(Minecraft.getInstance().player.getYRot());
@@ -82,11 +87,17 @@ public class NPCScreen extends Screen {
     @Override
     public void onClose() {
         NPCScreen.setNpcData(new NPCData());
+        STALE_DATA = NPC_DATA;
         super.onClose();
     }
 
     public static void setNpcData(NPCData npcData) {
         NPCScreen.NPC_DATA = npcData;
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 
     @Override

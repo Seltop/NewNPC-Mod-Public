@@ -2,10 +2,12 @@ package com.nyfaria.newnpcmod.client.renderers.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.nyfaria.newnpcmod.api.NPCData;
 import com.nyfaria.newnpcmod.client.models.CustomPlayerModel;
 import com.nyfaria.newnpcmod.client.renderers.layer.CustomCapeLayer;
 import com.nyfaria.newnpcmod.client.renderers.layer.NPCElytraLayer;
 import com.nyfaria.newnpcmod.client.renderers.layer.NPCItemInHandLayer;
+import com.nyfaria.newnpcmod.client.screens.NPCScreen;
 import com.nyfaria.newnpcmod.compat.NoLoadCompatHelp;
 import com.nyfaria.newnpcmod.entity.NPCEntity;
 import com.nyfaria.newnpcmod.platform.Services;
@@ -61,7 +63,9 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
 //        pMatrixStack.mulPose(Axis.XN.rotationDegrees((float) pEntity.getNpcData().getxRot()));
 //        pMatrixStack.mulPose(Axis.YN.rotationDegrees((float) pEntity.getNpcData().getyRot()));
 //        pMatrixStack.translate(0.0F, -0.25875F, 0.0F);
-        float scale = pEntity.getNpcData().getScale() / 5f;
+        NPCData data = NPCScreen.getNpcData().entityId != -1 && NPCScreen.getNpcData().entityId == pEntity.getId() ? NPCScreen.getNpcData() : pEntity.getNpcData();
+
+        float scale = data.getScale() / 5f;
         double d0 = this.entityRenderDispatcher.distanceToSqr(pEntity);
         if (!(d0 > 4096.0D)) {
             boolean flag = !pEntity.isDiscrete();
