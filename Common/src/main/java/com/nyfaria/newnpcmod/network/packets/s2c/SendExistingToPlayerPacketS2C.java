@@ -77,7 +77,10 @@ public record SendExistingToPlayerPacketS2C(Int2ObjectMap<NPCData> data){
                 int start = i * 10;
                 int end = Math.min((i + 1) * 10, data.size());
                 for (int j = start; j < end; j++) {
-                    dataTag.put(j + "", data.get(j).serialize());
+                    NPCData npc = data.get(j);
+                    if (npc == null) npc = new NPCData();
+
+                    dataTag.put(j + "", npc.serialize());
                 }
                 buf.writeNbt(dataTag);
             }

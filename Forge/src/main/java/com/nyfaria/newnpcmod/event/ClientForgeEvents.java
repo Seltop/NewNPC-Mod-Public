@@ -10,6 +10,7 @@ import com.nyfaria.newnpcmod.network.packets.c2s.SetTPToPointC2S;
 import com.nyfaria.newnpcmod.network.packets.c2s.TPToPointC2S;
 import commonnetwork.api.Network;
 import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -31,5 +32,10 @@ public class ClientForgeEvents {
 
             CustomSkinManager.tick();
         }
+    }
+
+    @SubscribeEvent
+    public static void onClientLeaveWorld(ClientPlayerNetworkEvent.LoggingOut event) {
+        CommonClientClass.clearNpcs();
     }
 }

@@ -2,11 +2,15 @@ package com.nyfaria.newnpcmod.event;
 
 import com.nyfaria.newnpcmod.Constants;
 import com.nyfaria.newnpcmod.api.CustomSkinManager;
+import com.nyfaria.newnpcmod.client.CommonClientClass;
 import com.nyfaria.newnpcmod.client.ImageHandler;
 import com.nyfaria.newnpcmod.client.renderers.entity.NPCRenderer;
 import com.nyfaria.newnpcmod.init.EntityInit;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.ForgeHooksClient;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;

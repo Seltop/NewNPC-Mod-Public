@@ -85,7 +85,7 @@ public class ScreenShotManager {
                 HIDE_PARTICLES = false;
                 IS_RENDERING_ENTITIES = true;
                 IS_RENDERING_BLOCKS = false;
-                IS_RENDERING_SKY = false; // <- This is the line that makes the sky green. Change to false & see comment further down to re-enable functionality.
+                IS_RENDERING_SKY = true; // <- This is the line that makes the sky green. Change to false & see comment further down to re-enable functionality.
                 SCREENSHOT_BEGIN_TICK = TICKS;
                 ++SCREENSHOT_COUNT;
                 boolean shaders = IrisAPIHelper.areShadersEnabled();

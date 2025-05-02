@@ -99,7 +99,7 @@ public class NPCEntity extends PathfinderMob {
 
     @Override
     public boolean canPickUpLoot() {
-        return super.canPickUpLoot() || getNpcData().canPickupItems;
+        return getNpcData().canPickupItems;
     }
 
     @Override

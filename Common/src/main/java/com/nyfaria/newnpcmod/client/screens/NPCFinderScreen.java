@@ -1,5 +1,6 @@
 package com.nyfaria.newnpcmod.client.screens;
 
+import com.nyfaria.newnpcmod.api.NPCManager;
 import com.nyfaria.newnpcmod.client.CommonClientClass;
 import com.nyfaria.newnpcmod.client.widgets.ModButton;
 import com.nyfaria.newnpcmod.client.widgets.NpcHeadButton;
@@ -53,9 +54,13 @@ public class NPCFinderScreen extends Screen {
     public void rebuildButtons(){
         scrollingButtonListWidget.clearButtons();
         scrollingButtonListWidget.scroll = 0;
+
+        System.out.println(CommonClientClass.EXISTING_NPCS);
+        System.out.println(NPCManager.EXISTING_NPCS);
+
         CommonClientClass.EXISTING_NPCS.forEach((s, npcData) -> {
             // ensure theyre in the clients dimension
-            if (!(Minecraft.getInstance().level.dimension().equals(npcData.entityLevel))) return;
+            if (npcData.entityLevel != null && !(Minecraft.getInstance().level.dimension().equals(npcData.entityLevel))) return;
 
             scrollingButtonListWidget.addButton(NpcHeadButton.builder(Component.literal(s+": "+npcData.getName()), button->{
                 this.entity.getEntityData().set(NPCEntity.NPC_DATA, npcData);

@@ -2,6 +2,7 @@ package com.nyfaria.newnpcmod;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.nyfaria.newnpcmod.api.CustomSkinManager;
+import com.nyfaria.newnpcmod.client.CommonClientClass;
 import com.nyfaria.newnpcmod.client.ImageHandler;
 import com.nyfaria.newnpcmod.client.renderers.entity.NPCRenderer;
 import com.nyfaria.newnpcmod.client.screens.ScreenShotScreen;
@@ -16,6 +17,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -33,6 +35,8 @@ public class NewNPCModClient implements ClientModInitializer {
             CustomSkinManager.loadLunarNBTCache();
             ImageHandler.createTextures();
         });
+
+        ClientPlayConnectionEvents.DISCONNECT.register(((handler, client) -> CommonClientClass.clearNpcs()));
 
 
         KeyMapping setTpToKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("newnpcmod.setpoint", InputConstants.Type.KEYSYM, InputConstants.KEY_F6, "key.categories.newnpcmod"));

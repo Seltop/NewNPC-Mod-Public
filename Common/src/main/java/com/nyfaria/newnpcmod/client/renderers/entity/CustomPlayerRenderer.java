@@ -3,6 +3,7 @@ package com.nyfaria.newnpcmod.client.renderers.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.nyfaria.newnpcmod.api.NPCData;
+import com.nyfaria.newnpcmod.api.SkinType;
 import com.nyfaria.newnpcmod.client.models.CustomPlayerModel;
 import com.nyfaria.newnpcmod.client.renderers.layer.CustomCapeLayer;
 import com.nyfaria.newnpcmod.client.renderers.layer.NPCElytraLayer;
@@ -105,6 +106,7 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
     }
 
     private void setModelProperties(NPCEntity pClientPlayer) {
+        boolean slim = pClientPlayer.getNpcData().getUrlSkinType() != SkinType.DEFAULT;
         CustomPlayerModel<NPCEntity> playermodel = this.getModel();
         pClientPlayer.getNpcData().getBodyPartTransforms().forEach(
                 (bodyPart, bodyPartTransforms) -> {
@@ -116,10 +118,22 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
                         case "left_arm":
                             playermodel.leftArm.setRotation((float) Math.toRadians(bodyPartTransforms.getxRot()), (float) Math.toRadians(bodyPartTransforms.getyRot()), (float) Math.toRadians(bodyPartTransforms.getzRot()));
                             playermodel.leftArm.offsetPos(new Vector3f((float) (bodyPartTransforms.getX() / 16f), (float) (bodyPartTransforms.getY() / 16f), (float) (bodyPartTransforms.getZ() / 16f)));
+
+                            if (slim) {
+                                playermodel.rightArm.offsetPos(new Vector3f(0, 0.1f, 0));
+                            }
+
                             break;
                         case "right_arm":
                             playermodel.rightArm.setRotation((float) Math.toRadians(bodyPartTransforms.getxRot()), (float) Math.toRadians(bodyPartTransforms.getyRot()), (float) Math.toRadians(bodyPartTransforms.getzRot()));
                             playermodel.rightArm.offsetPos(new Vector3f((float) (bodyPartTransforms.getX() / 16f), (float) (bodyPartTransforms.getY() / 16f), (float) (bodyPartTransforms.getZ() / 16f)));
+
+                            // Code base of doom and misery.
+                            // Hello future dev, if you are reading this, I pity you - duzo
+                            if (slim) {
+                                playermodel.rightArm.offsetPos(new Vector3f(0, 0.1f, 0));
+                            }
+
                             break;
                         case "left_leg":
                             playermodel.leftLeg.setRotation((float) Math.toRadians(bodyPartTransforms.getxRot()), (float) Math.toRadians(bodyPartTransforms.getyRot()), (float) Math.toRadians(bodyPartTransforms.getzRot()));

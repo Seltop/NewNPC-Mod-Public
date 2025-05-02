@@ -60,6 +60,11 @@ public class CommonClientClass {
         Minecraft.getInstance().options.keyMappings = ArrayUtils.add(Minecraft.getInstance().options.keyMappings, SCREEN_SHOT_SCREEN);
     }
 
+    public static void clearNpcs() {
+        PREMADE_DATA_STORE.clear();
+        EXISTING_NPCS.clear();
+    }
+
     public static void keyBindEvent() {
         while (SET_POINT.consumeClick()) {
             Network.getNetworkHandler().sendToServer(new SetTPToPointC2S());
