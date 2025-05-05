@@ -274,6 +274,9 @@ public class NPCData {
     }
 
     public Map<String, BodyPartTransforms> getBodyPartTransforms() {
+        bodyPartTransforms.computeIfAbsent("left_arm", (ignored) -> new BodyPartTransforms("left_arm", 0, 0, 0, 0, 0, 0));
+        bodyPartTransforms.computeIfAbsent("right_arm", (ignored) -> new BodyPartTransforms("right_arm", 0, 0, 0, 0, 0, 0));
+
         return bodyPartTransforms;
     }
 

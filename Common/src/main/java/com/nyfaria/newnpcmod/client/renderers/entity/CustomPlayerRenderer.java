@@ -120,7 +120,7 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
                             playermodel.leftArm.offsetPos(new Vector3f((float) (bodyPartTransforms.getX() / 16f), (float) (bodyPartTransforms.getY() / 16f), (float) (bodyPartTransforms.getZ() / 16f)));
 
                             if (slim) {
-                                playermodel.rightArm.offsetPos(new Vector3f(0, 0.1f, 0));
+                                playermodel.leftArm.offsetPos(new Vector3f(0, -0.5f, 0));
                             }
 
                             break;
@@ -131,7 +131,7 @@ public class CustomPlayerRenderer extends LivingEntityRenderer<NPCEntity, Custom
                             // Code base of doom and misery.
                             // Hello future dev, if you are reading this, I pity you - duzo
                             if (slim) {
-                                playermodel.rightArm.offsetPos(new Vector3f(0, 0.1f, 0));
+                                playermodel.rightArm.offsetPos(new Vector3f(0, -0.5f, 0));
                             }
 
                             break;
