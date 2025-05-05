@@ -58,6 +58,10 @@ public class NPCManager {
         level.players().forEach(NPCManager::sendExistingToPlayer);
     }
 
+    public static void updateExisting(NPCEntity entity) {
+        updateExisting(entity.npcId, entity.blockPosition(), entity.getNpcData(), entity.level(), !entity.isRemoved());
+    }
+
     public static void removeExisting(int id, Level level, boolean exists) {
         if (level.isClientSide()) return;
         EXISTING_NPCS.remove(id);

@@ -120,6 +120,8 @@ public class NPCEntity extends PathfinderMob {
                 break;
             }
         }
+
+        NPCManager.updateExisting(this);
     }
 
     @Override
