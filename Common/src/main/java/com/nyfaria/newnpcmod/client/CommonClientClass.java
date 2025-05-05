@@ -66,12 +66,6 @@ public class CommonClientClass {
     }
 
     public static void keyBindEvent() {
-        while (SET_POINT.consumeClick()) {
-            Network.getNetworkHandler().sendToServer(new SetTPToPointC2S());
-        }
-        while (TP_TO_POINT.consumeClick()) {
-            Network.getNetworkHandler().sendToServer(new TPToPointC2S());
-        }
         while (SCREEN_SHOT_SCREEN.consumeClick()) {
             Minecraft.getInstance().setScreen(new ScreenShotScreen());
         }
