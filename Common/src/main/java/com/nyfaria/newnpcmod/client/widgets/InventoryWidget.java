@@ -186,7 +186,7 @@ public class InventoryWidget extends ParentWidget<NPCScreen> {
         this.addRenderableWidget(saddled);
         saddled.visible = (parent.entity.currentEntity instanceof Saddleable);
 
-        pickup = new ModCheckBox(getX() + 4, getY() + 5 + height - 25, 10, 10, Component.literal("Saddled"), parent.entity.getNpcData().isSaddled, true) {
+        pickup = new ModCheckBox(getX() + 4, getY() + 5 + height - 25, 10, 10, Component.literal("Pickup Items"), parent.entity.getNpcData().canPickupItems, true) {
             @Override
             public void onPress() {
                 super.onPress();
