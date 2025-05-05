@@ -87,6 +87,7 @@ public class NPCData {
             this(new Vec3(0, 0, 0), new Vec3(0, 0, 0));
         }
 
+
         public CompoundTag toNbt() {
             CompoundTag tag = new CompoundTag();
 
@@ -426,8 +427,8 @@ public class NPCData {
         tag.putInt("hand", hand == HumanoidArm.LEFT ? 0 : 1);
         tag.putBoolean("isSaddled", isSaddled);
         tag.putBoolean("canPickupItems", canPickupItems);
-        tag.put("LeftItemTransforms", itemTransforms.get(HumanoidArm.LEFT).toNbt());
-        tag.put("RightItemTransforms", itemTransforms.get(HumanoidArm.RIGHT).toNbt());
+        tag.put("LeftItemTransforms", itemTransforms.computeIfAbsent(HumanoidArm.LEFT, (ignored) -> new RenderTransforms()).toNbt());
+        tag.put("RightItemTransforms", itemTransforms.computeIfAbsent(HumanoidArm.RIGHT, (ignored) -> new RenderTransforms()).toNbt());
 
         if (entityLevel != null) {
             tag.putString("entityLevel", entityLevel.location().toString());
