@@ -53,6 +53,8 @@ dependencies {
 //    implementation("com.example:imageio-webp:3.10.1")
     implementation("org.sejda.imageio:webp-imageio:0.1.6")
 }
+
+
 sourceSets.main.resources.srcDir './src/generated/resources'
 processResources {
 
